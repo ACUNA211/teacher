@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Power</title>
+<meta name="description" content="IT lesson 0065: A+ objective 3.6, computer power. What a power supply does (AC in, DC out), input voltage 110–120 vs. 220–240 VAC, output rails 3.3/5/12 V, watts = volts × amps, redundant and modular power supplies, and 80 Plus efficiency ratings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0065 · A+ Core 1, objective 3.6</p>
+  <h1>Wall power to chip power: the power supply</h1>
+  <p class="lede">About 10 minutes. Every part you've met so far runs on low-voltage <strong>DC</strong>, but the wall gives you high-voltage <strong>AC</strong>. The power supply (PSU) sits in between. Messer's Computer Power video covers power supplies, their specifications, <strong>redundant</strong> power supplies and <strong>efficiency ratings</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> The win: read a power label and tell whether a supply (or a laptop charger) is the right one.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"My laptop says <em>slow charger</em>", "the PC died after it moved to another office", "the server beeps and shows an amber light on one power module". All three are power-supply tickets, and all three are solved by reading a label: the input range, the output watts, and whether there's a second supply.</p>
+  </div>
+
+  <h2>The idea: AC in, DC out</h2>
+  <p>The PSU converts alternating current from the outlet into the direct current the components use. Objective 3.6 lists what you need to know about it:<sup class="cite"><a href="#src-obj">[2]</a></sup></p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Spec</th><th>What it means</th><th>Remember</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Input voltage</strong></td><td>What the wall supplies: <strong>110–120 VAC</strong> (North America) or <strong>220–240 VAC</strong> (much of the rest of the world)<sup class="cite"><a href="#src-obj">[2]</a></sup></td><td>Most modern supplies <strong>auto-switch</strong> and accept both. Older ones have a <strong>manual voltage switch</strong> that must match the outlet<sup class="cite"><a href="#src-messer">[1]</a></sup></td></tr>
+      <tr><td><strong>Output voltage</strong></td><td>The DC <strong>rails</strong> the PSU delivers: <strong>+3.3 V</strong>, <strong>+5 V</strong>, <strong>+12 V</strong><sup class="cite"><a href="#src-obj">[2]</a></sup></td><td><strong>12 V</strong> feeds the hungry parts: CPU, graphics card, fans and motors. 5 V and 3.3 V feed USB, drive electronics and smaller chips</td></tr>
+      <tr><td><strong>+5 V standby</strong></td><td>Some supplies also give <strong>+5 V SB</strong>, which stays on while the PC is "off"<sup class="cite"><a href="#src-messer">[1]</a></sup></td><td>That's how the power button, Wake-on-LAN and USB charging work with the PC shut down: <strong>unplug</strong> before you open the case</td></tr>
+      <tr><td><strong>Connectors</strong></td><td><strong>20+4-pin</strong> motherboard connector, plus CPU, PCIe and SATA power</td><td>Met in <a href="0054-motherboard-power-headers-tpm.html">lesson 0054</a>; each is keyed so it fits one way</td></tr>
+      <tr><td><strong>Wattage rating</strong></td><td>The most power the PSU can deliver to the parts</td><td><strong>Watts = volts × amps</strong>. Add up what the parts need and leave headroom</td></tr>
+      <tr><td><strong>Energy efficiency</strong></td><td>How much wall power ends up as DC power; the rest becomes <strong>heat</strong></td><td>Shown by the <strong>80 Plus</strong> badge (below)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Watts, volts and amps</h3>
+  <p><strong>Volts</strong> are the electrical "pressure", <strong>amps</strong> are how much current flows, and <strong>watts</strong> are the work done: multiply the first two. A laptop brick that says <code>Output 20V ⎓ 3.25A</code> delivers 20 × 3.25 = <strong>65 W</strong>. Swap it for a 45 W charger and the laptop charges slowly, or drains under load even while plugged in.</p>
+
+  <h3>Two kinds of supply you must name</h3>
+  <ul>
+    <li><strong>Redundant power supply</strong>: two (or more) supplies in one system, each able to run it alone. If one fails, the other carries on, and in servers the failed module can usually be <strong>hot-swapped</strong> (replaced without shutting down).<sup class="cite"><a href="#src-messer">[1]</a></sup> Plug each one into a <em>different</em> power source for real protection.</li>
+    <li><strong>Modular power supply</strong>: cables <strong>unplug from the PSU</strong>, so you attach only the ones you need. Less clutter means better airflow and easier builds; it costs more. <strong>Non-modular</strong> = all cables fixed; <strong>semi-modular</strong> = the main motherboard and CPU cables fixed, the rest detachable.<sup class="cite"><a href="#src-corsair">[3]</a></sup></li>
+  </ul>
+
+  <h3>Efficiency: the 80 Plus badge</h3>
+  <p>No supply converts perfectly; the lost power becomes heat inside the case (which the cooling from <a href="0063-cooling.html">lesson 0063</a> must remove). <strong>80 Plus</strong> certifies a minimum efficiency at 20%, 50% and 100% load. The tiers for a standard 115 V desktop supply:<sup class="cite"><a href="#src-80plus">[4]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Badge</th><th>80 Plus</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Platinum</th><th>Titanium</th></tr></thead>
+    <tbody>
+      <tr><td>Efficiency at 50% load</td><td>80%</td><td>85%</td><td>88%</td><td>90%</td><td>92%</td><td>94%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sidenote">You don't need the percentages for the exam; know that a higher tier wastes less power as heat. The certifier has since added a Ruby tier above Titanium.<sup class="cite"><a href="#src-80plus">[4]</a></sup></p>
+
+  <div class="callout win">
+    <span class="label">Rule of thumb</span>
+    <p><strong>AC in, DC out. Check the input range, then the output watts (V × A). Two supplies = redundant. Detachable cables = modular. Higher 80 Plus tier = less heat.</strong> And never open the PSU itself: its capacitors can hold a dangerous charge after it's unplugged.</p>
+  </div>
+
+  <h2>Try it (2 minutes)</h2>
+  <ol>
+    <li>Pick up a laptop charger (or look at the sticker on a desktop's power supply). Find the <strong>Input</strong> line. <code>100–240V ~ 50/60Hz</code> means it auto-switches: it works on either side of the ocean with just a plug adapter.</li>
+    <li>Find the <strong>Output</strong> line, e.g. <code>20V ⎓ 3.25A</code>. Multiply volts × amps to get watts, and compare with the number printed on the charger (often "65W").</li>
+    <li>On a desktop PSU label, look for the rail table (+3.3V, +5V, +12V, +5VSB) and the total wattage.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a PC draws 450 W of DC power from a supply that is 90% efficient. About how much does it pull from the wall, and where does the difference go? <span class="hint">(then click to check)</span></summary>
+    <p>450 ÷ 0.90 = <strong>500 W</strong> from the wall. The missing <strong>50 W becomes heat</strong> inside the PSU, which its fan blows out. A less efficient supply makes more heat and a bigger power bill for the same work.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">An older desktop is shipped to an office where outlets supply 230 V. Its power supply has a red switch on the back, set to 115. What should the tech do before plugging it in?</p>
+    <ul class="choices">
+      <li><button class="choice">Buy a higher wattage power supply</button></li>
+      <li><button class="choice">Swap in an 80 Plus unit</button></li>
+      <li><button class="choice" data-correct>Set the switch to 230 V</button></li>
+      <li><button class="choice">Leave it alone; supplies always auto-switch</button></li>
+    </ul>
+    <div class="explain" hidden>A supply with a <strong>manual voltage switch</strong> must match the outlet. Modern supplies usually auto-switch, but this one has a switch, so it doesn't.<sup class="cite"><a href="#src-messer">[1]</a></sup> Wattage and efficiency don't change which input voltage it expects.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's laptop shows a "slow charger" warning and its battery drains during video calls while plugged in. The original brick read <code>20V ⎓ 3.25A</code>; the replacement is a 45 W USB-C charger. What's the cause?</p>
+    <ul class="choices">
+      <li><button class="choice">The cable carries AC, not DC</button></li>
+      <li><button class="choice" data-correct>The new brick supplies less wattage</button></li>
+      <li><button class="choice">The laptop needs 230 volt input</button></li>
+      <li><button class="choice">The battery has a bad rail</button></li>
+    </ul>
+    <div class="explain" hidden>Watts = volts × amps: 20 × 3.25 = <strong>65 W</strong>. A 45 W charger can't keep up under load, so the battery makes up the difference. The fix is a charger rated for at least the original wattage.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A file server must keep running if one power supply fails, and the failed part must be replaceable without shutting it down. What should it have?</p>
+    <ul class="choices">
+      <li><button class="choice">One larger, fully modular supply</button></li>
+      <li><button class="choice">One 80 Plus Titanium supply</button></li>
+      <li><button class="choice">A UPS under the desk</button></li>
+      <li><button class="choice" data-correct>Two redundant hot-swappable power supplies</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Redundant</strong> supplies each can run the system alone, so one can fail (and be hot-swapped) while the other keeps it up.<sup class="cite"><a href="#src-messer">[1]</a></sup> A single supply, however good, is still one point of failure, and a UPS protects against outlet power loss, not a failed PSU.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tech is building a compact PC. The case is cramped, and a bundle of unused power cables is blocking airflow. Which supply would have avoided this?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>A modular power supply</button></li>
+      <li><button class="choice">A redundant power supply</button></li>
+      <li><button class="choice">A higher-wattage power supply</button></li>
+      <li><button class="choice">An auto-switching power supply</button></li>
+    </ul>
+    <div class="explain" hidden>With a <strong>modular</strong> supply you attach only the cables you need, so nothing unused clutters the case and blocks airflow.<sup class="cite"><a href="#src-corsair">[3]</a></sup> Auto-switching is about input voltage, not cables.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: name the two input voltage ranges, the three output rails, and the formula for watts. <span class="hint">(then click to check)</span></summary>
+    <p>Input <strong>110–120 VAC</strong> or <strong>220–240 VAC</strong>. Output <strong>+3.3 V, +5 V, +12 V</strong> DC (12 V for CPU, GPU, fans). <strong>Watts = volts × amps.</strong></p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A disk larger than 2 TB needs to be the boot drive. Which firmware type and partition style does it need? <span class="hint">(<a href="0058-the-bios-uefi.html">lesson 0058</a>, 7 days ago)</span></summary>
+    <p><strong>UEFI</strong> with a <strong>GPT</strong> partition table. Legacy BIOS with MBR can't boot past 2 TB.</p>
+  </details>
+
+  <details class="recall">
+    <summary>An NVMe M.2 SSD isn't detected in a laptop's M.2 slot, though it fits. What's the likely reason, and what do you check? <span class="hint">(<a href="0051-m2-msata-flash-optical.html">lesson 0051</a>, 14 days ago)</span></summary>
+    <p>The slot may support <strong>SATA only</strong>. M.2 is a form factor that can carry SATA or NVMe (PCIe), so check the laptop's manual for what the slot supports.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A designer needs a monitor for print work, and a gamer wants smoother motion. Which display attribute matters most to each? <span class="hint">(<a href="0035-display-attributes.html">lesson 0035</a>, 30 days ago)</span></summary>
+    <p>The designer: <strong>color gamut</strong> (e.g. Adobe RGB coverage). The gamer: <strong>refresh rate</strong> in Hz (144–240 Hz instead of 60).</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/computer-power-220-1201/">Computer Power (220-1201, 3.6)</a>: power supplies, power specifications, redundant power supplies, efficiency ratings, +5 V standby, manual vs. automatic input voltage. Free. Back to the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-obj">[2] CompTIA, <a href="https://www.comptia.org/en-us/certifications/a/core-1-v15/">A+ Core 1 (220-1201) exam objectives</a>, 3.6: input 110–120 VAC vs. 220–240 VAC, output 3.3 V vs. 5 V vs. 12 V, 20+4-pin motherboard connector, redundant and modular power supplies, wattage rating, energy efficiency.</p>
+    <p id="src-corsair">[3] Corsair, <a href="https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/fully-modular-psu-vs-regular-psu/">Fully modular PSU vs. regular PSU</a>: non-modular, semi-modular and fully modular cabling, cable management and airflow.</p>
+    <p id="src-80plus">[4] Tom's Hardware, <a href="https://www.tomshardware.com/news/what-80-plus-levels-mean,36721.html">What do 80 Plus Bronze, Silver, Gold and Titanium signify?</a>: minimum efficiency at 20/50/100% load for each tier. See also <a href="https://www.clearesult.com/80plus/program-details">the 80 Plus program</a> (adds Ruby).</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0065, how do I work out what wattage power supply a desktop needs?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0064-week-quiz-2026-11-28.html">← Weekly quiz: Nov 22 – Nov 27</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>

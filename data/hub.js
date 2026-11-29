@@ -1,7 +1,7 @@
 /* Hub data. The teacher updates this file after every lesson; index.html renders it.
    Keep it free of personal data: the site is public. */
 window.HUB = {
-  updated: "2026-11-28",
+  updated: "2026-11-29",
   tracks: [
     {
       id: "it", name: "IT and certs", folder: "it", cls: "track-it", status: "active",
@@ -345,6 +345,11 @@ window.HUB = {
       track: "it", num: "0064", date: "2026-11-28", covers: 0,
       title: "Weekly quiz: Nov 22 – Nov 27",
       path: "it/lessons/0064-week-quiz-2026-11-28.html"
+    },
+    {
+      track: "it", num: "0065", date: "2026-11-29", covers: 1,
+      title: "Wall power to chip power: the power supply",
+      path: "it/lessons/0065-computer-power-supplies.html"
     },
     {
       track: "app", num: "0001", date: "2026-09-28", covers: 0,
