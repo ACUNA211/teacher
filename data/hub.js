@@ -400,6 +400,11 @@ window.HUB = {
       track: "app", num: "0009", date: "2026-11-23", covers: 0,
       title: "Build review: import and export (how the files find each other)",
       path: "app-building/lessons/0009-build-review-2026-11-23.html"
+    },
+    {
+      track: "app", num: "0010", date: "2026-11-30", covers: 0,
+      title: "Build review: three ways a fetch fails (promises in App.tsx)",
+      path: "app-building/lessons/0010-build-review-2026-11-30.html"
     }
   ]
 };

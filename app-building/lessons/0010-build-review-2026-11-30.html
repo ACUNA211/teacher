@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Ways Fetch Fails</title>
+<meta name="description" content="App building lesson 0010, build review for 2026-11-30: how two-player-bg-finder loads games.json. Promises as JavaScript's Task, the .then chain, Promise.reject, the three ways a fetch can fail, and the Vite dev server's HTML fallback that turns a wrong URL into 'Unexpected token <'.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-app">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>App building</span>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+<main>
+  <p class="kicker">App building · Lesson 0010 · Build review, week of 2026-11-23</p>
+  <h1>Three ways a fetch fails: promises in <code>App.tsx</code></h1>
+  <p class="lede">About 10 minutes. By the end you can read the four-line <code>fetch</code> chain in <code>App.tsx</code> step by step, name the three different ways it can fail, and predict which error message each one puts on the page.</p>
+
+  <div class="callout">
+    <span class="label">New activity elsewhere</span>
+    <p>New activity in <strong>charla</strong>, <strong>Pace-Coach</strong> and <strong>basketball-tcg</strong>. Want any of them registered for Monday reviews? Tell your teacher.</p>
+  </div>
+
+  <div class="callout">
+    <span class="label">What got built this week</span>
+    <p>Nothing new in <a href="https://github.com/ACUNA211/two-player-bg-finder">two-player-bg-finder</a>. The last commit is still <a href="https://github.com/ACUNA211/two-player-bg-finder/commit/3a77ac7">3a77ac7</a> (2026-09-26), so we read existing code again. Lesson 0001 skimmed past the <code>fetch</code> lines to get to the types. Today we slow down on them, because "the data won't load" is the bug you're most likely to debug on your own.</p>
+  </div>
+
+  <h2>1. A Promise is a <code>Task</code></h2>
+  <p>Here is the whole loading code from <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/App.tsx"><code>web/src/App.tsx</code></a>:</p>
+<pre><code>const [data, setData] = useState&lt;GamesFile | null&gt;(null);
+const [error, setError] = useState&lt;string | null&gt;(null);
+
+useEffect(() =&gt; {
+  fetch("/games.json")                                                         <span class="hl">// ①</span>
+    .then((r) =&gt; (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))  <span class="hl">// ②</span>
+    .then(setData, (e: Error) =&gt; setError(e.message));                          <span class="hl">// ③</span>
+}, []);</code></pre>
+  <p>A <em>Promise</em> is JavaScript's <code>Task&lt;T&gt;</code>: an object standing for a value that isn't here yet. It ends up either <em>fulfilled</em> (with a value, like a <code>Task</code> that completed) or <em>rejected</em> (with an error, like a faulted <code>Task</code>). Two rules make the chain work:<sup class="cite"><a href="#src-mdn">[1]</a></sup></p>
+  <ul>
+    <li><strong><code>.then(onFulfilled, onRejected)</code> returns a new Promise.</strong> That's why you can keep chaining. It's C#'s <code>ContinueWith</code>, except you can pass a second callback for the failure case. <code>.catch(f)</code> is short for <code>.then(null, f)</code>.</li>
+    <li><strong>If a callback returns a Promise, the chain waits for it.</strong> <code>r.json()</code> returns a Promise (reading and parsing the body takes time), so step ③ runs only once parsing has finished, with the parsed object, not with the Promise.</li>
+  </ul>
+  <p>Read as C# with <code>await</code>, the same logic is:</p>
+<pre><code>// C# sketch of the same chain
+try {
+    var r = await http.GetAsync("/games.json");                  // ①
+    if (!r.IsSuccessStatusCode) throw new Exception($"HTTP {(int)r.StatusCode}");  // ②
+    var data = await r.Content.ReadFromJsonAsync&lt;GamesFile&gt;();    // ②
+    setData(data);                                               // ③
+} catch (Exception e) { setError(e.Message); }                  // ③</code></pre>
+  <p>JavaScript has <code>async</code>/<code>await</code> too, and MDN calls it the same thing with nicer syntax: it "builds on promises".<sup class="cite"><a href="#src-mdn">[1]</a></sup> Two bits of syntax in step ②: <code>`HTTP ${r.status}`</code> is a <em>template literal</em>, C#'s <code>$"HTTP {r.status}"</code> with backticks; and <code>Promise.reject(x)</code> makes an already-failed Promise, the closest thing to <code>throw</code> inside an expression.</p>
+
+  <h2>2. Three ways it fails</h2>
+  <p>The surprise for C# developers: <strong><code>fetch</code> does not fail on a 404.</strong> MDN: a <code>fetch()</code> promise "only rejects when the request fails", for example a network error, and "does not reject if the server responds with HTTP status codes that indicate errors (<code>404</code>, <code>504</code>, etc.)".<sup class="cite"><a href="#src-fetch">[2]</a></sup> Any answer from the server counts as success. You have to check <code>r.ok</code>, which is true only for status 200–299.<sup class="cite"><a href="#src-fetch">[2]</a></sup> That's the job of step ②. So there are three separate failure paths, and all three land in the same <code>onRejected</code> at step ③:</p>
+  <table>
+    <thead><tr><th>What went wrong</th><th>Where it fails</th><th>The page says</th></tr></thead>
+    <tbody>
+      <tr><td>No answer at all (offline, blocked, bad URL)</td><td>① <code>fetch</code> rejects</td><td>the browser's own message, e.g. <code>Failed to fetch</code> in Chrome</td></tr>
+      <tr><td>Server answers with an error code</td><td>② <code>r.ok</code> is false, so <code>Promise.reject</code></td><td><code>HTTP 404</code></td></tr>
+      <tr><td>Server answers 200, but the body isn't JSON</td><td>② <code>r.json()</code> rejects</td><td><code>Unexpected token '&lt;', "&lt;!doctype "... is not valid JSON</code></td></tr>
+    </tbody>
+  </table>
+  <p>Why does the <code>onRejected</code> at ③ catch failures from ① and ②? A rejection skips every <code>onFulfilled</code> and travels down the chain to the first failure handler it finds, the way an exception unwinds to the nearest <code>catch</code>.<sup class="cite"><a href="#src-mdn">[1]</a></sup> Remove step ②'s <code>r.ok</code> check and the 404 page would go straight to <code>r.json()</code> instead, giving you path 3's confusing message for a path 2 problem.</p>
+
+  <div class="callout">
+    <span class="label">The "Unexpected token &lt;" trap</span>
+    <p>Path 3 happens more often than you'd think. I ran it: with <code>npm run dev</code> going, a request for a file that doesn't exist, like <code>/nope.json</code>, does <em>not</em> get a 404. Vite's dev server answers <code>200</code> with <code>index.html</code>, because it's built for single-page apps and falls back to the page for any unknown address the request will accept HTML for (and <code>fetch</code> accepts anything by default).<sup class="cite"><a href="#src-vite">[4]</a></sup> So <code>r.ok</code> is true, <code>r.json()</code> tries to parse <code>&lt;!doctype html&gt;</code>, and the page says <code>Unexpected token '&lt;'</code>. When you see that error anywhere, read it as: "I asked for JSON and got an HTML page." Check the URL first.</p>
+  </div>
+
+  <h2>3. Why not <code>useEffect(async () =&gt; …)</code>?</h2>
+  <p>You might want to rewrite this with <code>await</code>. You can't put <code>async</code> on the effect function itself. React lets the setup function return only one thing: a <em>cleanup function</em>.<sup class="cite"><a href="#src-react">[3]</a></sup> An <code>async</code> function always returns a Promise, so React would get a Promise where it expects a function. react.dev's own <code>await</code> version declares an <code>async</code> function <em>inside</em> the effect and calls it:<sup class="cite"><a href="#src-react">[3]</a></sup></p>
+<pre><code>useEffect(() =&gt; {
+  async function startFetching() { … await … }
+  let ignore = false;
+  startFetching();
+  return () =&gt; { ignore = true; };   // cleanup
+}, [person]);</code></pre>
+  <p>That <code>ignore</code> flag protects against <em>race conditions</em>: when the URL changes, an old, slow response could arrive after a newer one.<sup class="cite"><a href="#src-react">[3]</a></sup> <code>App.tsx</code> gets away without it because its URL never changes (<code>[]</code>, lesson 0001). One side effect you may notice: in development, <code>&lt;StrictMode&gt;</code> (in <code>main.tsx</code>, lesson 0009) runs every effect's setup and cleanup one extra time, so the Network tab shows <code>games.json</code> requested twice.<sup class="cite"><a href="#src-react">[3]</a></sup> Harmless here, and it doesn't happen in the built site.</p>
+
+  <div class="callout">
+    <span class="label">The big idea</span>
+    <p>A Promise is a <code>Task</code>: <code>.then</code> is <code>await</code>, and a rejection falls through to the next failure handler like an exception. <code>fetch</code> only rejects when there's no answer at all; a 404 is a normal answer you must check with <code>r.ok</code>. When loading fails, the error message tells you which of the three paths you're on: a browser message (no answer), <code>HTTP 404</code> (wrong status), or <code>Unexpected token</code> (you got HTML, not JSON).</p>
+  </div>
+
+  <h2>Practice</h2>
+  <section class="quiz">
+    <p class="q">The site shows <em>Could not load games: Unexpected token '&lt;', "&lt;!doctype "... is not valid JSON</em> while you run <code>npm run dev</code>. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">games.json has a missing comma inside it</button></li>
+      <li><button class="choice">The network dropped while the page loaded</button></li>
+      <li><button class="choice" data-correct>The fetch URL names a missing file</button></li>
+      <li><button class="choice">The Game type disagrees with the data</button></li>
+    </ul>
+    <div class="explain" hidden><code>&lt;!doctype</code> is the first thing in an HTML page, so the server sent HTML, not broken JSON. In dev, Vite answers any unknown address with <code>index.html</code> and status 200. A broken comma would give an error about the JSON's own text, a network drop would reject at <code>fetch</code> with a browser message, and the <code>Game</code> type doesn't exist at run time (lesson 0001).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Someone deletes the <code>r.ok ? … :</code> check, leaving <code>.then((r) =&gt; r.json())</code>. A real static host answers <code>404</code> with an HTML error page. What does the page now show?</p>
+    <ul class="choices">
+      <li><button class="choice">Could not load games: HTTP 404</button></li>
+      <li><button class="choice" data-correct>A JSON parse error about HTML</button></li>
+      <li><button class="choice">Loading… forever, with no error shown</button></li>
+      <li><button class="choice">An empty table with zero games</button></li>
+    </ul>
+    <div class="explain" hidden>Without the check, a 404 is treated as success (<code>fetch</code> only rejects when there's no answer at all), so <code>r.json()</code> tries to parse the HTML error page and rejects with a <code>SyntaxError</code>. The error still reaches <code>setError</code>, but the message hides the real cause. That's exactly why step ② checks <code>r.ok</code> first.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">In step ②, what does returning <code>r.json()</code> from the callback do for step ③?</p>
+    <ul class="choices">
+      <li><button class="choice">setData receives a Promise instead of data</button></li>
+      <li><button class="choice">Step ③ runs at once, before parsing</button></li>
+      <li><button class="choice">It blocks the browser until parsing finishes</button></li>
+      <li><button class="choice" data-correct>Step ③ waits and gets parsed object</button></li>
+    </ul>
+    <div class="explain" hidden>When a <code>.then</code> callback returns a Promise, the next step waits for it and receives its result: the parsed <code>GamesFile</code>. Nothing blocks; the browser keeps drawing (<em>Loading…</em>) while it waits. It's the same as <code>var data = await r.Content.ReadFromJsonAsync&lt;GamesFile&gt;()</code>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An AI "modernizes" the code to <code>useEffect(async () =&gt; { const r = await fetch(…); … }, [])</code>. Why does react.dev avoid this shape?</p>
+    <ul class="choices">
+      <li><button class="choice">await is not allowed inside React components</button></li>
+      <li><button class="choice" data-correct>The effect returns a Promise, not cleanup</button></li>
+      <li><button class="choice">async functions cannot call fetch in browsers</button></li>
+      <li><button class="choice">The dependency array stops working with async</button></li>
+    </ul>
+    <div class="explain" hidden>An effect's setup function may return only a cleanup function. An <code>async</code> function always returns a Promise, so React would get the wrong kind of value. The fix react.dev shows: declare an <code>async</code> function inside the effect and call it.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Try it in your copy (5 minutes)</h2>
+  <ol>
+    <li>In your local <code>two-player-bg-finder</code>, <code>cd web</code>, <code>git pull</code> and <code>npm run dev</code>. Open the page, then the browser's DevTools Network tab, and reload. Find the <code>games.json</code> request. How many times does it appear, and what status does it have?</li>
+    <li>In <code>App.tsx</code>, change <code>"/games.json"</code> to <code>"/gamez.json"</code>. <strong>Predict</strong> which row of the table you'll hit and the exact message, then save and look.</li>
+    <li>Change it back. In Chrome DevTools, right-click the <code>games.json</code> request and choose "Block request URL", then reload. Which row is this?</li>
+    <li>Unblock it, and undo any edits with <code>git checkout src</code>. Run <code>npm test</code> to check all 23 tests still pass.</li>
+  </ol>
+  <details class="recall">
+    <summary>What should you see? <span class="hint">(after trying it)</span></summary>
+    <p>Step 1: <code>games.json</code> twice, both <code>200</code>, because of StrictMode's extra setup in dev. Step 2: row 3, <em>Could not load games: Unexpected token '&lt;', "&lt;!doctype "... is not valid JSON</em> (I checked that Vite answers <code>/nope.json</code> with <code>200</code> and the HTML page; not <code>HTTP 404</code>!). Step 3: row 1, a browser message such as <em>Failed to fetch</em>. I ran the dev server and the tests in this week's automated session but couldn't click through a real browser, so tell your teacher if you see something different.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Spaced review from lesson 0009: <code>App.tsx</code> starts with <code>import type { GamesFile } from "./types";</code>. Does that line help catch a bad <code>games.json</code> at run time? <span class="hint">(answer, then click)</span></summary>
+    <p>No. A type-only import is erased before the browser runs, and <code>r.json()</code> is typed <code>any</code>, so nothing checks the parsed data against <code>GamesFile</code> (lesson 0001). The three failure paths above only catch "no answer", "bad status" and "not JSON at all". JSON with the wrong shape loads fine and breaks later. Checking the shape at run time is what a library like Zod is for: it's in your queue.</p>
+  </details>
+
+  <div class="callout source" id="src-mdn">
+    <span class="label">Primary source: read next</span>
+    <p>[1] MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises">Using promises</a>. Read "Chaining", "Error handling" and the <code>async</code>/<code>await</code> comparisons. About 20 minutes.</p>
+    <p id="src-fetch">[2] MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch"><code>Window: fetch()</code></a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response/ok"><code>Response.ok</code></a>.</p>
+    <p id="src-react">[3] react.dev, <a href="https://react.dev/reference/react/useEffect"><code>useEffect</code></a>: parameters, "Fetching data with Effects" and the Strict Mode caveat.</p>
+    <p id="src-vite">[4] Vite source, <a href="https://github.com/vitejs/vite/blob/main/packages/vite/src/node/server/middlewares/htmlFallback.ts"><code>htmlFallback.ts</code></a> (the dev server's single-page-app fallback), confirmed by running the repo's dev server. Code is quoted from the repo at <code>3a77ac7</code>.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In app lesson 0010, how would App.tsx look rewritten with async/await?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0009-build-review-2026-11-23.html">← 0009 Import and export</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next build review: next Monday →</span>
+</nav>
+</body>
+</html>
