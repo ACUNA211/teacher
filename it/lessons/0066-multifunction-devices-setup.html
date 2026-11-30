@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting Up a Printer</title>
+<meta name="description" content="IT lesson 0066: A+ objective 3.7, multifunction devices part 1. Unboxing and placing a printer or multifunction device, choosing a driver (PCL vs. PostScript), firmware updates, connecting by USB, Ethernet or Wi-Fi, and sharing through a print server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0066 · A+ Core 1, objective 3.7</p>
+  <h1>Out of the box and onto the network: setting up a printer</h1>
+  <p class="lede">About 10 minutes. A <strong>multifunction device</strong> (MFD) is one box that prints, scans, copies and sometimes faxes.<sup class="cite"><a href="#src-messer">[1]</a></sup> Objective 3.7 asks you to deploy and configure one.<sup class="cite"><a href="#src-obj">[2]</a></sup> Today is the first half: <strong>place it, pick a driver, update its firmware, connect it, share it</strong>. Next lesson finishes the video with settings, security and scanning. The win: look at a PC's printer list and tell how each printer is connected and which driver it uses.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"Nobody can print since Monday" is one of the most common office tickets, and it is rarely the paper. It's usually how the device is <em>connected</em> (its address changed, it's tied to one PC by USB) or which <em>driver</em> the PCs use. In Microsoft 365 shops, printers can also be published through <strong>Universal Print</strong>, a cloud print service tied to Microsoft Entra ID, and pushed to users with an Intune settings catalog policy.<sup class="cite"><a href="#src-up">[5]</a></sup></p>
+  </div>
+
+  <h2>1. Unbox and place it</h2>
+  <p>Read the setup guide first: it lists the packing tape, foam and shipping locks to remove, and how to install the toner or ink.<sup class="cite"><a href="#src-place">[3]</a></sup> Then pick the spot:</p>
+  <ul>
+    <li><strong>Weight</strong>: office MFDs are heavy. Use two people or a cart, and lift with your legs.</li>
+    <li><strong>Surface and space</strong>: flat and stable, with clearance for <strong>ventilation</strong>, paper trays and doors that open.<sup class="cite"><a href="#src-place">[3]</a></sup></li>
+    <li><strong>Power and network</strong>: near an outlet and, for a wired device, a network jack. Not in a walkway where people trip on cables.</li>
+    <li><strong>Temperature</strong>: if it arrived cold from a truck, let it reach room temperature before powering on (many manufacturers say so, to avoid condensation inside).</li>
+  </ul>
+
+  <h2>2. Pick the driver, update the firmware</h2>
+  <p>The <strong>driver</strong> translates what an app wants to print into a language the printer understands. It must match the operating system <em>and</em> its architecture (a 64-bit Windows needs a 64-bit driver). Many office devices offer two languages:<sup class="cite"><a href="#src-pcl">[4]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>PCL (Printer Command Language)</th><th>PostScript (PS)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>From</strong></td><td>HP</td><td>Adobe</td></tr>
+      <tr><td><strong>How it works</strong></td><td><strong>Device-dependent</strong>: the printer fills in some of the page (fonts, graphics)</td><td><strong>Device-independent</strong>: the PC describes the whole page</td></tr>
+      <tr><td><strong>Good at</strong></td><td>Fast, efficient everyday office printing</td><td>Graphics and publishing: the page looks the <strong>same on every printer</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Firmware</strong> is the software inside the device. Manufacturers release updates to fix bugs and add features, so check for one at setup and when a known problem appears.<sup class="cite"><a href="#src-messer">[1]</a></sup> It's the same idea as the BIOS updates in <a href="0058-the-bios-uefi.html">lesson 0058</a>: don't cut the power mid-update.</p>
+
+  <h2>3. Connect it, then share it</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Connection</th><th>Who can print</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>USB</strong></td><td>The one PC it's plugged into</td><td>Simple. Others can print only if that PC <strong>shares</strong> it and stays on</td></tr>
+      <tr><td><strong>Ethernet</strong></td><td>Anyone on the network</td><td>The usual office choice. Give it a fixed address: a <strong>DHCP reservation</strong> (<a href="0014-dhcp-scopes-leases.html">lesson 0014</a>) or a static IP, so the PCs' printer port doesn't break</td></tr>
+      <tr><td><strong>Wireless</strong></td><td>Anyone on the Wi-Fi</td><td>Joins the access point like a laptop does; some also offer <strong>Wi-Fi Direct</strong> straight to a phone or laptop</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Two ways to share one device with many people:</p>
+  <ul>
+    <li><strong>Printer sharing</strong>: in Windows, the printer's properties have a <strong>Sharing</strong> tab where you turn sharing on and choose the name others see on the network.<sup class="cite"><a href="#src-messer">[1]</a></sup> The sharing PC becomes a small print server.</li>
+    <li><strong>Print server</strong>: a dedicated server holds the queues and drivers for many printers. PCs connect to the server, which hands them the right driver, and IT manages everything in one place. Universal Print is the cloud version of this idea.<sup class="cite"><a href="#src-up">[5]</a></sup></li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Rule of thumb</span>
+    <p><strong>Place it with room to breathe. Driver matches the OS and bitness; PCL for everyday speed, PostScript for exact graphics. Update firmware. Ethernet + reserved address for shared office devices; a print server when there are many.</strong></p>
+  </div>
+
+  <h2>Try it (2 minutes)</h2>
+  <p>On any Windows PC, open PowerShell (no admin needed) and run:<sup class="cite"><a href="#src-ps">[6]</a></sup></p>
+  <pre><code>Get-Printer | Format-Table Name, DriverName, PortName, Shared</code></pre>
+  <ol>
+    <li>Read the <strong>PortName</strong> column. <code>USB001</code> means a USB printer. An IP address (or a name containing one) means a TCP/IP network port. <code>WSD-…</code> means Windows found it on the network by itself. <code>PORTPROMPT:</code> or similar belongs to "print to PDF"-style software printers.</li>
+    <li>Read <strong>DriverName</strong>: names often end in <code>PCL6</code>, <code>PS</code> or "Class Driver".</li>
+    <li>Run <code>Get-PrinterDriver | Format-Table Name, PrinterEnvironment</code>. On 64-bit Windows the environment reads <code>Windows x64</code>.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a network printer has a TCP/IP port at 192.0.2.50. After a power cut it comes back as 192.0.2.77. What do users see, and what prevents it next time? <span class="hint">(then click to check)</span></summary>
+    <p>The PCs still send jobs to <strong>.50</strong>, where nothing answers, so jobs sit in the queue or error out. Prevent it with a <strong>DHCP reservation</strong> for the printer's MAC address (or a static IP outside the scope).</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">The marketing team prints a brochure on two different office printers, and the fonts and graphics come out slightly different on each. Which change makes the output consistent?</p>
+    <ul class="choices">
+      <li><button class="choice">Update the printer firmware</button></li>
+      <li><button class="choice" data-correct>Install the PostScript driver</button></li>
+      <li><button class="choice">Install the PCL driver</button></li>
+      <li><button class="choice">Share it through USB</button></li>
+    </ul>
+    <div class="explain" hidden><strong>PostScript</strong> is device-independent: the PC describes the whole page, so it prints the same on every PostScript printer. <strong>PCL</strong> lets each printer fill in fonts and graphics, which is where the differences come from.<sup class="cite"><a href="#src-pcl">[4]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An MFD freezes whenever someone scans a large job. The manufacturer's release notes say a newer version fixes this exact problem. What should you update?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>The multifunction device's firmware</button></li>
+      <li><button class="choice">The PCL print driver</button></li>
+      <li><button class="choice">Each user's Windows version</button></li>
+      <li><button class="choice">The DHCP lease time</button></li>
+    </ul>
+    <div class="explain" hidden>The scan runs <em>inside the device</em>, so the fix lives in its <strong>firmware</strong>. Manufacturers release firmware updates to fix bugs and add features.<sup class="cite"><a href="#src-messer">[1]</a></sup> A print driver only affects printing from the PC.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A new MFD is plugged into the receptionist's PC by USB. Other staff can print to it only while that PC is on. Ten people need it all day. What's the best fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Install PostScript on every PC</button></li>
+      <li><button class="choice">Add a second USB cable</button></li>
+      <li><button class="choice" data-correct>Connect it by Ethernet instead</button></li>
+      <li><button class="choice">Keep that PC always on</button></li>
+    </ul>
+    <div class="explain" hidden>A USB printer shared from a PC depends on that PC. On <strong>Ethernet</strong> (with a reserved address) the device is on the network by itself, so anyone can print whether or not the receptionist's PC is running.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A company has 60 PCs and four MFDs. IT wants one place to manage the print queues and to hand PCs the right driver automatically. What fits?</p>
+    <ul class="choices">
+      <li><button class="choice">USB cables to each</button></li>
+      <li><button class="choice">PostScript drivers on each</button></li>
+      <li><button class="choice">Wi-Fi Direct to each</button></li>
+      <li><button class="choice" data-correct>A dedicated print server</button></li>
+    </ul>
+    <div class="explain" hidden>A <strong>print server</strong> holds the queues and drivers centrally; PCs connect to it and get the matching driver. Universal Print offers the same idea as a cloud service.<sup class="cite"><a href="#src-up">[5]</a></sup></div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the two driver languages and who made each, and the three ways to connect a printer. <span class="hint">(then click to check)</span></summary>
+    <p><strong>PCL</strong> (HP, device-dependent, fast) and <strong>PostScript</strong> (Adobe, device-independent, consistent graphics). Connect by <strong>USB</strong>, <strong>Ethernet</strong> or <strong>wireless</strong>.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A tech removes a heat sink to reseat a CPU. The old heat sink used a thermal pad. What must happen before it goes back on? <span class="hint">(<a href="0063-cooling.html">lesson 0063</a>, 3 days ago)</span></summary>
+    <p>Replace the <strong>thermal pad</strong> (or clean both surfaces and use fresh thermal paste). A pad is meant for one use: once the heat sink comes off, it must be replaced.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Users keep booting a shared lab PC from their own USB sticks. Which two firmware settings stop that? <span class="hint">(<a href="0059-bios-settings.html">lesson 0059</a>, 7 days ago)</span></summary>
+    <p>Put the internal drive first in the <strong>boot order</strong> and disable USB boot (or USB ports), then set a <strong>supervisor/admin password</strong> so nobody can change the settings back.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A small office wants a 2-drive array that keeps working if either drive dies. Which RAID level, and how much usable space do two 4 TB drives give? <span class="hint">(<a href="0052-raid-levels.html">lesson 0052</a>, 14 days ago)</span></summary>
+    <p><strong>RAID 1</strong> (mirroring): every write goes to both drives, so one can fail. Usable space is <strong>4 TB</strong>, half the raw total. And it's still not a backup.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/multifunction-devices-220-1201/">Multifunction Devices (220-1201, 3.7)</a>: all-in-one printer, scanner and copier; firmware updates fix bugs and add features; printer sharing and the Sharing and Security tabs in printer properties. Free. Today covers the first half; lesson 0067 covers the rest. Back to the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-obj">[2] CompTIA, <a href="https://www.comptia.org/en-us/certifications/a/core-1-v15/">A+ Core 1 (220-1201) exam objectives</a>, 3.7: unbox and choose a setup location, drivers for the OS (PCL vs. PostScript), firmware, connectivity (USB, Ethernet, wireless), printer sharing and print servers, plus configuration settings, security and network scan services (next lesson).</p>
+    <p id="src-place">[3] Xerox, <a href="https://support.xerox.com/en-us/content/152621">Multifunction printer: unbox and assemble</a>: an example manufacturer setup guide (packing material, toner, paper tray). Your device's guide is the one to follow.</p>
+    <p id="src-pcl">[4] Xerox, <a href="https://support.xerox.com/en-us/article/KB0065585">PostScript or PCL driver?</a>: PCL is device-dependent (the printer creates some fonts and graphics), PostScript is device-independent and more consistent from printer to printer.</p>
+    <p id="src-up">[5] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-universal-print">Configure Universal Print with the Intune settings catalog</a>: printers registered in Universal Print (Microsoft Entra ID) and deployed to users by policy.</p>
+    <p id="src-ps">[6] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer">Get-Printer</a> and <a href="https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printerdriver">Get-PrinterDriver</a>: list printers, their drivers, ports and sharing state.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0066, when would I pick a static IP over a DHCP reservation for a printer?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0065-computer-power-supplies.html">← Wall power to chip power: the power supply</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
