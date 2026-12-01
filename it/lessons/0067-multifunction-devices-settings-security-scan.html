@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printer Settings, Security, Scanning</title>
+<meta name="description" content="IT lesson 0067: A+ objective 3.7, multifunction devices part 2. Configuration settings (duplex, orientation, trays, quality), security (user authentication, badging, audit logs, secured prints) and network scan services (email, SMB folder, cloud), plus ADF vs. flatbed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0067 · A+ Core 1, objective 3.7</p>
+  <h1>Who printed that? Printer settings, security and scan-to</h1>
+  <p class="lede">About 10 minutes. In <a href="0066-multifunction-devices-setup.html">lesson 0066</a> the multifunction device (MFD) got placed, a driver, firmware, a connection and a share. Today finishes objective 3.7: the <strong>settings</strong> users change, the <strong>security</strong> that decides who may print and who did, and the <strong>network scan services</strong> that send a scan somewhere useful.<sup class="cite"><a href="#src-obj">[2]</a></sup> The win: given a printing or scanning complaint, say which setting, security feature or scan destination is involved.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>Office MFDs are network devices that store and send documents, so they are part of access support. Many check users against a directory (LDAP, <a href="0005-file-sharing-directory-ports.html">lesson 0005</a>) or an identity provider after a <strong>badge</strong> tap.<sup class="cite"><a href="#src-dell">[4]</a></sup> And "scan to folder stopped working" is often an <em>account</em> problem: the device signs in to a file share with a saved account whose password changed.</p>
+  </div>
+
+  <h2>1. Configuration settings</h2>
+  <p>The objective lists four settings.<sup class="cite"><a href="#src-obj">[2]</a></sup> Users usually change them per job in <strong>Printing preferences</strong>; IT can set the defaults for everyone in the printer's properties or on a print server.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Setting</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Duplex</strong></td><td>Print on <strong>both sides</strong> of the page. <em>Long-edge</em> binding flips like a book (portrait); <em>short-edge</em> flips like a wall calendar (landscape). Not every printer can duplex; some need an extra duplex unit.<sup class="cite"><a href="#src-messer">[1]</a></sup></td></tr>
+      <tr><td><strong>Orientation</strong></td><td><strong>Portrait</strong> (tall) or <strong>landscape</strong> (wide)</td></tr>
+      <tr><td><strong>Tray settings</strong></td><td>Which tray feeds the job and what's loaded in it (paper size and type: letter, legal, A4, envelopes, labels, heavier stock). A tray set to the wrong size is a classic cause of a "load paper" prompt.</td></tr>
+      <tr><td><strong>Quality</strong></td><td>Resolution (dpi), draft vs. best, color vs. grayscale: better quality costs more toner or ink and time</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>2. Security: who may print, and who did</h2>
+  <ul>
+    <li><strong>User authentication</strong>: the user proves who they are at the device (username and password, PIN) before printing, copying or scanning. It stops strangers and lets IT track usage per person.<sup class="cite"><a href="#src-ricoh">[3]</a></sup></li>
+    <li><strong>Badging</strong>: authentication by <strong>tapping an ID badge</strong> on a card reader (the RFID/NFC idea from <a href="0009-bluetooth-nfc-rfid-fixed-wireless.html">lesson 0009</a>), often paired with a PIN. Fast for users.<sup class="cite"><a href="#src-dell">[4]</a></sup></li>
+    <li><strong>Audit logs</strong>: a record of who did what and when: sign-ins, failed attempts, print, copy and scan jobs. Used for security reviews and for charging costs back to departments.</li>
+    <li><strong>Secured prints</strong> (also called secure release or pull printing): the job is <strong>held</strong> on the device or server until the user authenticates <em>at the printer</em>. Sensitive pages never sit in the output tray, and forgotten jobs are never printed.</li>
+  </ul>
+  <p>In Windows, the printer's <strong>Security</strong> tab controls which users and groups may print to the shared queue or manage it.<sup class="cite"><a href="#src-messer">[1]</a></sup> That limits who can <em>send</em> jobs; the features above control who can <em>collect</em> them.</p>
+
+  <h2>3. Network scan services</h2>
+  <p>A scan has to land somewhere. The three destinations the objective names:<sup class="cite"><a href="#src-obj">[2]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Scan to…</th><th>How it works</th><th>Watch for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Email</strong></td><td>The device sends the file through a mail server (SMTP, <a href="0004-email-dns-dhcp-ports.html">lesson 0004</a>)</td><td>Large scans hit attachment size limits or fill mailboxes; the mail server must accept the device</td></tr>
+      <tr><td><strong>SMB</strong> (network folder)</td><td>The device saves to a Windows file share (SMB, port 445, <a href="0005-file-sharing-directory-ports.html">lesson 0005</a>), signing in with an account</td><td>That account's password or share permissions change and scans silently fail</td></tr>
+      <tr><td><strong>Cloud services</strong></td><td>The device uploads to cloud storage (often through a vendor app or connector)</td><td>The cloud sign-in or connector expires and needs to be renewed</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Two ways to feed the scanner: the <strong>flatbed</strong> (lift the lid, one page or a book at a time) and the <strong>ADF</strong>, the <strong>automatic document feeder</strong> on top that pulls a stack of loose pages through by itself. A <em>duplex</em> ADF scans both sides in one pass.<sup class="cite"><a href="#src-adf">[5]</a></sup></p>
+
+  <div class="callout win">
+    <span class="label">Rule of thumb</span>
+    <p><strong>Settings: duplex, orientation, tray, quality. Security: prove who you are (password, PIN, badge), log what happened (audit logs), hold the job until you're there (secured prints). Scans go to email, an SMB folder or the cloud; stacks go in the ADF, books on the flatbed.</strong></p>
+  </div>
+
+  <h2>Try it (2 minutes)</h2>
+  <p>On any Windows PC, open PowerShell (no admin needed to read) and run:<sup class="cite"><a href="#src-ps">[6]</a></sup></p>
+  <pre><code>Get-Printer | ForEach-Object { Get-PrintConfiguration -PrinterName $_.Name } |
+  Format-Table PrinterName, DuplexingMode, PaperSize, Color</code></pre>
+  <ol>
+    <li><strong>DuplexingMode</strong> reads <code>OneSided</code>, <code>TwoSidedLongEdge</code> or <code>TwoSidedShortEdge</code>: the default duplex setting for that printer.</li>
+    <li><strong>PaperSize</strong> is the default paper (<code>Letter</code>, <code>A4</code>…). <strong>Color</strong> <code>True</code> means color by default, <code>False</code> grayscale.</li>
+    <li>The matching <code>Set-PrintConfiguration</code> changes these defaults, but needs admin rights. On a real fleet, set defaults on the print server or by policy, not PC by PC.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: an MFD scans to a shared folder using a service account. Scans fail starting the morning after that account's password expired. What's the fix? <span class="hint">(then click to check)</span></summary>
+    <p>Update the saved password in the MFD's scan-to-SMB settings (and keep the account's password from expiring without notice, per your company's policy). The device, network and share are fine; its <strong>sign-in to the share</strong> is what broke.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">HR prints salary letters to a shared MFD, and twice a letter was picked up by the wrong person. Which feature stops pages waiting in the tray?</p>
+    <ul class="choices">
+      <li><button class="choice">Audit logs on the device</button></li>
+      <li><button class="choice">Duplex printing by default</button></li>
+      <li><button class="choice" data-correct>Secured prints with release</button></li>
+      <li><button class="choice">Scan to SMB folder</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Secured prints</strong> hold the job until the owner authenticates at the device, so nothing sits in the tray. Audit logs only record who printed; they don't protect the page.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Management wants to know which department used the most color pages last quarter, and who tried to sign in to the copier after hours. What provides that?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>The device's audit logs</button></li>
+      <li><button class="choice">The tray settings page</button></li>
+      <li><button class="choice">A PostScript print driver</button></li>
+      <li><button class="choice">The printer's Sharing tab</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Audit logs</strong> record sign-ins, failed attempts and each print, copy and scan job, which is what both questions need. With user authentication on, every entry has a name attached.<sup class="cite"><a href="#src-ricoh">[3]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user prints a landscape event flyer two-sided, and the back of every page comes out upside down when flipped. Which setting needs changing?</p>
+    <ul class="choices">
+      <li><button class="choice">Tray to legal paper</button></li>
+      <li><button class="choice">Quality to best resolution</button></li>
+      <li><button class="choice">Orientation to portrait mode</button></li>
+      <li><button class="choice" data-correct>Duplex to short edge</button></li>
+    </ul>
+    <div class="explain" hidden>Landscape pages that flip top-to-bottom need <strong>short-edge</strong> duplex (like a wall calendar). Long-edge is for portrait pages that flip like a book. Changing the orientation would ruin the flyer's layout.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A legal assistant must scan a 40-page loose contract into the team's shared folder. Which combination fits best?</p>
+    <ul class="choices">
+      <li><button class="choice">Flatbed, then scan to email</button></li>
+      <li><button class="choice" data-correct>ADF, then scan to SMB</button></li>
+      <li><button class="choice">Flatbed, then scan to cloud</button></li>
+      <li><button class="choice">ADF, then secured print release</button></li>
+    </ul>
+    <div class="explain" hidden>Forty loose pages go in the <strong>ADF</strong>, which feeds them by itself. A shared folder is a Windows file share, so the destination is <strong>scan to SMB</strong>. Email could also hit attachment size limits for a large scan.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the four configuration settings, the four security features, and the three scan destinations in objective 3.7. <span class="hint">(then click to check)</span></summary>
+    <p>Settings: <strong>duplex, orientation, tray settings, quality</strong>. Security: <strong>user authentication, badging, audit logs, secured prints</strong>. Scan to: <strong>email, SMB, cloud services</strong>.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A laptop's motherboard is replaced, and on first boot BitLocker asks for the recovery key. Why? <span class="hint">(<a href="0060-hsm-and-tpm.html">lesson 0060</a>, 7 days ago)</span></summary>
+    <p>BitLocker's key was sealed in the <strong>TPM</strong> on the old board. The new board has a different TPM that doesn't hold that key, so the drive can only be unlocked with the <strong>recovery key</strong>.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A customer buys a micro-ATX board for an ATX case, then a full ATX board for a Mini-ITX case. Which one fits? <span class="hint">(<a href="0053-motherboard-form-factors.html">lesson 0053</a>, 14 days ago)</span></summary>
+    <p>The <strong>micro-ATX board in the ATX case</strong> fits: a smaller board fits a bigger case (the mounting holes line up). A full ATX board is far too big for a Mini-ITX case.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A new office needs 10 Gbps copper runs of 80 m above a drop ceiling that carries return air. Which cable category and which jacket? <span class="hint">(<a href="0037-network-cables-twisted-pair.html">lesson 0037</a>, 30 days ago)</span></summary>
+    <p><strong>Cat 6A</strong> (Cat 6 only reaches 10 Gbps to 55 m) with a <strong>plenum-rated</strong> jacket, because the ceiling space moves air and ordinary PVC gives off toxic smoke in a fire.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/multifunction-devices-220-1201/">Multifunction Devices (220-1201, 3.7)</a>: watch the whole video now; lessons 0066 and 0067 together cover it. Messer also notes that not every printer supports duplex, and covers the Sharing and Security tabs in printer properties. Free. Back to the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-obj">[2] CompTIA, <a href="https://www.comptia.org/en-us/certifications/a/core-1-v15/">A+ Core 1 (220-1201) exam objectives</a>, 3.7: configuration settings (duplex, orientation, tray settings, quality), security (user authentication, badging, audit logs, secured prints), network scan services (email, SMB, cloud services).</p>
+    <p id="src-ricoh">[3] Ricoh, <a href="https://www.ricoh-usa.com/en/insights/articles/device-security">Device security</a>: requiring users to authenticate before printing, scanning or faxing lets you track usage and prevent unauthorized access.</p>
+    <p id="src-dell">[4] Dell, <a href="https://dl.dell.com/manuals/all-products/esuprt_printers_main/esuprt_printers_mono_laser/dell-s5830dn-printer_White%20Papers_en-us.pdf">Printer security white paper</a>: card (badge) authentication checked against the printer, LDAP or an identity provider.</p>
+    <p id="src-adf">[5] Learn Tech From Zero, <a href="https://learntechfromzero.com/?p=6125">Automatic document feeder (ADF) / flatbed scanner</a>: a study note for the A+ objective; ADF feeds stacks of pages, flatbed handles single pages and bound items.</p>
+    <p id="src-ps">[6] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printconfiguration">Get-PrintConfiguration</a> and <a href="https://learn.microsoft.com/en-us/powershell/module/printmanagement/set-printconfiguration">Set-PrintConfiguration</a>: read and set a printer's default duplexing mode, paper size and color (setting needs admin rights).</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0067, how does secured print work when there's a print server in the middle?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0066-multifunction-devices-setup.html">← Out of the box and onto the network: setting up a printer</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
