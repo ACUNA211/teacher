@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Printer Parts</title>
+<meta name="description" content="IT lesson 0068: A+ objective 3.8, laser printers part 1. The parts on the paper path: pickup rollers, separation pad, imaging drum, transfer roller and transfer belt, fuser assembly, duplexing assembly, and which symptom points at which part.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0068 · A+ Core 1, objective 3.8</p>
+  <h1>Follow the paper: the parts inside a laser printer</h1>
+  <p class="lede">About 10 minutes. Lessons 0066 and 0067 set up the multifunction device from the outside. Today opens the lid of a <strong>laser printer</strong> and follows one sheet of paper from the tray to the output bin, naming the seven parts objective 3.8 lists.<sup class="cite"><a href="#src-obj">[2]</a></sup> The win: hear a printing complaint ("it pulls three sheets", "the toner wipes off") and name the part to look at.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>Printer tickets are some of the most common help-desk calls. When you can say "the separation pad is worn" instead of "the printer is broken", you order the right part, or give the vendor's technician the right words, the first time.</p>
+  </div>
+
+  <h2>1. The big idea in one sentence</h2>
+  <p>A laser printer draws the page as an <strong>electrical charge</strong> on a drum, lets dry powder (<strong>toner</strong>) stick to that charge, moves the powder onto the paper, then <strong>melts</strong> it in place.<sup class="cite"><a href="#src-hp">[3]</a></sup> The seven steps of that process are the next lesson. Today is the hardware it happens on.</p>
+
+  <h2>2. The paper path, in order</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Part</th><th>What it does</th><th>Symptom when it fails</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pickup rollers</strong></td><td>Rubber rollers that grab the top sheet and pull it out of the tray</td><td>Worn, smooth (glazed) rubber: <strong>no pickup</strong>, the printer says "load paper" with a full tray, or jams at the tray</td></tr>
+      <tr><td><strong>Separation pad</strong></td><td>A small friction pad (or roller) under the pickup roller that holds back every sheet except the top one</td><td>Worn pad: <strong>several sheets</strong> pulled at once (multi-feed), then a jam</td></tr>
+      <tr><td><strong>Imaging drum</strong></td><td>A light-sensitive cylinder. The laser "draws" the page on it as charge, and toner sticks only where it should. Often built into the toner cartridge.<sup class="cite"><a href="#src-wiki">[4]</a></sup></td><td>Scratch or dirt on the drum: a mark that <strong>repeats</strong> at the same spot down the page (once per turn of the drum)</td></tr>
+      <tr><td><strong>Transfer roller</strong></td><td>A charged roller under the paper that <strong>pulls the toner</strong> off the drum onto the paper (common in black-and-white printers)</td><td>Faint or blank pages, even with a full cartridge</td></tr>
+      <tr><td><strong>Transfer belt</strong></td><td>In <strong>color</strong> printers: a belt that collects the cyan, magenta, yellow and black toner from four drums and lays them on the paper together<sup class="cite"><a href="#src-parts">[5]</a></sup></td><td>Colors <strong>misaligned</strong> (a halo around text), streaks, or a "replace transfer belt" message</td></tr>
+      <tr><td><strong>Fuser assembly</strong></td><td>A heated roller and a pressure roller that <strong>melt and press</strong> the toner into the paper. Pages come out warm because of it.</td><td>Toner <strong>smears or rubs off</strong> with a finger; jams near the exit; fuser error codes</td></tr>
+      <tr><td><strong>Duplexing assembly</strong></td><td>Flips the sheet and feeds it back through to print the <strong>second side</strong> (duplex, lesson 0067)</td><td>Jams only on two-sided jobs; one-sided printing works fine</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Safety:</strong> the fuser runs at a few hundred degrees Fahrenheit (around 200 °C).<sup class="cite"><a href="#src-wiki">[4]</a></sup> Turn the printer off and let it cool before you reach in to clear a jam near the exit.</p>
+
+  <h2>3. Consumable or maintenance part?</h2>
+  <p>Two kinds of replacement. <strong>Toner</strong> is the everyday consumable, and in many printers the cartridge also contains the drum, so a new cartridge fixes drum marks too. The rubber and heat parts (<strong>fuser, transfer roller, pickup rollers, separation pad</strong>) wear out more slowly and come together in a <strong>maintenance kit</strong>, replaced after a set number of pages.<sup class="cite"><a href="#src-parts">[5]</a></sup> Installing a maintenance kit is the topic of the next 3.8 video.</p>
+
+  <div class="callout win">
+    <span class="label">Rule of thumb</span>
+    <p><strong>Tray → pickup roller (grab) + separation pad (one at a time) → drum (image) → transfer roller or color transfer belt (onto paper) → fuser (melt) → duplexer (flip) → out.</strong> Several sheets? Pad. No sheet? Roller. Repeating mark? Drum. Smudges? Fuser. Color halo? Belt.</p>
+  </div>
+
+  <h2>Try it (2 minutes)</h2>
+  <p>Most office laser printers report their own part life. Find the printer's address, then open its built-in web page:</p>
+  <pre><code>Get-Printer | Format-Table Name, PortName</code></pre>
+  <ol>
+    <li>A <strong>PortName</strong> that is an IP address (from <a href="0066-multifunction-devices-setup.html">lesson 0066</a>) is the printer's network address. Type it into a browser.</li>
+    <li>Look for <strong>Supplies</strong> or <strong>Supplies status</strong>. You'll usually see toner percent, and on many models the drum or imaging unit, the fuser, the transfer belt or the maintenance kit, each with life remaining.</li>
+    <li>No network page? Most printers can print a <strong>supplies status page</strong> from the front panel menu (often under Reports).</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: the supplies page shows toner at 70% but "maintenance kit: replace". Which parts will the kit swap? <span class="hint">(then click to check)</span></summary>
+    <p>The slow-wearing parts: <strong>fuser assembly, transfer roller, pickup rollers and separation pad(s)</strong> (the exact list depends on the model). Not the toner: that's a separate consumable.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A laser printer keeps pulling two or three sheets at once and then jamming. The paper is fresh and dry. Which part is most likely worn?</p>
+    <ul class="choices">
+      <li><button class="choice">The fuser assembly rollers</button></li>
+      <li><button class="choice" data-correct>The separation pad underneath</button></li>
+      <li><button class="choice">The color transfer belt</button></li>
+      <li><button class="choice">The imaging drum surface</button></li>
+    </ul>
+    <div class="explain" hidden>The <strong>separation pad</strong> holds back every sheet except the top one. When it wears smooth, several sheets slip through together (multi-feed). The pickup roller grabs the paper; the pad makes sure it's only one.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Pages look perfect, but the toner wipes off when a user runs a finger across the text. Which part should you suspect?</p>
+    <ul class="choices">
+      <li><button class="choice">The pickup roller rubber</button></li>
+      <li><button class="choice">The duplexing assembly path</button></li>
+      <li><button class="choice">The separation pad friction</button></li>
+      <li><button class="choice" data-correct>The fuser assembly heat</button></li>
+    </ul>
+    <div class="explain" hidden>The image reached the paper (so drum and transfer worked), but the toner was never <strong>melted in</strong>. Bonding toner with heat and pressure is the <strong>fuser's</strong> job.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">On a color laser printer, red text has a thin blue edge on one side, on every page and every document. Which part is most likely at fault?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>The transfer belt alignment</button></li>
+      <li><button class="choice">The pickup roller grip</button></li>
+      <li><button class="choice">The fuser roller heat</button></li>
+      <li><button class="choice">The duplexer flip path</button></li>
+    </ul>
+    <div class="explain" hidden>Colors landing in slightly different places means the four colors aren't lined up when they're laid down. In color lasers that's the <strong>transfer belt</strong> (or the printer's calibration, which the maintenance video covers).<sup class="cite"><a href="#src-parts">[5]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A small black dot appears in the same place on every page, and again lower down at a regular spacing. What does the spacing tell you?</p>
+    <ul class="choices">
+      <li><button class="choice">The tray holds wrong paper</button></li>
+      <li><button class="choice">The driver needs an update</button></li>
+      <li><button class="choice" data-correct>A rotating part is marked</button></li>
+      <li><button class="choice">The duplexer flips too early</button></li>
+    </ul>
+    <div class="explain" hidden>A defect that <strong>repeats</strong> at a fixed spacing comes from something that turns: once per rotation it touches the page. A scratched <strong>imaging drum</strong> is the classic cause; replacing the toner cartridge (with its built-in drum) often fixes it.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the seven laser printer parts in objective 3.8, in paper-path order, with one job each. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Pickup rollers</strong> (grab the sheet) · <strong>separation pad</strong> (only one sheet) · <strong>imaging drum</strong> (holds the image as charge, toner sticks) · <strong>transfer roller</strong> or color <strong>transfer belt</strong> (toner onto paper) · <strong>fuser assembly</strong> (heat and pressure melt it in) · <strong>duplexing assembly</strong> (flip for side two).</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>Task Manager shows Cores 8, Logical processors 16, Virtualization Disabled. What do the numbers tell you, and what blocks a VM from starting? <span class="hint">(<a href="0061-cpu-features.html">lesson 0061</a>, 7 days ago)</span></summary>
+    <p>Logical = cores × 2, so <strong>multithreading</strong> is on. "Virtualization: Disabled" means hardware virtualization (<strong>Intel VT-x / AMD-V</strong>) is off in the firmware: turn it on in the BIOS/UEFI settings and the VM can start.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A new build: fans don't spin and nothing happens when the case's power button is pressed. Which two connections do you check first? <span class="hint">(<a href="0054-motherboard-power-headers-tpm.html">lesson 0054</a>, 14 days ago)</span></summary>
+    <p>The <strong>front panel header</strong> (the power-switch pins must be on the right pins, per the board's manual) and the power plugs: the <strong>24-pin ATX</strong> main connector and the <strong>4/8-pin CPU</strong> (EPS12V) plug.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Write the T568B pin order 1 to 8. What changes in T568A? <span class="hint">(<a href="0038-568a-568b-colors.html">lesson 0038</a>, 30 days ago)</span></summary>
+    <p>T568B: <strong>white-orange, orange, white-green, blue, white-blue, green, white-brown, brown</strong>. T568A swaps the <strong>orange and green pairs</strong> (pins 1–2 with 3–6); blue and brown stay put.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/laser-printers-220-1201/">Laser Printers (220-1201, 3.8)</a>: watch the first part, on the printer's parts, now; the second part, the laser imaging process, is the next lesson. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-obj">[2] CompTIA, <a href="https://www.comptia.org/en-us/certifications/a/core-1-v15/">A+ Core 1 (220-1201) exam objectives</a>, 3.8 laser printers: imaging drum, fuser assembly, transfer belt, transfer roller, pickup rollers, separation pads, duplexing assembly; imaging process; maintenance.</p>
+    <p id="src-hp">[3] HP, <a href="https://www.hp.com/gb-en/shop/tech-takes/how-laser-jet-printers-work-science-mechanics">How laser printers work</a>: a laser charges a drum, toner sticks to the charged image, then heat fuses it to the paper.</p>
+    <p id="src-wiki">[4] Wikipedia, <a href="https://en.wikipedia.org/wiki/Laser_printing">Laser printing</a>: the photoconductor drum, transfer roller, fuser temperatures, and drums built into toner cartridges.</p>
+    <p id="src-parts">[5] Castle Ink, <a href="https://castleink.com/blogs/printer-help/printer-parts-glossary-fuser-drum-unit-transfer-belt-and-waste-toner-box-explained">Printer parts glossary</a>: transfer belts in color lasers (wear shows as misalignment or streaks) and which parts are consumables vs. longer-life parts.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0068, why does a color laser need a belt but a black-and-white one only a roller?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0067-multifunction-devices-settings-security-scan.html">← Who printed that? Printer settings, security and scan-to</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
