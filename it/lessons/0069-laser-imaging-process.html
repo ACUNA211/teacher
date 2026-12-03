@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Imaging Process</title>
+<meta name="description" content="IT lesson 0069: A+ objective 3.8, laser printers part 2. The seven-step imaging process: processing, charging, exposing, developing, transferring, fusing, cleaning, and which bad page points at which step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0069 · A+ Core 1, objective 3.8</p>
+  <h1>Seven steps to a page: the laser imaging process</h1>
+  <p class="lede">About 10 minutes. <a href="0068-laser-printer-parts.html">Lesson 0068</a> named the parts. Today is what they <em>do</em>, in order: the <strong>imaging process</strong> that objective 3.8 lists.<sup class="cite"><a href="#src-obj">[2]</a></sup> The win: recite the seven steps in order, and look at a bad page and say which step went wrong.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>The exam loves this sequence, and it's also a troubleshooting map. "Every page is solid black" and "the text has a faint copy of the last page" are failures of two different steps. Knowing the order tells you which part to swap before you call the vendor.</p>
+  </div>
+
+  <h2>1. The trick: opposite charges attract</h2>
+  <p>The whole process is static electricity. The drum is charged <strong>negative</strong>. The laser removes charge where the ink should go. Toner is also charged negative, so it is pushed away from the still-charged background and lands only on the discharged spots. Then a <strong>positive</strong> charge behind the paper pulls the toner off the drum.<sup class="cite"><a href="#src-tb">[3]</a></sup><sup class="cite"><a href="#src-utp">[4]</a></sup> (Polarity varies by design; the exam cares about the order and the job of each step.)</p>
+
+  <h2>2. The seven steps</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>Step</th><th>What happens</th><th>Part (lesson 0068)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Processing</strong></td><td>The printer turns the print job into a full-page <strong>bitmap</strong> (raster image) in its memory</td><td>Printer's processor and RAM</td></tr>
+      <tr><td>2</td><td><strong>Charging</strong></td><td>A charge roller or corona wire gives the whole drum a <strong>uniform negative</strong> charge</td><td>Imaging drum</td></tr>
+      <tr><td>3</td><td><strong>Exposing</strong></td><td>The laser "writes" the page: where it hits, the drum's charge is <strong>neutralized</strong>. That invisible charge pattern is the image.</td><td>Laser, mirror, drum</td></tr>
+      <tr><td>4</td><td><strong>Developing</strong></td><td>Toner is brushed onto the drum and sticks <strong>only to the written areas</strong>. Now the image is visible powder.</td><td>Toner cartridge, drum</td></tr>
+      <tr><td>5</td><td><strong>Transferring</strong></td><td>A charge behind the paper <strong>pulls the toner</strong> from the drum onto the sheet</td><td>Transfer roller (or color transfer belt)</td></tr>
+      <tr><td>6</td><td><strong>Fusing</strong></td><td><strong>Heat and pressure</strong> melt the toner into the paper</td><td>Fuser assembly</td></tr>
+      <tr><td>7</td><td><strong>Cleaning</strong></td><td>A blade wipes leftover toner off the drum (into a waste area) and the drum's leftover charge is removed, ready for the next turn</td><td>Cleaning blade, drum</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Some study guides list fewer steps or different names; CompTIA's list is these seven, in this order.<sup class="cite"><a href="#src-obj">[2]</a></sup><sup class="cite"><a href="#src-mspress">[5]</a></sup> Steps 2 to 7 happen continuously as the drum turns: the same spot of drum is charged, written, developed, transferred and cleaned once per rotation.<sup class="cite"><a href="#src-wiki">[6]</a></sup></p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>P C E D T F C</strong>: "<strong>P</strong>lease <strong>C</strong>all <strong>E</strong>very <strong>D</strong>ay <strong>T</strong>o <strong>F</strong>ind <strong>C</strong>ats." Or think of it as a story: <em>plan</em> the page, <em>prime</em> the drum, <em>draw</em>, <em>dust</em> with toner, <em>drop</em> onto paper, <em>bake</em>, <em>wipe</em>.</p>
+  </div>
+
+  <h2>3. A bad page tells you the step</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>What the page looks like</th><th>Step that went wrong</th></tr></thead>
+    <tbody>
+      <tr><td>Garbled characters, half a page, "memory overflow"</td><td><strong>Processing</strong> (job too complex for printer memory, or wrong driver)</td></tr>
+      <tr><td>Whole page <strong>solid black</strong> or grey</td><td><strong>Charging</strong>: the drum was never charged, so toner sticks everywhere</td></tr>
+      <tr><td>Toner on the drum but a <strong>blank page</strong></td><td><strong>Transferring</strong>: the toner never left the drum</td></tr>
+      <tr><td>Image there, but it <strong>smears</strong> or wipes off</td><td><strong>Fusing</strong> (lesson 0068's fuser symptom)</td></tr>
+      <tr><td>A faint copy of earlier content further down (<strong>ghosting</strong>)</td><td><strong>Cleaning</strong>: leftover toner or charge from the last rotation</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>These are the classic textbook mappings; real printers often throw an error code first. Many causes (drum, cleaning blade, charge roller) live inside the toner cartridge, so <strong>a new cartridge</strong> is often the first fix to try.<sup class="cite"><a href="#src-wiki">[6]</a></sup></p>
+
+  <h2>Try it (2 minutes)</h2>
+  <p>On a Windows PC with a laser printer installed:</p>
+  <ol>
+    <li>Open <strong>Settings → Bluetooth &amp; devices → Printers &amp; scanners</strong>, pick the printer, choose <strong>Printer properties</strong>, and click <strong>Print Test Page</strong>.</li>
+    <li>Hold the page up. Find one feature that proves each step worked: crisp edges (exposing), solid dark areas (developing), toner that doesn't rub off with a dry finger (fusing), a clean white background with no echoes (charging and cleaning).</li>
+  </ol>
+  <details class="recall">
+    <summary>Before printing: the page comes out with sharp text but a faint grey haze over the whole background. Which steps would you suspect? <span class="hint">(then click to check)</span></summary>
+    <p>Toner is landing where the drum should have repelled it, so the background wasn't fully charged or the leftover toner wasn't cleaned off: <strong>charging</strong> or <strong>cleaning</strong>. Both parts usually ride in the toner cartridge, so try a new cartridge first.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">Which step comes directly after exposing in the laser imaging process?</p>
+    <ul class="choices">
+      <li><button class="choice">Charging the imaging drum</button></li>
+      <li><button class="choice">Transferring toner to paper</button></li>
+      <li><button class="choice" data-correct>Developing toner on drum</button></li>
+      <li><button class="choice">Fusing toner with heat</button></li>
+    </ul>
+    <div class="explain" hidden>Order: processing, charging, exposing, <strong>developing</strong>, transferring, fusing, cleaning. Exposing writes an invisible charge image; developing makes it visible by sticking toner to it.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laser printer suddenly prints every page completely black. Which imaging step most likely failed?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>The charging step failed</button></li>
+      <li><button class="choice">The fusing step failed</button></li>
+      <li><button class="choice">The cleaning step failed</button></li>
+      <li><button class="choice">The processing step failed</button></li>
+    </ul>
+    <div class="explain" hidden>Toner sticks wherever the drum <em>isn't</em> charged. If the <strong>charging</strong> step never puts the uniform charge on the drum, the whole drum attracts toner and the page comes out black.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Each page shows a faint copy of the previous page's text a few inches lower. Which step should you suspect?</p>
+    <ul class="choices">
+      <li><button class="choice">The exposing step's laser</button></li>
+      <li><button class="choice">The transferring step's roller</button></li>
+      <li><button class="choice">The processing step's memory</button></li>
+      <li><button class="choice" data-correct>The cleaning step's blade</button></li>
+    </ul>
+    <div class="explain" hidden>That's <strong>ghosting</strong>: toner or charge left on the drum from the last rotation prints again. Removing leftovers is the <strong>cleaning</strong> step's job.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's large, image-heavy PDF prints only the top half of each page, while short documents print fine. Which step is struggling?</p>
+    <ul class="choices">
+      <li><button class="choice">The developing step's toner</button></li>
+      <li><button class="choice" data-correct>The processing step's memory</button></li>
+      <li><button class="choice">The fusing step's heater</button></li>
+      <li><button class="choice">The charging step's roller</button></li>
+    </ul>
+    <div class="explain" hidden>Only complex jobs fail, and they fail in a data-shaped way (missing half a page), not a toner-shaped way. The printer couldn't build the whole page bitmap in memory: the <strong>processing</strong> step. Try a different driver (PCL vs. PostScript, lesson 0066) or simplify the job.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the seven steps in order, with one verb each. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Processing</strong> (build the bitmap) · <strong>charging</strong> (charge the drum) · <strong>exposing</strong> (laser writes) · <strong>developing</strong> (toner sticks) · <strong>transferring</strong> (toner to paper) · <strong>fusing</strong> (melt in) · <strong>cleaning</strong> (wipe the drum).</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A new video capture card is installed but Device Manager shows it with a yellow warning icon. What's the best-practice fix, and where do you get it? <span class="hint">(<a href="0062-expansion-cards.html">lesson 0062</a>, 7 days ago)</span></summary>
+    <p>It needs its <strong>driver</strong>. Check the card's documentation first (some cards want the driver installed <em>before</em> the card), then get the latest driver from the <strong>manufacturer's website</strong>.</p>
+  </details>
+
+  <details class="recall">
+    <summary>An x4 NVMe adapter card goes in an x16 slot. Will it work, and how many lanes will it use? <span class="hint">(<a href="0055-motherboard-expansion-slots-pcie.html">lesson 0055</a>, 14 days ago)</span></summary>
+    <p>Yes. A smaller PCIe card works in a bigger slot; it uses its own <strong>4 lanes</strong>. (Also watch for a slot labeled "x16 (x4 mode)": the slot's size isn't always its wiring.)</p>
+  </details>
+
+  <details class="recall">
+    <summary>Two buildings 10 km apart need a fiber link. Single-mode or multimode, and what jacket color usually tells you? <span class="hint">(<a href="0039-optical-fiber.html">lesson 0039</a>, 30 days ago)</span></summary>
+    <p><strong>Single-mode</strong>: narrow core, laser light, kilometers without regenerating. Multimode tops out around 2 km. Single-mode jackets are usually <strong>yellow</strong> (multimode is orange or aqua).</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/laser-printers-220-1201/">Laser Printers (220-1201, 3.8)</a>: watch the second half, the imaging process, and pause after each step to say what it does. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-obj">[2] CompTIA, <a href="https://www.comptia.org/en-us/certifications/a/core-1-v15/">A+ Core 1 (220-1201) exam objectives</a>, 3.8 laser printers: imaging process (processing, charging, exposing, developing, transferring, fusing, cleaning).</p>
+    <p id="src-tb">[3] Toner Buzz, <a href="https://www.tonerbuzz.com/blog/the-laser-printing-process">How laser printers work</a>: raster image in printer memory, negative charge on the drum, laser neutralizes written areas, negatively charged toner, positive transfer charge, waste toner.</p>
+    <p id="src-utp">[4] Union Test Prep, <a href="https://uniontestprep.com/comptia-a-core-series-exam/study-guide/220-1201-hardware/pages/6">220-1201 Hardware study guide</a>: exposing removes the drum's negative charge where the laser hits; the fuser bonds toner with heat and pressure.</p>
+    <p id="src-mspress">[5] Microsoft Press, <a href="https://microsoftpressstore.com/articles/article.aspx?p=2201308">CompTIA A+ Rapid Review: Printers</a>: the imaging steps in exam order.</p>
+    <p id="src-wiki">[6] Wikipedia, <a href="https://en.wikipedia.org/wiki/Laser_printing">Laser printing</a>: the drum cycle, cleaning blade and waste toner, and what lives inside a toner cartridge.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0069, why does a missing charge make the page black instead of white?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0068-laser-printer-parts.html">← Follow the paper: the parts inside a laser printer</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
