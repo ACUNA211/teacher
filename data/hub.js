@@ -1,7 +1,7 @@
 /* Hub data. The teacher updates this file after every lesson; index.html renders it.
    Keep it free of personal data: the site is public. */
 window.HUB = {
-  updated: "2026-12-03",
+  updated: "2026-12-04",
   tracks: [
     {
       id: "it", name: "IT and certs", folder: "it", cls: "track-it", status: "active",
@@ -370,6 +370,11 @@ window.HUB = {
       track: "it", num: "0069", date: "2026-12-03", covers: 1,
       title: "Seven steps to a page: the laser imaging process",
       path: "it/lessons/0069-laser-imaging-process.html"
+    },
+    {
+      track: "it", num: "0070", date: "2026-12-04", covers: 1,
+      title: "Keep it printing: laser printer maintenance",
+      path: "it/lessons/0070-laser-printer-maintenance.html"
     },
     {
       track: "app", num: "0001", date: "2026-09-28", covers: 0,

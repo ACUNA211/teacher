@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Printer Maintenance</title>
+<meta name="description" content="IT lesson 0070: A+ objective 3.8, laser printer maintenance. When and how to install a maintenance kit and reset its counter, when to calibrate, and how to clean toner safely.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0070 · A+ Core 1, objective 3.8</p>
+  <h1>Keep it printing: laser printer maintenance</h1>
+  <p class="lede">About 10 minutes. You know the parts (<a href="0068-laser-printer-parts.html">lesson 0068</a>) and the seven imaging steps (<a href="0069-laser-imaging-process.html">lesson 0069</a>). Today is the routine care objective 3.8 asks for: <strong>replacing toner</strong>, the <strong>maintenance kit</strong>, <strong>calibration</strong> and <strong>cleaning</strong>.<sup class="cite"><a href="#src-obj">[2]</a></sup> The win: when a printer says "perform maintenance", you know what to order, what to do after installing it, and what <em>not</em> to clean it with.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>The shared office laser is the device everyone notices. A planned maintenance kit swap takes twenty minutes; ignoring the warning until pages smear and jam takes a morning of complaints. And one wrong move (a household vacuum on spilled toner) can turn a small mess into a ruined vacuum or a dusty room.</p>
+  </div>
+
+  <h2>1. Toner vs. maintenance kit</h2>
+  <p>Two different things wear out, on two different clocks:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Toner cartridge</th><th>Maintenance kit</th></tr></thead>
+    <tbody>
+      <tr><td>What's in it</td><td>Toner (often with the drum built in)</td><td>Wear parts: <strong>fuser assembly</strong>, <strong>transfer roller</strong>, <strong>pickup / feed rollers</strong>, <strong>separation pads</strong><sup class="cite"><a href="#src-messer-old">[3]</a></sup><sup class="cite"><a href="#src-pq">[4]</a></sup></td></tr>
+      <tr><td>When</td><td>Every few thousand pages ("toner low")</td><td>After a set page count, often 100,000+ pages ("perform printer maintenance", "replace maintenance kit")</td></tr>
+      <tr><td>Toner included?</td><td>Yes</td><td><strong>No</strong>, buy toner separately<sup class="cite"><a href="#src-pq">[4]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Kits are made by the printer manufacturer for a specific model, so order by the model number.<sup class="cite"><a href="#src-messer-old">[3]</a></sup></p>
+
+  <h2>2. Installing a maintenance kit</h2>
+  <ol>
+    <li><strong>Power off and unplug.</strong> Let the printer <strong>cool down</strong>: the fuser runs hot enough to burn you (lesson 0068).</li>
+    <li><strong>Swap the parts</strong> following the kit's instructions: fuser, transfer roller, rollers and pads.</li>
+    <li><strong>Reset the maintenance counter.</strong> The printer counts pages since the last kit; it doesn't know you swapped parts. Until you reset it, the warning stays. Where the reset lives varies by model: a menu such as <em>Manage Supplies → Reset Supplies → New Maintenance Kit</em>, a service menu, or a key combination at power-on. Some models reset it automatically when they detect a new fuser.<sup class="cite"><a href="#src-reset">[5]</a></sup> Check the model's documentation.</li>
+    <li><strong>Print a test page</strong> to confirm.</li>
+  </ol>
+
+  <h2>3. Calibration</h2>
+  <p>Calibration lets the printer adjust its <strong>color density</strong> (and, on color models, how the four colors line up) so prints match what's expected. Run it after replacing toner or doing maintenance, or when colors look off. It's usually a menu option on the printer itself, and the steps differ by model, so check the manual.<sup class="cite"><a href="#src-messer-old">[3]</a></sup></p>
+
+  <h2>4. Cleaning</h2>
+  <ul>
+    <li><strong>Outside:</strong> a damp cloth. <strong>No harsh chemicals</strong> or commercial cleaners.<sup class="cite"><a href="#src-messer-old">[3]</a></sup></li>
+    <li><strong>Inside (loose toner):</strong> a <strong>toner vacuum</strong>, built for toner's very fine particles. A household vacuum's filter can't hold them and blows them back into the room.<sup class="cite"><a href="#src-messer-old">[3]</a></sup></li>
+    <li><strong>Rollers:</strong> follow the manufacturer's directions; a dirty pickup roller is a common cause of feed problems.</li>
+    <li><strong>Toner on your skin or clothes:</strong> cold water. Heat is what fuses toner, so hot water can set it.</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Kit, count, calibrate.</strong> Install the kit, reset the count, calibrate if it's color. And clean with <strong>cloth and toner vacuum</strong>, never chemicals or a home vacuum.</p>
+  </div>
+
+  <h2>Try it (2 minutes)</h2>
+  <p>On any office laser printer you're allowed to touch:</p>
+  <ol>
+    <li>Open its web page (type the printer's IP address in a browser, lesson 0066) or print a <strong>supplies status</strong> / configuration page from the front panel.</li>
+    <li>Find two numbers: the <strong>total page count</strong> and the <strong>maintenance kit</strong> (or fuser) life remaining. Many printers show it as a percentage.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: the supplies page says toner is at 80% but the maintenance kit is at 3%. What do you order? <span class="hint">(then click to check)</span></summary>
+    <p>The <strong>maintenance kit</strong> for that model, not toner. Plan the swap before it hits 0%, then reset the counter after installing it.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A busy office laser printer has printed about 200,000 pages and now shows "Perform printer maintenance". Toner is half full. What should you install?</p>
+    <ul class="choices">
+      <li><button class="choice">A new toner cartridge</button></li>
+      <li><button class="choice" data-correct>The manufacturer's maintenance kit</button></li>
+      <li><button class="choice">A replacement imaging drum</button></li>
+      <li><button class="choice">An updated printer driver</button></li>
+    </ul>
+    <div class="explain" hidden>The message is page-count based and asks for the <strong>maintenance kit</strong>: fuser, transfer roller, pickup rollers and separation pads, made for that model. Toner is a separate consumable.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tech installs a maintenance kit and test pages look perfect, but the "replace maintenance kit" warning is still on the display. What was missed?</p>
+    <ul class="choices">
+      <li><button class="choice">The toner cartridge wasn't replaced</button></li>
+      <li><button class="choice">The printer driver wasn't updated</button></li>
+      <li><button class="choice" data-correct>The maintenance counter wasn't reset</button></li>
+      <li><button class="choice">The paper trays weren't reloaded</button></li>
+    </ul>
+    <div class="explain" hidden>The printer tracks pages since the last kit. After installing new parts you <strong>reset the maintenance counter</strong> (menu, service menu or key combination, depending on the model), or the warning stays.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A toner cartridge breaks and spills toner inside a printer. A coworker grabs the office vacuum. What do you recommend?</p>
+    <ul class="choices">
+      <li><button class="choice">Use the office vacuum anyway</button></li>
+      <li><button class="choice">Blow it out with air</button></li>
+      <li><button class="choice">Wipe it with warm cleaner</button></li>
+      <li><button class="choice" data-correct>Use a toner-safe vacuum instead</button></li>
+    </ul>
+    <div class="explain" hidden>Toner particles are so fine a household vacuum can't hold them, and compressed air spreads them around the room. Use a <strong>toner vacuum</strong>, and no harsh chemicals.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After new toner goes into a color laser, the company logo prints with its blue looking noticeably purple. What's the first thing to try?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Run the printer's calibration routine</button></li>
+      <li><button class="choice">Replace the fuser assembly now</button></li>
+      <li><button class="choice">Reinstall the printer's PCL driver</button></li>
+      <li><button class="choice">Clean the pickup rollers again</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Calibration</strong> adjusts color density, and it's recommended after a toner change or maintenance. The fuser, driver and rollers don't change how much of each color lands on the page.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: what's in a maintenance kit, the step people forget after installing it, and the two cleaning rules. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Fuser, transfer roller, pickup rollers, separation pads</strong> (no toner). Then <strong>reset the maintenance counter</strong>. Clean with a <strong>damp cloth, no harsh chemicals</strong>, and a <strong>toner vacuum</strong>, never a household one.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>Confidential HR letters keep getting picked up by the wrong person at a shared MFD. Which feature holds the job until the right person is standing there? <span class="hint">(<a href="0067-multifunction-devices-settings-security-scan.html">lesson 0067</a>, 3 days ago)</span></summary>
+    <p><strong>Secured prints</strong> (also called secure or held print): the job waits on the device until the user authenticates there, with a PIN or by <strong>badging</strong>.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A laptop slows down after twenty minutes of video calls, the fan roars, and it sits on a blanket. What's going on? <span class="hint">(<a href="0063-cooling.html">lesson 0063</a>, 7 days ago)</span></summary>
+    <p>The blanket blocks the air vents, so the CPU overheats and <strong>throttles</strong> (slows itself down). Put it on a hard surface and clean dust out of the vents.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A network switch dropped off the network after a bad config change. What do you connect to reach its command line directly? <span class="hint">(<a href="0040-peripheral-cables-usb-thunderbolt-serial.html">lesson 0040</a>, 30 days ago)</span></summary>
+    <p>A <strong>serial console cable</strong> (often RJ45 or USB on the switch end, USB-to-serial adapter on the laptop) to the switch's <strong>console port</strong>. It works even when the network config is broken.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/laser-printer-maintenance-220-1201/">Laser Printer Maintenance (220-1201, 3.8)</a>: watch the whole video; it's short. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-obj">[2] CompTIA, <a href="https://www.comptia.org/en-us/certifications/a/core-1-v15/">A+ Core 1 (220-1201) exam objectives</a>, 3.8 laser printers: maintenance (replacing toner, applying a maintenance kit, calibration, cleaning).</p>
+    <p id="src-messer-old">[3] Professor Messer, <a href="https://www.professormesser.com/professor-messer-archives/220-1001/laser-printer-maintenance-2/">Laser Printer Maintenance (220-1001, 3.11)</a>: maintenance kits by page count, calibration of color density, damp cloth and no harsh chemicals, toner vacuum.</p>
+    <p id="src-pq">[4] Professor Messer, <a href="https://professormesser.com/free-a-plus-training/a-plus-pop-quizzes/this-laser-printer-is-delicious/2">Pop quiz: what's in a laser printer maintenance kit?</a>: fuser and feed rollers, not toner.</p>
+    <p id="src-reset">[5] Lexmark Support, <a href="https://support.lexmark.com/content/support/guides/en/kb20211110015849387/setup-installation-and-configuration-issues/resetting-the-maintenance-kit-counter-fa1170.html">Resetting the maintenance kit counter</a>: one vendor's procedure; other vendors use a supplies menu or key combination.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0070, why doesn't the maintenance kit include toner?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0069-laser-imaging-process.html">← Seven steps to a page: the laser imaging process</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
