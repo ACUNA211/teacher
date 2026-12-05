@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Quiz: Nov 29 – Dec 4</title>
+<meta name="description" content="IT lesson 0071: Saturday in-depth quiz on week ten (power supplies, setting up and securing multifunction devices, laser printer parts, the imaging process and maintenance) mixed with networking and mobile lessons from seven to nine weeks ago, plus an A+ Core 1 pace check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/network-settings.html">Cheat sheet</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0071 · Saturday quiz · A+ Core 1, objectives 3.6–3.8 and 1.3, 2.x review</p>
+  <h1>Weekly quiz: Nov 29 – Dec 4</h1>
+  <p class="lede">About 20 minutes. Fifteen questions: nine on this week (power supplies, setting up and securing a multifunction device, the parts inside a laser printer, the seven imaging steps, maintenance) and six pulled back from seven to nine weeks ago (server roles, middleboxes, network types, switches, PoE, mobile device management). They're shuffled on purpose. Most are tickets: work out what's going on before you work out what it's called.</p>
+
+  <div class="callout">
+    <span class="label">How to take it</span>
+    <p>No scrolling back to the lessons until you've answered. A wrong answer followed by the explanation sticks better than a right answer you looked up. Each explanation links to the lesson that taught it, so you know exactly what to reread.</p>
+  </div>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <section class="quiz">
+    <p class="q">The office laser printer has printed about 210,000 pages. Users now report that text <strong>smears when touched</strong>, and the display reads <strong>"Perform printer maintenance."</strong> The supplies page shows toner at 60%. What should you do?</p>
+    <ul class="choices">
+      <li><button class="choice">Install a new toner cartridge</button></li>
+      <li><button class="choice" data-correct>Install the model's maintenance kit</button></li>
+      <li><button class="choice">Run the color calibration routine</button></li>
+      <li><button class="choice">Switch the driver to PostScript</button></li>
+    </ul>
+    <div class="explain" hidden>Two clues point the same way. Toner that smears was never melted in: that's the <strong>fuser</strong>. And the page-count warning asks for the <strong>maintenance kit</strong>, which contains a new fuser along with the transfer roller, pickup rollers and separation pads. Toner (still 60%) is a separate consumable, and calibration or a driver change can't fix heat. Afterwards, reset the maintenance counter. See <a href="0070-laser-printer-maintenance.html">lesson 0070</a> and <a href="0068-laser-printer-parts.html">lesson 0068</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a security incident, an auditor asks: <strong>which account signed in to the VPN at 2:14 a.m., and from where?</strong> Which part of AAA is built to answer that?</p>
+    <ul class="choices">
+      <li><button class="choice">Authentication</button></li>
+      <li><button class="choice">Authorization</button></li>
+      <li><button class="choice" data-correct>Accounting</button></li>
+      <li><button class="choice">Availability</button></li>
+    </ul>
+    <div class="explain" hidden>AAA answers three questions in order: <strong>authentication</strong> (who are you?), <strong>authorization</strong> (what may you do?) and <strong>accounting</strong> (what did you do, and when?). The auditor wants the receipt: the sign-in records, which is accounting. In Entra ID that's the sign-in logs. Availability isn't one of the three A's. See <a href="0010-server-roles.html">lesson 0010</a>, 61 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Tray 2 is full of fresh letter paper, but the printer stops every job and shows <strong>"Load Tray 2: Legal."</strong> The pickup rollers were replaced last month. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">The pickup rollers are worn smooth</button></li>
+      <li><button class="choice">The separation pad lets sheets through</button></li>
+      <li><button class="choice">The fuser assembly needs replacing now</button></li>
+      <li><button class="choice" data-correct>Job and tray paper sizes mismatch</button></li>
+    </ul>
+    <div class="explain" hidden>The printer isn't failing to grab paper; it's asking for a <strong>different size</strong>. Either the job asks for legal, or the tray is set to legal while it holds letter. Check the <strong>tray settings</strong> on the device and the paper size in the job. Worn pickup rollers give "load paper" with no size mismatch (and these are new), a worn pad causes multi-feeds, and the fuser is at the other end of the paper path. See <a href="0067-multifunction-devices-settings-security-scan.html">lesson 0067</a> and <a href="0068-laser-printer-parts.html">lesson 0068</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Security wants a new pan-tilt-zoom camera on the warehouse ceiling. Its spec sheet says it needs <strong>60 W over PoE</strong>. The switch in that closet supports only <strong>802.3at</strong>. What lets you power it from the network cable?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Add an 802.3bt PoE injector</button></li>
+      <li><button class="choice">Add an 802.3af PoE injector</button></li>
+      <li><button class="choice">Swap the cable for Cat5e</button></li>
+      <li><button class="choice">Plug it into the ONT</button></li>
+    </ul>
+    <div class="explain" hidden>802.3at (PoE+) tops out at 30 W from the port. 60 W needs <strong>802.3bt</strong> (PoE++). A bt <strong>injector</strong> (midspan) sits between the ordinary switch port and the camera and adds the power. An af injector is the weakest standard (15.4 W), the cable category doesn't raise the power budget, and the ONT is the provider's fiber box, not a power source. See <a href="0021-poe-modems-ont-nic.html">lesson 0021</a>, 50 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tech opens a laser printer in the middle of a job and sees a <strong>perfect image in toner on the drum</strong>. The sheet that came out is <strong>completely blank</strong>. Which step failed?</p>
+    <ul class="choices">
+      <li><button class="choice">The developing step failed</button></li>
+      <li><button class="choice">The exposing step failed</button></li>
+      <li><button class="choice" data-correct>The transferring step failed</button></li>
+      <li><button class="choice">The fusing step failed</button></li>
+    </ul>
+    <div class="explain" hidden>An image in toner on the drum proves processing, charging, exposing and developing all worked. The toner just never left the drum: that's <strong>transferring</strong>, the charge behind the paper (transfer roller or belt) that pulls toner across. A fusing failure would still leave toner on the page, only loose. See <a href="0069-laser-imaging-process.html">lesson 0069</a> and the transfer roller in <a href="0068-laser-printer-parts.html">lesson 0068</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Since Monday, <strong>scan to folder</strong> fails on the office MFD. Printing, copying and <strong>scan to email</strong> all still work. On Monday morning IT rotated several service account passwords. What's the best next step?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Update the scan account's saved password</button></li>
+      <li><button class="choice">Reinstall the PCL driver on PCs</button></li>
+      <li><button class="choice">Shorten the DHCP lease for it</button></li>
+      <li><button class="choice">Run the printer's calibration routine again</button></li>
+    </ul>
+    <div class="explain" hidden>Scan to folder is <strong>scan to SMB</strong>: the device signs in to a Windows file share with a <strong>saved account</strong>. Everything else on the device works, so the network and the device are fine; only its sign-in to the share broke when that password changed. Update the password stored in the MFD's scan settings. A PC's print driver plays no part in scanning, and a DHCP problem would break printing and email too. See <a href="0067-multifunction-devices-settings-security-scan.html">lesson 0067</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A new database server needs storage it can <strong>format itself as if it were a local disk</strong>, reached over a dedicated, very fast network kept apart from the office LAN. What's being described?</p>
+    <ul class="choices">
+      <li><button class="choice">A NAS sharing over SMB</button></li>
+      <li><button class="choice" data-correct>A SAN with block access</button></li>
+      <li><button class="choice">A WLAN with more APs</button></li>
+      <li><button class="choice">A MAN linking city buildings</button></li>
+    </ul>
+    <div class="explain" hidden>A <strong>SAN</strong> (storage area network) hands the server raw <strong>blocks</strong>, so the server formats the volume itself, usually over Fibre Channel or iSCSI on its own isolated network. A <strong>NAS</strong> shares <em>files</em> by name over SMB or NFS: the server can't format it. WLAN is wireless access and MAN is about reach across a city. See <a href="0017-network-types.html">lesson 0017</a>, 54 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A file server in the rack shows an <strong>amber light on one of its two power supply modules</strong>, but the server is still running and users notice nothing. What's the best next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Shut down and replace both supplies</button></li>
+      <li><button class="choice">Move the server onto a UPS</button></li>
+      <li><button class="choice">Swap both for 80 Plus Titanium</button></li>
+      <li><button class="choice" data-correct>Hot-swap the failed power supply module</button></li>
+    </ul>
+    <div class="explain" hidden>The server has <strong>redundant</strong> power supplies: each can run it alone, which is why nothing went down. Server modules are usually <strong>hot-swappable</strong>, so you replace the failed one while it keeps running, and soon, because right now there's no spare. Shutting down defeats the point of redundancy, a UPS protects against lost wall power rather than a failed PSU, and efficiency tiers don't fix a dead module. See <a href="0065-computer-power-supplies.html">lesson 0065</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tech moves a shared label printer from an old 32-bit Windows PC to a new Windows 11 x64 PC, copying the driver folder across. The install fails: <strong>"driver not compatible with this version of Windows."</strong> What fixes it?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Install the 64-bit driver version</button></li>
+      <li><button class="choice">Switch the printer to PostScript</button></li>
+      <li><button class="choice">Update the printer's firmware first</button></li>
+      <li><button class="choice">Share the printer over USB</button></li>
+    </ul>
+    <div class="explain" hidden>A print driver must match the operating system <strong>and its architecture</strong>: 64-bit Windows needs a 64-bit driver. Download the x64 driver from the maker. PostScript vs. PCL is about the page language, firmware lives inside the printer, and the connection type doesn't change which driver Windows accepts. See <a href="0066-multifunction-devices-setup.html">lesson 0066</a> (and <a href="0061-cpu-features.html">lesson 0061</a> for the same rule on ARM64).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Laptops can't finish <strong>device enrollment</strong> while on the office network. The same laptops enroll fine on a <strong>phone hotspot</strong>. The user accounts and licenses are correct. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">The user's password has expired</button></li>
+      <li><button class="choice">The laptop's TPM was cleared</button></li>
+      <li><button class="choice" data-correct>A proxy inspecting encrypted traffic</button></li>
+      <li><button class="choice">The load balancer is overloaded</button></li>
+    </ul>
+    <div class="explain" hidden>"Works on the hotspot, fails at the office" means the difference is the <strong>path</strong>, not the device or the account. A <strong>proxy</strong> or all-in-one security appliance that breaks open encrypted traffic is the classic middlebox here; Microsoft lists the Intune and Microsoft 365 addresses that should bypass that inspection. An expired password or a cleared TPM would fail on the hotspot too, and a load balancer faces inward, in front of your own servers. See <a href="0011-appliances-scada-iot.html">lesson 0011</a>, 60 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Clinic staff complain that typing a username and password at the shared MFD takes too long between patients. Security still requires <strong>every job tied to a named person</strong>. Which change fits both?</p>
+    <ul class="choices">
+      <li><button class="choice">Turn off user authentication entirely</button></li>
+      <li><button class="choice" data-correct>Badge tap with short PIN</button></li>
+      <li><button class="choice">Share one department-wide login code</button></li>
+      <li><button class="choice">Keep audit logs, drop sign-in</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Badging</strong> is fast (tap the ID card on the reader, the RFID/NFC idea from lesson 0009) and still identifies the person, often paired with a PIN so a lost badge isn't enough. A shared code or no sign-in means the <strong>audit logs</strong> can't name anyone: logs only record what authentication tells them. See <a href="0067-multifunction-devices-settings-security-scan.html">lesson 0067</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Which sequence shows the laser imaging process in CompTIA's order?</p>
+    <ul class="choices">
+      <li><button class="choice">Processing, exposing, charging, developing, transferring, fusing, cleaning</button></li>
+      <li><button class="choice">Processing, charging, developing, exposing, transferring, fusing, cleaning</button></li>
+      <li><button class="choice">Processing, charging, exposing, developing, fusing, transferring, cleaning</button></li>
+      <li><button class="choice" data-correct>Processing, charging, exposing, developing, transferring, fusing, cleaning</button></li>
+    </ul>
+    <div class="explain" hidden>P C E D T F C: "Please Call Every Day To Find Cats." The logic helps more than the hook: you must <strong>charge</strong> the drum before the laser can <strong>expose</strong> (remove charge from) parts of it; toner <strong>develops</strong> onto that pattern; it's <strong>transferred</strong> to the paper before it can be <strong>fused</strong> there; the drum is <strong>cleaned</strong> for the next turn. See <a href="0069-laser-imaging-process.html">lesson 0069</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An employee is leaving. Their <strong>personal phone</strong> has work email and Teams through the company's MDM. IT must remove all company data <strong>without touching their photos or personal apps</strong>. What should IT do?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Retire the device from management</button></li>
+      <li><button class="choice">Wipe the device to factory</button></li>
+      <li><button class="choice">Disable the camera by policy</button></li>
+      <li><button class="choice">Switch the phone to COPE</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Retire</strong> (a selective wipe) removes company apps, data, email profiles and settings and leaves personal data alone: the right tool for BYOD offboarding. A full <strong>wipe</strong> is a factory reset, for company-owned devices that are lost or reassigned. COPE means the company owns the phone, which this one isn't. See <a href="0028-mobile-device-management.html">lesson 0028</a>, 43 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Two 650 W power supplies fit the same desktop. One carries an <strong>80 Plus Bronze</strong> badge, the other <strong>80 Plus Gold</strong>. Running the same parts, what's the real difference?</p>
+    <ul class="choices">
+      <li><button class="choice">Gold supply delivers more output watts</button></li>
+      <li><button class="choice" data-correct>Gold supply turns less into heat</button></li>
+      <li><button class="choice">Gold supply accepts both input voltages</button></li>
+      <li><button class="choice">Gold supply has detachable modular cables</button></li>
+    </ul>
+    <div class="explain" hidden>80 Plus measures <strong>efficiency</strong>: how much wall power ends up as DC for the parts. At half load a Bronze supply is about 85% efficient and Gold about 90%, so Gold pulls less from the wall and loses less as <strong>heat</strong> for the same work. Both deliver up to 650 W; auto-switching input and modular cables are separate features any tier may or may not have. See <a href="0065-computer-power-supplies.html">lesson 0065</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A small office plans to split its desk phones, cameras and PCs into <strong>separate VLANs</strong>. The switch in the closet is a plug-and-play model with no settings page. What has to change?</p>
+    <ul class="choices">
+      <li><button class="choice">Add a hub between the ports</button></li>
+      <li><button class="choice">Add a second unmanaged switch here</button></li>
+      <li><button class="choice">Move every desk to wireless instead</button></li>
+      <li><button class="choice" data-correct>Replace it with a managed switch</button></li>
+    </ul>
+    <div class="explain" hidden>VLANs are a setting on each switch port, so the switch has to be <strong>managed</strong>: configurable, with VLANs, QoS for the phones, and port mirroring for troubleshooting. An <strong>unmanaged</strong> switch has nothing to configure; adding another one, or a hub (which repeats everything everywhere), changes nothing. Rule of thumb: if anyone needs VLANs, the switch must be managed. See <a href="0020-network-devices-switch-router-ap.html">lesson 0020</a>, 51 days ago.</div>
+  </section>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Explain it in your own words</h2>
+  <p>Say or write the answer before you open each one. If you can explain it to a coworker, you know it.</p>
+
+  <details class="recall">
+    <summary>Walk a coworker through the seven laser imaging steps as a story, then say which step you'd blame for a solid black page and which for ghosting. <span class="hint">(<a href="0069-laser-imaging-process.html">lesson 0069</a>)</span></summary>
+    <p><strong>Processing</strong> builds the page as a bitmap in memory. <strong>Charging</strong> gives the drum a uniform charge. <strong>Exposing</strong>: the laser removes charge where the image goes. <strong>Developing</strong>: toner sticks only to those spots. <strong>Transferring</strong>: a charge behind the paper pulls the toner across. <strong>Fusing</strong>: heat and pressure melt it in. <strong>Cleaning</strong>: a blade wipes the drum for the next turn. Solid black = charging never happened, so toner sticks everywhere. Ghosting = cleaning left toner or charge from the last rotation.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Your manager asks why the printer needs a $300 "kit" when it still has toner. Explain toner vs. maintenance kit, the step people forget afterwards, and how you'd clean up spilled toner. <span class="hint">(<a href="0070-laser-printer-maintenance.html">lesson 0070</a>)</span></summary>
+    <p>Toner is the everyday consumable, replaced every few thousand pages (often with the drum inside). The <strong>maintenance kit</strong> replaces the slow-wearing parts (fuser, transfer roller, pickup rollers, separation pads) after a set page count, often 100,000+, and contains no toner. After installing it, <strong>reset the maintenance counter</strong> or the warning stays. Spilled toner: a <strong>toner vacuum</strong>, never a household one or compressed air; a damp cloth outside, no harsh chemicals; cold water on skin or clothes.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A laptop brick reads <code>Output 19.5V ⎓ 3.33A</code>. Work out its wattage, then explain the difference between a redundant and a modular power supply. <span class="hint">(<a href="0065-computer-power-supplies.html">lesson 0065</a>)</span></summary>
+    <p>Watts = volts × amps: 19.5 × 3.33 ≈ <strong>65 W</strong>. A replacement should be rated at least that. <strong>Redundant</strong>: two or more supplies, each able to run the system alone, so one can fail (and usually be hot-swapped) without downtime. <strong>Modular</strong>: one supply whose cables detach, so you attach only the ones you need for tidier airflow. One is about uptime, the other about cables.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Load balancer vs. proxy: which way does each face, who does each stand in for, and which would you suspect when sign-ins fail only on the office network? <span class="hint">(<a href="0011-appliances-scada-iot.html">lesson 0011</a>, 60 days ago)</span></summary>
+    <p>A <strong>load balancer faces inward</strong>: it sits in front of your servers and spreads requests across them behind one address, skipping any that fail. A <strong>proxy faces outward</strong>: it makes requests on behalf of your users, and can cache, filter, inspect and log. "Fails at the office, works on a hotspot" points at the proxy (or UTM) in the path, especially one that inspects encrypted traffic.</p>
+  </details>
+
+  <details class="recall">
+    <summary>MDM vs. MAM: what each one manages, and what IT gives up by choosing MAM for personal phones. <span class="hint">(<a href="0028-mobile-device-management.html">lesson 0028</a>, 43 days ago)</span></summary>
+    <p><strong>MDM</strong> enrolls the whole device: policies like screen lock, encryption and OS version, pushing apps, certificates, Wi-Fi and VPN settings, and remote retire or wipe. <strong>MAM</strong> skips enrollment and protects company data only inside the work apps (app PIN, no copy-paste to personal apps, wipe just the company data). It's the lightest touch for BYOD, but IT can't push apps, certificates or network settings to the phone.</p>
+  </details>
+
+  <h2>Pace check</h2>
+  <div class="callout">
+    <span class="label">A+ Core 1: 50 of 63 videos covered (about 79%)</span>
+    <div class="meter"><span style="width:79%"></span></div>
+    <p>Fully covered so far: the 12 networking videos (objectives 2.1–2.8), the 5 mobile device videos (1.1–1.3), the 4 virtualization and cloud videos (4.1–4.2), and 29 hardware videos, including this week's four: Computer Power, Multifunction Devices (split over two lessons), Laser Printers (also split over two) and Laser Printer Maintenance. That finishes objectives 3.6 and 3.7 and starts 3.8.</p>
+    <p><strong>What the calendar needs:</strong> the syllabus puts all new material in weeks 1–17 (Sep 27 – Jan 23), about <strong>3.7 videos a week</strong>. Today ends week 10, so you'd expect about 37. You're at 50: <strong>ahead, by about thirteen videos</strong>, roughly three and a half weeks of buffer. The lead held steady this week instead of growing: four videos rather than six, because two videos were each too long for one 10-minute lesson.</p>
+    <p><strong>The trend:</strong> the remaining 13 videos fit in the 7 weeks before review starts at under 2 a week, so the February target holds comfortably, with room for a lighter holiday week. Hardware (3.1–3.8) is planned through Dec 26; only the rest of the printer videos remain, so it should finish well before then.</p>
+    <p>Nothing in the plan was changed. Tomorrow's lesson likely starts <strong>Inkjet Printers</strong> (objective 3.8). The spare time is yours to spend: keep it as holiday slack, start the troubleshooting domain (28% of the exam, the biggest) earlier, or turn it into extra practice exams before February.</p>
+  </div>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">Free CompTIA A+ 220-1201 course</a>. Rewatch the video behind whichever question you missed: Computer Power, Multifunction Devices, Laser Printers and Laser Printer Maintenance cover this week; Network Services, Network Types, Network Devices and Mobile Device Management cover the review questions. Free.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Missed one and the explanation didn't settle it? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0071, question 4, how do I work out whether a switch has enough total PoE budget for all its cameras?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0070-laser-printer-maintenance.html">← Keep it printing</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
