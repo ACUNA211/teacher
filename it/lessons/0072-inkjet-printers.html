@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkjet Printers</title>
+<meta name="description" content="IT lesson 0072: A+ objective 3.8, inkjet printers. How an inkjet puts ink on paper (thermal vs. piezo), where the print head lives, and the parts that move the paper and the head: feed rollers, carriage and belt, duplexing assembly, plus calibration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0072 · A+ Core 1, objective 3.8</p>
+  <h1>Tiny drops, moving head: inkjet printers</h1>
+  <p class="lede">About 10 minutes. Last week was the laser printer: powder, a drum and heat. An inkjet is simpler: a <strong>print head</strong> rides back and forth across the page and sprays tiny drops of liquid ink through hundreds of nozzles.<sup class="cite"><a href="#src-messer">[1]</a></sup> Objective 3.8 lists its parts: <strong>ink cartridge, print head, roller, feeder, duplexing assembly, carriage and belt</strong>, plus <strong>calibration</strong>.<sup class="cite"><a href="#src-obj">[2]</a></sup> The win: when an inkjet prints streaks or misaligned colors, you know which part to suspect.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>Offices run lasers for volume, but inkjets turn up at reception desks, home offices of remote staff, and for photo or color work. Knowing whether the print head comes with each cartridge or stays in the printer changes the advice you give: "just swap the cartridge" fixes one kind and does nothing for the other.</p>
+  </div>
+
+  <h2>1. How a drop gets out: thermal vs. piezo</h2>
+  <p>Both are <em>drop-on-demand</em>: each nozzle fires only when the page needs a dot there.<sup class="cite"><a href="#src-wiki">[3]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Thermal</th><th>Piezoelectric (piezo)</th></tr></thead>
+    <tbody>
+      <tr><td>How it fires</td><td>A tiny heater boils a bit of ink; the bubble pushes a drop out</td><td>A crystal flexes when current hits it and squeezes a drop out; ink isn't heated</td></tr>
+      <tr><td>Typical makers</td><td>HP, Canon, Lexmark</td><td>Epson, Brother</td></tr>
+      <tr><td>Print head usually</td><td>Built into each cartridge (cheap to replace)</td><td>Permanent, part of the printer (cartridges hold only ink)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Sources: <sup class="cite"><a href="#src-wiki">[3]</a></sup><sup class="cite"><a href="#src-castle">[4]</a></sup> Designs vary by model (some HP and Canon printers have a separate, replaceable head), so check the model's documentation.</p>
+
+  <h2>2. Ink cartridges and the print head</h2>
+  <ul>
+    <li><strong>Ink cartridges</strong>: usually <strong>CMYK</strong> (cyan, magenta, yellow, black), either one tank per color or a single color cartridge plus a black one.<sup class="cite"><a href="#src-messer">[1]</a></sup> Refillable "ink tank" printers use bottles instead of cartridges.</li>
+    <li><strong>Print head</strong>: the row of nozzles. If it's <strong>in the cartridge</strong>, a new cartridge means a new head. If it's <strong>permanent</strong>, it must last the printer's life, so dried ink (a printer left unused for weeks) is its biggest enemy.<sup class="cite"><a href="#src-castle">[4]</a></sup></li>
+  </ul>
+
+  <h2>3. The moving parts</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Part</th><th>Job</th><th>Symptom when it fails</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Feeder</strong> (tray / sheet feeder)</td><td>Holds the paper and presents it, guided by the paper guides</td><td>Skewed pages, jams if guides are set wrong or dust and paper scraps build up</td></tr>
+      <tr><td><strong>Roller</strong> (pickup / feed rollers)</td><td>Pull one sheet in and step it forward a line at a time</td><td>No pickup, several sheets at once, slipping (same symptoms as on a laser)</td></tr>
+      <tr><td><strong>Carriage</strong></td><td>Holds the cartridges / head and slides side to side on a rail</td><td>Carriage jam or "carriage stall" error</td></tr>
+      <tr><td><strong>Belt</strong> (carriage belt)</td><td>Driven by a motor, it pulls the carriage across the page</td><td>Grinding noise, carriage doesn't move, garbled lines</td></tr>
+      <tr><td><strong>Duplexing assembly</strong></td><td>Flips the sheet to print side two (built in or an add-on unit)</td><td>Jams only on two-sided jobs</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Put together: the roller moves the paper <em>down</em> the page, the belt moves the carriage <em>across</em> it, and the head fires drops at each position.<sup class="cite"><a href="#src-messer">[1]</a></sup><sup class="cite"><a href="#src-canon">[5]</a></sup></p>
+
+  <h2>4. Calibration</h2>
+  <p>With several cartridges (or several nozzle rows), the colors must land in exactly the right place relative to each other. <strong>Calibration</strong> (also called <em>print head alignment</em>) prints a test pattern and adjusts the timing so the colors line up.<sup class="cite"><a href="#src-messer-old">[6]</a></sup> Run it after installing new cartridges, or when lines look doubled, fuzzy or colors are offset. It's in the printer's menu or its software. Many printers do it automatically after a cartridge change.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Roller down, belt across, head fires.</strong> And for calibration: <strong>new cartridge, align the colors.</strong> Thermal = heat (HP, Canon), piezo = squeeze (Epson, Brother).</p>
+  </div>
+
+  <h2>Try it (2 minutes)</h2>
+  <p>On a Windows PC with an inkjet installed (any you're allowed to use):</p>
+  <ol>
+    <li>Open <strong>Settings → Bluetooth &amp; devices → Printers &amp; scanners</strong>, pick the printer, then <strong>Printing preferences</strong>.</li>
+    <li>Look for a <strong>Maintenance</strong> or <strong>Services</strong> tab (name varies by vendor). Find the <strong>align / calibrate</strong> option. Many vendors put it in their own app instead; on the printer's front panel it's usually under Setup or Tools.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a new black cartridge went in and now text has a faint shadow beside every letter. What do you run? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Calibration</strong> (print head alignment). The new cartridge sits slightly differently from the old one, so the printer must re-learn where its drops land.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">An inkjet makes a grinding noise, the print head doesn't move across the page, and the display shows a carriage error. Which part is the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">The paper pickup roller</button></li>
+      <li><button class="choice">The duplexing assembly unit</button></li>
+      <li><button class="choice" data-correct>The carriage belt or motor</button></li>
+      <li><button class="choice">The empty black cartridge</button></li>
+    </ul>
+    <div class="explain" hidden>The <strong>carriage</strong> holds the head and the <strong>belt</strong> (driven by a motor) pulls it side to side. A stalled carriage with grinding points there, or at something blocking its rail. Rollers move paper, not the head.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a user installs new color cartridges, printed boxes show their colored fill shifted slightly away from the black outline. What fixes it?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Running the printer's calibration routine</button></li>
+      <li><button class="choice">Replacing the printer's feed rollers</button></li>
+      <li><button class="choice">Installing a duplexing assembly unit</button></li>
+      <li><button class="choice">Reinstalling the operating system driver</button></li>
+    </ul>
+    <div class="explain" hidden>Colors that don't line up after a cartridge change is the textbook case for <strong>calibration</strong> (print head alignment): the printer prints a pattern and adjusts where each color lands.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's Epson inkjet prints faded streaks. They replaced every cartridge, but nothing improved. Why didn't new cartridges help?</p>
+    <ul class="choices">
+      <li><button class="choice">Epson cartridges contain no ink</button></li>
+      <li><button class="choice" data-correct>The print head stays in the printer</button></li>
+      <li><button class="choice">Thermal heads burn out each cartridge</button></li>
+      <li><button class="choice">The carriage belt controls ink flow</button></li>
+    </ul>
+    <div class="explain" hidden>Epson uses <strong>piezo</strong> heads that are a <strong>permanent</strong> part of the printer; cartridges hold only ink. Clogged nozzles stay clogged after a cartridge swap. On many HP models the head is in the cartridge, so a swap would have replaced it (cleaning is next lesson).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An inkjet prints single-sided pages perfectly but jams every time someone prints on both sides. Where do you look first?</p>
+    <ul class="choices">
+      <li><button class="choice">The ink cartridge contacts</button></li>
+      <li><button class="choice">The carriage belt tension</button></li>
+      <li><button class="choice">The print head nozzles</button></li>
+      <li><button class="choice" data-correct>The duplexing assembly unit</button></li>
+    </ul>
+    <div class="explain" hidden>Only the <strong>duplexing assembly</strong> is used just for two-sided jobs: it flips the sheet back in for side two. Same logic as on a laser printer (lesson 0068).</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: name the inkjet parts on objective 3.8, and the difference between thermal and piezo. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Ink cartridge, print head, roller, feeder, duplexing assembly, carriage and belt</strong>, plus <strong>calibration</strong>. Thermal heats ink into a bubble that pushes a drop out (head often in the cartridge); piezo flexes a crystal to squeeze a drop out (head usually permanent).</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>Every laser-printed page comes out solid black. Which imaging step failed? <span class="hint">(<a href="0069-laser-imaging-process.html">lesson 0069</a>, 3 days ago)</span></summary>
+    <p><strong>Charging</strong>. Without the uniform charge on the drum, toner sticks everywhere instead of only where the laser exposed the image.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A PC dies under load when a new, power-hungry graphics card is installed. What PSU number do you check first? <span class="hint">(<a href="0065-computer-power-supplies.html">lesson 0065</a>, 7 days ago)</span></summary>
+    <p>The power supply's <strong>wattage</strong> (its total output) against what the CPU, GPU and other parts draw, with headroom. Also check it has the right PCIe power connectors for the card.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Your PC shows a "Press F2 / Del to enter setup" screen before Windows loads. What's running at that moment, and what's the modern version called? <span class="hint">(<a href="0058-the-bios-uefi.html">lesson 0058</a>, 14 days ago)</span></summary>
+    <p>The <strong>BIOS</strong>, the firmware that starts the hardware and hands off to the OS. Its modern replacement is <strong>UEFI</strong> (supports Secure Boot and GPT disks larger than 2 TB).</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/inkjet-printers-220-1201/">Inkjet Printers (220-1201, 3.8)</a>: ink cartridges, print heads, feed rollers, carriage and belt, calibration. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-obj">[2] CompTIA, <a href="https://www.comptia.org/en-us/certifications/a/core-1-v15/">A+ Core 1 (220-1201) exam objectives</a>, 3.8 inkjet: ink cartridge, print head, roller, feeder, duplexing assembly, carriage belt, calibration.</p>
+    <p id="src-wiki">[3] Wikipedia, <a href="https://en.wikipedia.org/wiki/Inkjet_printing">Inkjet printing</a>: drop-on-demand, thermal (HP, Canon, Lexmark) vs. piezoelectric (Epson, Brother), dried ink clogging nozzles.</p>
+    <p id="src-castle">[4] Castle Ink, <a href="https://castleink.com/blogs/printer-help/how-does-an-inkjet-printer-work">How does an inkjet printer work? Thermal vs. piezo printheads</a>: integrated vs. permanent print heads by vendor.</p>
+    <p id="src-canon">[5] Canon service manual (via ManualsLib), <a href="https://www.manualslib.com/manual/383950/Canon-1692b002.html?page=51">carriage drive</a>: a motor drives the carriage back and forth by way of the carriage belt.</p>
+    <p id="src-messer-old">[6] Professor Messer, <a href="https://www.professormesser.com/professor-messer-archives/220-1001/inkjet-printers/">Inkjet Printers (220-1001, 3.11)</a>: multiple cartridges can misalign colors, so you calibrate.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0072, why would a piezo printer cost more but have cheaper cartridges?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0071-week-quiz-2026-12-05.html">← Weekly quiz: Nov 29 – Dec 4</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
