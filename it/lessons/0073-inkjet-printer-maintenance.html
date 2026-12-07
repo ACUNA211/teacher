@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkjet Printer Maintenance</title>
+<meta name="description" content="IT lesson 0073: A+ objective 3.8, inkjet printer maintenance. Nozzle check and print head cleaning, replacing cartridges, calibration, and clearing paper jams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0073 · A+ Core 1, objective 3.8</p>
+  <h1>Check, clean, align: inkjet printer maintenance</h1>
+  <p class="lede">About 10 minutes. Yesterday you learned the inkjet's parts. Today: the four maintenance jobs Messer covers for them: <strong>cleaning the print heads</strong>, <strong>replacing cartridges</strong>, <strong>calibration</strong> and <strong>clearing jams</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> The win: a fixed order of steps for "my inkjet prints streaks," so you stop guessing.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>A remote worker's home inkjet that "prints stripes" turns into a support ticket. Most of these are fixed from the printer's own maintenance menu in five minutes, without new hardware. Knowing the order (check, clean, check again) saves a wasted cartridge order.</p>
+  </div>
+
+  <h2>1. Streaks or a missing color: nozzle check, then clean</h2>
+  <p>Inkjet nozzles are tiny, and ink that dries in them blocks them. The classic symptom is <strong>streaks across the page or a color that's missing</strong>.<sup class="cite"><a href="#src-messer-old">[2]</a></sup> The routine:</p>
+  <ol>
+    <li><strong>Nozzle check</strong> (also called a print quality or test pattern page). The printer prints a grid for each color. Gaps or broken lines show which nozzles are blocked.<sup class="cite"><a href="#src-epson">[3]</a></sup></li>
+    <li><strong>Head cleaning</strong>. The printer pushes ink through the nozzles to flush them. It's in the printer's menu or its driver's Maintenance tab.<sup class="cite"><a href="#src-epson">[3]</a></sup></li>
+    <li><strong>Nozzle check again</strong>. Repeat cleaning a few times if needed. Epson's guidance: after about <strong>three</strong> cleanings with no improvement, use the deeper cleaning or stop and investigate.<sup class="cite"><a href="#src-epson">[3]</a></sup></li>
+  </ol>
+  <p>Two cautions. <strong>Cleaning uses ink</strong>, so don't run it "just in case." And if the head is built into the cartridge (many HP models, lesson <a href="0072-inkjet-printers.html">0072</a>), a stubborn clog may be fixed simply by replacing that cartridge. A permanent head (Epson, Brother) has no such shortcut.</p>
+  <p>Prevention beats cleaning: printers left unused for weeks clog. Print a page now and then, and turn the printer off with its own power button so it parks and caps the head.</p>
+
+  <h2>2. Replacing cartridges</h2>
+  <ul>
+    <li>Most printers move the carriage to a change position when you open the cover or pick "replace cartridge" in the menu. Don't push the carriage by hand.</li>
+    <li>Remove the protective tape or cap on the new cartridge, and don't touch the nozzles or electrical contacts.</li>
+    <li>Most printers then run calibration on their own; if not, run it (section 3).</li>
+    <li><strong>Recycle</strong> the old one: cartridges are mostly plastic, and many vendors take them back.<sup class="cite"><a href="#src-messer">[1]</a></sup></li>
+  </ul>
+
+  <h2>3. Calibration</h2>
+  <p>Same job as yesterday: print a pattern and adjust so every color lands in the right place. Run it after a new cartridge or when text looks doubled or colors are offset.<sup class="cite"><a href="#src-messer">[1]</a></sup> It fixes <em>where</em> drops land, not <em>whether</em> they come out: missing lines are a cleaning problem, not a calibration one.</p>
+
+  <h2>4. Clearing jams</h2>
+  <ul>
+    <li><strong>Power off</strong> first if the manual says so, and open every access door (front, rear, duplexer).</li>
+    <li>Pull the sheet out slowly <strong>in the direction it normally travels</strong>, with both hands, so it doesn't tear.</li>
+    <li>Check for <strong>torn scraps</strong>: one small piece left behind causes the next jam.</li>
+    <li>Then look for the cause: paper guides set wrong, damp or curled paper, overfilled tray, or dusty feed rollers (clean with a lint-free cloth, lightly dampened with water).</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Gaps = clean. Offset = align.</strong> Check, clean, check again, at most about three rounds. Jams: follow the paper path, leave no scraps.</p>
+  </div>
+
+  <h2>Try it (2 minutes)</h2>
+  <p>On a Windows PC with an inkjet installed (any you're allowed to use), open <strong>Settings → Bluetooth &amp; devices → Printers &amp; scanners</strong>, pick the printer, then <strong>Printing preferences</strong>. On the <strong>Maintenance</strong> (or Services / Utility) tab, find the <strong>nozzle check</strong> and <strong>head cleaning</strong> options. Just find them; don't run cleaning unless the printer needs it, since it uses ink. Some vendors only offer these in their own app or on the printer's front panel.</p>
+  <details class="recall">
+    <summary>Before checking: a nozzle check shows the black grid perfect but the cyan grid with gaps. What next? <span class="hint">(then click to check)</span></summary>
+    <p>Run a <strong>head cleaning</strong>, then another nozzle check. Calibration won't help: the cyan nozzles aren't firing at all, they're not just misaligned.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A home-office inkjet that sat unused for a month now prints white horizontal streaks through every photo. What do you do first?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the carriage belt assembly</button></li>
+      <li><button class="choice" data-correct>Run a nozzle check, then cleaning</button></li>
+      <li><button class="choice">Run calibration, then print again</button></li>
+      <li><button class="choice">Reinstall the printer driver package</button></li>
+    </ul>
+    <div class="explain" hidden>Weeks of no use lets ink dry in the nozzles, and streaks are the classic <strong>clogged print head</strong> symptom. The nozzle check confirms it; the <strong>cleaning</strong> cycle flushes the nozzles. Calibration only moves where drops land.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tech has run head cleaning six times in a row on a printer with a permanent head. Ink levels dropped sharply and the gaps are unchanged. What went wrong?</p>
+    <ul class="choices">
+      <li><button class="choice">Cleaning should come after calibration</button></li>
+      <li><button class="choice">The cartridges needed recycling first</button></li>
+      <li><button class="choice" data-correct>Cleaning uses ink; stop after three</button></li>
+      <li><button class="choice">The duplexer was blocking the head</button></li>
+    </ul>
+    <div class="explain" hidden>Every cleaning cycle pushes ink through the nozzles, so repeated runs drain the cartridges. After about <strong>three</strong> cleanings with no change, stop: try the deeper cleaning once, let it rest, or escalate (head service or replacement).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a new color cartridge goes in, the nozzle check is perfect but colored text has a faint shadow beside the black. What fixes it?</p>
+    <ul class="choices">
+      <li><button class="choice">Another round of head cleaning</button></li>
+      <li><button class="choice">Cleaning the feed rollers carefully</button></li>
+      <li><button class="choice">Replacing the new color cartridge</button></li>
+      <li><button class="choice" data-correct>Running the printer's calibration routine</button></li>
+    </ul>
+    <div class="explain" hidden>All nozzles fire (perfect nozzle check), but the colors land in the wrong place: that's alignment. <strong>Calibration</strong> re-learns where each cartridge's drops land.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user cleared a jam by yanking the sheet backward out of the tray. Now every page jams at the same spot. What's the likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>A torn scrap left in the path</button></li>
+      <li><button class="choice">The ink cartridges need calibration now</button></li>
+      <li><button class="choice">The print head nozzles are clogged</button></li>
+      <li><button class="choice">The printer driver lost its settings</button></li>
+    </ul>
+    <div class="explain" hidden>Pulling against the paper path tears the sheet. A <strong>scrap left inside</strong> catches every following page. Open all doors and find it; next time pull slowly in the direction the paper travels.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: Messer's four inkjet maintenance jobs, and which symptom points to cleaning vs. calibration. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Clean the print heads, replace cartridges, calibrate, clear jams.</strong> Gaps, streaks or a missing color = clogged nozzles → <strong>clean</strong>. Doubled text or offset colors = <strong>calibrate</strong>.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>You just installed a laser printer maintenance kit, but the printer still says "Replace maintenance kit." What step was missed? <span class="hint">(<a href="0070-laser-printer-maintenance.html">lesson 0070</a>, 3 days ago)</span></summary>
+    <p><strong>Resetting the maintenance counter</strong> (from the supplies or service menu, or a key combination at power-on, depending on the model). The printer counts pages since the last kit and doesn't know you replaced it.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Which printer driver language is device-independent, so a page looks the same on any printer that supports it? And the other one? <span class="hint">(<a href="0066-multifunction-devices-setup.html">lesson 0066</a>, 7 days ago)</span></summary>
+    <p><strong>PostScript</strong> (Adobe) is device-independent. <strong>PCL</strong> (HP) is device-dependent: the printer does more of the work, so output can vary slightly by model.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A tech must boot an older OS that has no signed boot loader, and the PC refuses. Which firmware setting blocks it, and what's the trade-off of turning it off? <span class="hint">(<a href="0059-bios-settings.html">lesson 0059</a>, 14 days ago)</span></summary>
+    <p><strong>Secure Boot</strong>, which only starts boot loaders with a trusted digital signature. Turning it off lets the old OS boot but removes that protection against tampered boot code (and can fail compliance checks that require Secure Boot).</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/inkjet-printer-maintenance-220-1201/">Inkjet Printer Maintenance (220-1201, 3.8)</a>: cleaning print heads, replacing cartridges, calibration, clearing jams; recycling cartridges. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-messer-old">[2] Professor Messer, <a href="https://www.professormesser.com/professor-messer-archives/220-1001/inkjet-printer-maintenance/">Inkjet Printer Maintenance (220-1001, 3.11)</a>: streaks or a missing color can mean a clogged print head.</p>
+    <p id="src-epson">[3] Epson, <a href="https://files.support.epson.com/htmldocs/wfp4010/wfp4010ug/source/printers/source/ink_functions/concepts/print_nozzle_check.html">Print head nozzle check</a> and support FAQs on cleaning cycles: check for clogged nozzles first, clean, and after about three cleanings with no improvement use a deeper cleaning.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0073, why does turning an inkjet off at the wall make clogs more likely?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0072-inkjet-printers.html">← Tiny drops, moving head: inkjet printers</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
