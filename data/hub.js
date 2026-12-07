@@ -440,6 +440,11 @@ window.HUB = {
       track: "app", num: "0010", date: "2026-11-30", covers: 0,
       title: "Build review: three ways a fetch fails (promises in App.tsx)",
       path: "app-building/lessons/0010-build-review-2026-11-30.html"
+    },
+    {
+      track: "app", num: "0011", date: "2026-12-07", covers: 0,
+      title: "Build review: one list, two jobs (as const and types made from data)",
+      path: "app-building/lessons/0011-build-review-2026-12-07.html"
     }
   ]
 };

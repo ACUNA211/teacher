@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One List, Two Jobs</title>
+<meta name="description" content="App building lesson 0011, build review for 2026-12-07: how filters.ts in two-player-bg-finder turns one array into both data and a type. Literal types, as const, the typeof type operator and indexed access types ([number]['key']), compared to a C# enum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-app">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>App building</span>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+<main>
+  <p class="kicker">App building · Lesson 0011 · Build review, week of 2026-11-30</p>
+  <h1>One list, two jobs: <code>as const</code> and types made from data</h1>
+  <p class="lede">About 10 minutes. By the end you can read <code>(typeof TAG_FIELDS)[number]["key"]</code> piece by piece, say what <code>as const</code> changes, and predict what the build says when someone edits the list.</p>
+
+  <div class="callout">
+    <span class="label">What got built this week</span>
+    <p>Nothing new in <a href="https://github.com/ACUNA211/two-player-bg-finder">two-player-bg-finder</a>. The last commit is still <a href="https://github.com/ACUNA211/two-player-bg-finder/commit/3a77ac7">3a77ac7</a> (2026-09-26), so we read existing code again. Today: two odd-looking lines in <code>filters.ts</code> that lessons 0002 and 0003 walked past. They are the reason a typo in the filter list can't reach the browser.</p>
+  </div>
+
+  <h2>1. The code</h2>
+  <p>From <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/filters.ts#L13-L21"><code>web/src/filters.ts</code> lines 13–21</a>:</p>
+<pre><code>export const TAG_FIELDS = [
+  { key: "categories", label: "Category" },
+  { key: "mechanics", label: "Mechanic" },
+  { key: "designers", label: "Designer" },
+  { key: "publishers", label: "Publisher" },
+  { key: "artists", label: "Artist" },
+  { key: "families", label: "Family" },
+] <span class="hl">as const</span>;                                              <span class="hl">// ①</span>
+export type TagKey = <span class="hl">(typeof TAG_FIELDS)[number]["key"]</span>;  <span class="hl">// ②</span></code></pre>
+  <p>Line ① is ordinary data: a list of six objects the filter panel loops over to draw its dropdowns. Line ② makes a <em>type</em> out of that data. The result is exactly:</p>
+<pre><code>type TagKey = "categories" | "mechanics" | "designers" | "publishers" | "artists" | "families";</code></pre>
+  <p>A union of <em>literal types</em>: a value of type <code>TagKey</code> must be one of those six exact strings (lesson 0007's <code>TwoOnly</code> is the same idea, written out by hand). In C# you'd write an <code>enum TagKey { Categories, Mechanics, … }</code> <em>and</em> a separate table of labels, and keep the two in sync yourself. Here the list is the single source of truth: add a seventh object and <code>TagKey</code> grows by itself.</p>
+
+  <h2>2. What <code>as const</code> does</h2>
+  <p>Without help, TypeScript <em>widens</em> what it infers. Given <code>{ key: "mechanics" }</code> it infers <code>key: string</code>, not <code>key: "mechanics"</code>, because "types are used to determine both <em>reading</em> and <em>writing</em> behavior": code could later assign any other string to that property.<sup class="cite"><a href="#src-ts">[1]</a></sup> So without line ①'s suffix, <code>TAG_FIELDS</code> is just <code>{ key: string; label: string }[]</code>, and the six names are lost to the type system.</p>
+  <p>The Handbook: "The <code>as const</code> suffix acts like <code>const</code> but for the type system, ensuring that all properties are assigned the literal type instead of a more general version like <code>string</code> or <code>number</code>."<sup class="cite"><a href="#src-ts">[1]</a></sup> It also makes everything <code>readonly</code>: an array literal with <code>as const</code> becomes a <code>readonly</code> tuple.<sup class="cite"><a href="#src-tuple">[2]</a></sup> I checked what the compiler now believes <code>TAG_FIELDS</code> is:</p>
+<pre><code>readonly [{ readonly key: "categories"; readonly label: "Category"; },
+          { readonly key: "mechanics";  readonly label: "Mechanic"; }, …]</code></pre>
+  <p>C# comparison: <code>readonly</code> on a field stops reassignment at run time. <code>as const</code> exists only at compile time (it's erased, like every type, lesson 0001), but it stops both reassignment and the widening. That's the trade: the list can never change while the app runs, and in exchange the compiler knows every value in it.</p>
+
+  <h2>3. Reading line ② left to right</h2>
+  <table>
+    <thead><tr><th>Piece</th><th>Means</th><th>Gives</th></tr></thead>
+    <tbody>
+      <tr><td><code>typeof TAG_FIELDS</code></td><td>"the type of this value". JavaScript's own <code>typeof</code> runs at run time and returns a string like <code>"object"</code>; inside a type, TypeScript's <code>typeof</code> refers to "the <em>type</em> of a variable or property".<sup class="cite"><a href="#src-typeof">[3]</a></sup></td><td>the readonly tuple above</td></tr>
+      <tr><td><code>[number]</code></td><td>"the type you'd get indexing with any number": the element type of an array.<sup class="cite"><a href="#src-index">[4]</a></sup> Like <code>T</code> in C#'s <code>T[]</code>.</td><td>a union of the six objects</td></tr>
+      <tr><td><code>["key"]</code></td><td>"the type of the <code>key</code> property" (an <em>indexed access type</em>, like reading a property, but on types).<sup class="cite"><a href="#src-index">[4]</a></sup></td><td>the six literal strings</td></tr>
+    </tbody>
+  </table>
+  <p>The Handbook shows the same pattern with a list of people: <code>type Age = typeof MyArray[number]["age"]</code>.<sup class="cite"><a href="#src-index">[4]</a></sup> The parentheses in this repo's version are only for readability. Line 46 does the same for <code>RANGE_FIELDS</code> to make <code>RangeKey</code>.</p>
+
+  <h2>4. Why it was built this way: the payoff</h2>
+  <p>Here's where <code>TagKey</code> earns its keep, <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/filters.ts#L120">line 120</a>, inside <code>applyFilters</code>:</p>
+<pre><code>activeTags.every((t) =&gt; f.tags[t.key]!.every((v) =&gt; <span class="hl">g[t.key]</span>.includes(v)))</code></pre>
+  <p><code>g</code> is a <code>Game</code> and <code>t.key</code> is a <code>TagKey</code>. Because every name in <code>TagKey</code> is a real property of <code>Game</code> whose type is <code>string[]</code>, TypeScript knows <code>g[t.key]</code> is a <code>string[]</code> and lets you call <code>.includes</code>. It's like C# reflection (<code>GetProperty(name)</code>) but checked before the program runs. I tried two edits in this week's session and ran <code>npx tsc --noEmit</code>:</p>
+  <ul>
+    <li><strong>Delete <code>as const</code>:</strong> <code>t.key</code> becomes a plain <code>string</code>, and the build fails twice (here and in <code>GamesBrowser.tsx</code> line 37) with <code>error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Game'.</code></li>
+    <li><strong>Typo <code>"artistz"</code>:</strong> the build fails with <code>Property 'artistz' does not exist on type 'Game'. Did you mean 'artists'?</code></li>
+  </ul>
+  <p>One limit, worth knowing when you debug: I also added <code>{ key: "name", label: "Name" }</code>, and it <em>compiled</em>. <code>g.name</code> is a <code>string</code>, and strings have an <code>.includes</code> method too, so the types line up even though "filter by name tag" makes no sense. The compiler checks that the code is <em>consistent</em>, not that it's <em>sensible</em>.</p>
+
+  <div class="callout">
+    <span class="label">The big idea</span>
+    <p><code>as const</code> stops TypeScript from widening <code>"mechanics"</code> to <code>string</code> and freezes the list. Then <code>typeof X[number]["key"]</code> reads a union of allowed names straight out of the data. One list drives both the UI and the type checks, so a typo or a missing field fails the build instead of quietly filtering nothing.</p>
+  </div>
+
+  <h2>Practice</h2>
+  <section class="quiz">
+    <p class="q">Without <code>as const</code> on line ①, what type would <code>TagKey</code> become?</p>
+    <ul class="choices">
+      <li><button class="choice">The same union of six names</button></li>
+      <li><button class="choice" data-correct>Just string, any text at all</button></li>
+      <li><button class="choice">A compile error on line two</button></li>
+      <li><button class="choice">Only the first name, just categories</button></li>
+    </ul>
+    <div class="explain" hidden>Without <code>as const</code>, TypeScript widens each <code>key</code> to <code>string</code>, so the element type is <code>{ key: string; label: string }</code> and its <code>"key"</code> is <code>string</code>. Line ② itself still compiles; the errors appear later, where <code>g[t.key]</code> needs a real property name of <code>Game</code>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An AI adds <code>{ key: "artistz", label: "Artist" }</code> to the list (keeping <code>as const</code>). What happens when you run <code>npm run build</code>?</p>
+    <ul class="choices">
+      <li><button class="choice">It builds; the dropdown appears but stays empty</button></li>
+      <li><button class="choice">It builds; the browser throws at page load</button></li>
+      <li><button class="choice" data-correct>It fails; artistz is not on type Game</button></li>
+      <li><button class="choice">It fails; label must match the key name</button></li>
+    </ul>
+    <div class="explain" hidden><code>TagKey</code> now includes <code>"artistz"</code>, and <code>g[t.key]</code> must be a property of <code>Game</code>. It isn't, so <code>tsc</code> (the first half of <code>npm run build</code>, lesson 0008) stops with <em>Did you mean 'artists'?</em>. Without the derived type, this typo would have shipped and silently matched nothing.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">In <code>GamesBrowser.tsx</code>, someone writes <code>TAG_FIELDS.push({ key: "families", label: "More" })</code>. What does TypeScript say?</p>
+    <ul class="choices">
+      <li><button class="choice">Nothing; arrays always allow push in plain JavaScript</button></li>
+      <li><button class="choice" data-correct>push does not exist on that readonly tuple</button></li>
+      <li><button class="choice">Duplicate key: families is already in the list</button></li>
+      <li><button class="choice">label must be one of the six labels</button></li>
+    </ul>
+    <div class="explain" hidden><code>as const</code> made the array a <code>readonly</code> tuple, and readonly array types have no mutating methods. I ran it: <em>Property 'push' does not exist on type 'readonly [...]'</em>. That's the trade-off: the list is fixed, which is why the compiler can trust it.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Which line is <code>(typeof TAG_FIELDS)[number]</code> closest to in C#?</p>
+    <ul class="choices">
+      <li><button class="choice">typeof(TagFields), the Type object at runtime</button></li>
+      <li><button class="choice">TagFields[0], the first item in the array</button></li>
+      <li><button class="choice">TagFields.Length, the count of all its items</button></li>
+      <li><button class="choice" data-correct>T, when TagFields is declared as T[]</button></li>
+    </ul>
+    <div class="explain" hidden><code>[number]</code> on an array type means "the type of any element", so it's the <code>T</code> in <code>T[]</code>. It is not a value: C#'s <code>typeof(X)</code> gives a <code>Type</code> object at run time, but TypeScript's type-level <code>typeof</code> is erased before the code runs.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Try it in your copy (5 minutes)</h2>
+  <ol>
+    <li>In your local <code>two-player-bg-finder</code>, <code>cd web</code> and <code>git pull</code>. Open <code>src/filters.ts</code> in VS Code and hover over <code>TagKey</code> on line 21. Check the tooltip shows the six names.</li>
+    <li>Now hover <code>RangeKey</code> on line 46. <strong>Predict</strong> first: how many names will it list, and which one isn't a property of <code>Game</code>? (Hint: look for a key that uses a custom <code>span</code>.)</li>
+    <li>Delete <code>as const</code> on line 20 and run <code>npx tsc --noEmit</code>. Count the errors and read the file names. Then undo with <code>git checkout src</code>.</li>
+    <li>Run <code>npm test</code> to confirm all 23 tests still pass.</li>
+  </ol>
+  <details class="recall">
+    <summary>What should you see? <span class="hint">(after trying it)</span></summary>
+    <p>Step 2: eleven names, and <code>"playtime"</code> is the odd one out: <code>Game</code> has <code>minplaytime</code> and <code>maxplaytime</code>, not <code>playtime</code>. That's fine, because ranges never do <code>g[r.key]</code>; each range has its own <code>span</code> function that knows which fields to read. Step 3: two TS7053 errors, one in <code>GamesBrowser.tsx</code> and one in <code>filters.ts</code> (only <code>TAG_FIELDS</code>'s keys are used to index <code>Game</code>). I ran steps 3 and 4 in this week's automated session; tell your teacher if you see something different.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Spaced review from lessons 0001 and 0010: <code>games.json</code> arrives with a game whose <code>mechanics</code> is missing. Does <code>TagKey</code> or <code>as const</code> catch that? <span class="hint">(answer, then click)</span></summary>
+    <p>No. Both are compile-time only and erased before the browser runs. They check <em>your code</em> against the <code>Game</code> type, not the downloaded data. <code>g.mechanics.includes</code> would throw at run time as soon as a mechanic filter is on. Checking data as it arrives is the job of a run-time schema library like Zod, still in your queue.</p>
+  </details>
+
+  <div class="callout source" id="src-ts">
+    <span class="label">Primary source: read next</span>
+    <p>[1] TypeScript Handbook, <a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-inference">Everyday Types: Literal Types and Literal Inference</a>. Read from "Literal Types" to the end of "Literal Inference". About 10 minutes.</p>
+    <p id="src-tuple">[2] TypeScript Handbook, <a href="https://www.typescriptlang.org/docs/handbook/2/objects.html#readonly-tuple-types">Object Types: <code>readonly</code> Tuple Types</a>.</p>
+    <p id="src-typeof">[3] TypeScript Handbook, <a href="https://www.typescriptlang.org/docs/handbook/2/typeof-types.html">Typeof Type Operator</a>.</p>
+    <p id="src-index">[4] TypeScript Handbook, <a href="https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html">Indexed Access Types</a>. Compiler messages are from running <code>tsc</code> on the repo at <code>3a77ac7</code>, where the code is quoted from.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In app lesson 0011, how would I write TagKey as a C# enum, and what would I lose?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0010-build-review-2026-11-30.html">← 0010 Three ways fetch fails</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next build review: next Monday →</span>
+</nav>
+</body>
+</html>
