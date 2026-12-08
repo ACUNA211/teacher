@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Printers</title>
+<meta name="description" content="IT lesson 0074: A+ objective 3.8, thermal printers. The feed assembly, the heating element, special thermal paper, and why receipts fade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0074 · A+ Core 1, objective 3.8</p>
+  <h1>Heat, not ink: thermal printers</h1>
+  <p class="lede">About 10 minutes. Laser printers use toner, inkjets use ink. A thermal printer uses <strong>neither</strong>: it heats special paper, and the paper itself turns dark. Messer's list for this printer is short: a <strong>feed assembly</strong>, a <strong>heating element</strong> and <strong>special thermal paper</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> The win: you'll know why a receipt printer "prints blank" and why last year's receipts are unreadable.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>Thermal printers sit at the front desk, the shipping bench and the checkout: receipts, shipping labels, visitor badges, barcode labels. When one prints blank pages, the fix is often a 10-second one (the roll is in upside down), and knowing that saves a service call.</p>
+  </div>
+
+  <h2>1. The three parts</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Part</th><th>Job</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Special thermal paper</strong></td><td>Paper with a heat-sensitive coating. Where it gets hot, it turns dark (usually black). No ink, no toner, no ribbon.<sup class="cite"><a href="#src-messer">[1]</a></sup></td></tr>
+      <tr><td><strong>Heating element</strong></td><td>A row of tiny heaters across the width of the paper (the print head). Each one switches on to make a dot. It <strong>doesn't move</strong>: the paper moves past it.<sup class="cite"><a href="#src-messer">[1]</a></sup></td></tr>
+      <tr><td><strong>Feed assembly</strong></td><td>A roller (often called the platen) that grips the paper and pulls it across the heating element, line by line.<sup class="cite"><a href="#src-messer">[1]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Compare with yesterday's inkjet: there, a <strong>carriage and belt</strong> drag the head back and forth. A thermal printer has no carriage, no belt and no cartridges, which is why it's small, quiet, fast and cheap to run.</p>
+
+  <h2>2. The paper is the weak spot</h2>
+  <ul>
+    <li><strong>Only thermal paper works.</strong> Plain laser or inkjet paper has no coating, so nothing appears.<sup class="cite"><a href="#src-messer-maint">[2]</a></sup></li>
+    <li><strong>The coating is on one side.</strong> A roll loaded backward runs the plain side past the heater and prints blank.</li>
+    <li><strong>It doesn't last.</strong> The coating reacts to <strong>heat, light and moisture</strong>: prints fade, and heat (a hot car, a dashboard) can darken the whole sheet.<sup class="cite"><a href="#src-ieee">[3]</a></sup> Not for records you must keep: scan or photograph them.</li>
+  </ul>
+
+  <h2>3. Beyond the exam: direct thermal vs. thermal transfer</h2>
+  <p>What you just learned is <strong>direct thermal</strong>: heat marks coated paper. Many label printers can also run <strong>thermal transfer</strong>: the heater melts ink from a <strong>wax or resin ribbon</strong> onto ordinary labels. Those prints resist heat, light and scratching, so they last for years.<sup class="cite"><a href="#src-ieee">[3]</a></sup> Rule of thumb: <strong>no ribbon = direct thermal = fades</strong>.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Paper, heater, roller.</strong> The paper does the "inking," the heater stays still, the roller moves the paper. Blank page? Check the paper first: wrong type or wrong side up.</p>
+  </div>
+
+  <h2>Try it (1 minute)</h2>
+  <p>Take any store receipt and drag a fingernail <strong>quickly and firmly</strong> across the blank back edge or margin of the printed side. Friction heats the coating, and a dark line appears. Plain paper does nothing. That's the whole printer in one scratch: heat makes the mark. (Try the other side too: you'll find which side is coated.)</p>
+  <details class="recall">
+    <summary>Before checking: a new roll goes in, the printer feeds the paper out normally, but every receipt is blank. Most likely cause? <span class="hint">(then click to check)</span></summary>
+    <p>The roll is loaded <strong>backward</strong>, so the uncoated side faces the heating element. Flip the roll (the scratch test tells you which side is coated). Second guess: the roll isn't thermal paper at all.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A front desk runs out of receipt rolls, so someone feeds in strips of plain copy paper. The printer feeds them out but they're blank. Why?</p>
+    <ul class="choices">
+      <li><button class="choice">The ink cartridge needs replacing now</button></li>
+      <li><button class="choice">The feed roller has lost its grip</button></li>
+      <li><button class="choice" data-correct>Plain paper has no heat-sensitive coating</button></li>
+      <li><button class="choice">The heating element needs a calibration</button></li>
+    </ul>
+    <div class="explain" hidden>A thermal printer has no ink. The mark comes from the <strong>coating</strong> on thermal paper turning dark when heated. Plain paper passes the heater and nothing happens. The paper did feed, so the roller works.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Which part moves the paper across a thermal printer's print head?</p>
+    <ul class="choices">
+      <li><button class="choice">The carriage pulled by its belt</button></li>
+      <li><button class="choice" data-correct>The feed assembly's roller (platen)</button></li>
+      <li><button class="choice">The duplexing assembly's flip path</button></li>
+      <li><button class="choice">The heating element sliding sideways</button></li>
+    </ul>
+    <div class="explain" hidden>The <strong>feed assembly</strong> grips and pulls the paper. The heating element spans the full width and stays still, so there's no carriage or belt (those belong to inkjets).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An accountant finds that receipts stored in a sunny file box for a year are almost blank. What's the best advice?</p>
+    <ul class="choices">
+      <li><button class="choice">Buy a printer with a hotter element</button></li>
+      <li><button class="choice">Store receipts flat in plastic sleeves</button></li>
+      <li><button class="choice">Replace the feed assembly roller soon</button></li>
+      <li><button class="choice" data-correct>Scan receipts soon after they print</button></li>
+    </ul>
+    <div class="explain" hidden>Thermal prints <strong>fade with light, heat and time</strong>; that's the paper, not a faulty printer. For records you must keep, <strong>scan or photograph</strong> them early. (For long-life labels, thermal transfer with a ribbon is the printer-side answer.)</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A shipping label printer uses a wax ribbon and ordinary labels. What kind of printer is it?</p>
+    <ul class="choices">
+      <li><button class="choice">A direct thermal label printer</button></li>
+      <li><button class="choice" data-correct>A thermal transfer label printer</button></li>
+      <li><button class="choice">A piezo inkjet label printer</button></li>
+      <li><button class="choice">An impact dot matrix printer</button></li>
+    </ul>
+    <div class="explain" hidden>A <strong>ribbon</strong> plus plain labels means <strong>thermal transfer</strong>: the heater melts the ribbon's wax or resin onto the label. Direct thermal needs no ribbon but needs coated paper.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the three thermal printer parts on the A+ objectives, and the paper's main weakness. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Feed assembly, heating element, special thermal paper.</strong> The paper is sensitive to <strong>heat and light</strong>, so prints fade and aren't good for long-term records.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>An inkjet's nozzle check shows gaps in the magenta grid. A tech runs calibration. Will that help, and what should come instead? <span class="hint">(<a href="0073-inkjet-printer-maintenance.html">lesson 0073</a>, 1 day ago)</span></summary>
+    <p><strong>No.</strong> Gaps mean clogged nozzles, so run <strong>head cleaning</strong>, then another nozzle check (about three rounds at most, since cleaning uses ink). Calibration only fixes <em>where</em> drops land.</p>
+  </details>
+
+  <details class="recall">
+    <summary>HR wants payroll printouts never to sit in the output tray of a shared printer. Which multifunction device feature does that? <span class="hint">(<a href="0067-multifunction-devices-settings-security-scan.html">lesson 0067</a>, 7 days ago)</span></summary>
+    <p><strong>Secured prints</strong> (secure release or pull printing): the job is held until the user authenticates <em>at the printer</em>, often by badging. Audit logs then record who printed it.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A user plugs a DVI laptop output into a VGA monitor with a cheap passive plug and gets no picture. Adapter or converter needed, and why? <span class="hint">(<a href="0044-adapters-and-converters.html">lesson 0044</a>, 30 days ago)</span></summary>
+    <p>If the port is <strong>DVI-D</strong> (digital only), it needs an active <strong>converter</strong>: VGA is analog, so the signal must be changed, not just rewired. A passive <strong>adapter</strong> only works from <strong>DVI-I</strong>, which has analog pins to pass through.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/thermal-printers-220-1201/">Thermal Printers (220-1201, 3.8)</a>: feed assembly, heating element, special thermal paper. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-messer-maint">[2] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/thermal-printer-maintenance-220-1201/">Thermal Printer Maintenance (220-1201, 3.8)</a>: thermal paper is made for thermal printers only; laser or inkjet paper won't work. (Tomorrow's topic.)</p>
+    <p id="src-ieee">[3] IEEE TechNav, <a href="https://technav.ieee.org/topic/thermal-printers/">Thermal printers</a>: direct thermal uses heat-sensitive paper that is sensitive to heat, light and moisture after printing; thermal transfer bonds wax or resin from a ribbon for durable prints.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0074, why does a thermal label printer have no carriage belt?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0073-inkjet-printer-maintenance.html">← Check, clean, align: inkjet printer maintenance</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
