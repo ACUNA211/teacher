@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Quiz: Dec 6 – Dec 11</title>
+<meta name="description" content="IT lesson 0078: Saturday in-depth quiz on week eleven (inkjet, thermal and impact printers and their maintenance) mixed with networking and mobile lessons from seven to eleven weeks ago, plus an A+ Core 1 pace check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/network-settings.html">Cheat sheet</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0078 · Saturday quiz · A+ Core 1, objective 3.8, 2.x and 1.x review</p>
+  <h1>Weekly quiz: Dec 6 – Dec 11</h1>
+  <p class="lede">About 20 minutes. Fifteen questions: nine on this week (inkjet, thermal and impact printers, and keeping each one running) and six pulled back from seven to eleven weeks ago (email ports, SPF and DMARC, internet connection types, network tools, tethering, phone identifiers). They're shuffled on purpose. This week had three printer types with look-alike symptoms, so several questions make you tell them apart.</p>
+
+  <div class="callout">
+    <span class="label">How to take it</span>
+    <p>No scrolling back to the lessons until you've answered. A wrong answer followed by the explanation sticks better than a right answer you looked up. Each explanation links to the lesson that taught it, so you know exactly what to reread.</p>
+  </div>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <section class="quiz">
+    <p class="q">A shipping label printer leaves <strong>one thin white line</strong> down every label, right through the barcodes. A new roll didn't help. The tech has already cleaned the heating element twice with isopropyl alcohol (cooled, dried), and the line is still there in the same spot. What's the next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Run the calibration routine again</button></li>
+      <li><button class="choice">Flip the paper roll over</button></li>
+      <li><button class="choice" data-correct>Replace the thermal print head</button></li>
+      <li><button class="choice">Clean the platen roller instead</button></li>
+    </ul>
+    <div class="explain" hidden>A line in one fixed spot means one dot of the heating element isn't heating the paper. Cleaning is the right first fix, because residue over that spot causes the same symptom. When good cleanings change nothing, that <strong>dot has failed</strong>, and the print head needs replacing. A roll loaded backward prints nothing at all, not one line; calibration is an inkjet and laser color job. See <a href="0075-thermal-printer-maintenance.html">lesson 0075</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A small office's firewall allows outbound <strong>TCP 25 and TCP 110</strong> for mail, nothing else. Users can send and receive, but a message read or filed on the laptop still shows unread in the inbox on their phone, and folders never match. Which port has to be opened so the mail apps can switch to keeping every device in sync?</p>
+    <ul class="choices">
+      <li><button class="choice">UDP 53 for DNS lookups</button></li>
+      <li><button class="choice" data-correct>TCP 143 for IMAP sync</button></li>
+      <li><button class="choice">TCP 587 for mail submission</button></li>
+      <li><button class="choice">UDP 68 for DHCP clients</button></li>
+    </ul>
+    <div class="explain" hidden>Port 110 is <strong>POP3</strong>: each device downloads its own copy, so read flags and folders never sync. <strong>IMAP</strong> (TCP 143) keeps mail and folders on the server, so every device sees the same inbox. 587 is for <em>sending</em> with a sign-in (sending already works on 25), and DNS and DHCP aren't mail protocols. In practice you'd open the encrypted version, 993. See <a href="0004-email-dns-dhcp-ports.html">lesson 0004</a>, 74 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A trucking depot prints bills of lading on <strong>four-part carbonless continuous forms</strong>. The manager asks whether a quiet thermal printer could replace their noisy dot-matrix. What's the best answer?</p>
+    <ul class="choices">
+      <li><button class="choice">Yes: thermal paper makes the copies</button></li>
+      <li><button class="choice">Yes, with a 24-pin thermal head</button></li>
+      <li><button class="choice">No: thermal printers can't print barcodes</button></li>
+      <li><button class="choice" data-correct>No: copies need the pins' pressure</button></li>
+    </ul>
+    <div class="explain" hidden>Multipart forms make their copies from <strong>pressure</strong>: the impact printer's pins strike through every layer at once. A thermal printer only heats the top sheet, so the copies underneath stay blank (the same reason a laser fails here). Pin counts describe impact heads, not thermal ones, and thermal printers print barcodes all day. The usual alternative is printing extra copies on plain paper. See <a href="0076-impact-printers.html">lesson 0076</a> and <a href="0074-thermal-printers.html">lesson 0074</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An inkjet's nozzle check shows <strong>gaps in the magenta grid</strong>. A tech runs print head alignment twice; the gaps are unchanged. What should the tech have done instead?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Head cleaning, then another nozzle check</button></li>
+      <li><button class="choice">Replace the carriage belt and motor</button></li>
+      <li><button class="choice">Calibration once more with new paper</button></li>
+      <li><button class="choice">Reinstall driver, then align once more</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Gaps = clean. Offset = align.</strong> Gaps mean some magenta nozzles aren't firing at all, which is a clog. Calibration only changes where drops land, so it can't make a blocked nozzle fire. Clean, check, and repeat up to about three rounds (cleaning uses ink). See <a href="0073-inkjet-printer-maintenance.html">lesson 0073</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a remodel, a desk's wall jack shows no link light. In the closet, the tech's <strong>toner probe beeps loudly</strong> on one patch panel cable, so that's the run. The switch port and the PC are known good. What's the next tool?</p>
+    <ul class="choices">
+      <li><button class="choice">Loopback plug in the jack</button></li>
+      <li><button class="choice">Wi-Fi analyzer at the desk</button></li>
+      <li><button class="choice" data-correct>Cable tester on both ends</button></li>
+      <li><button class="choice">Network tap on the link</button></li>
+    </ul>
+    <div class="explain" hidden>The toner <strong>found</strong> the cable; it didn't <strong>test</strong> it. A toner can beep happily on a cable with a broken pair, which a remodel (a nail, a pinched run) easily causes. A <strong>cable tester</strong> checks every pin end to end. A loopback plug tests a port, the analyzer is for radio, and a tap copies traffic on a link that already works. See <a href="0019-network-tools.html">lesson 0019</a>, 59 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Two dot-matrix printers come in on the same day. <strong>Printer A:</strong> every page is complete but evenly faint. <strong>Printer B:</strong> dark print, but every character has a thin white line through it in the same place. What does each need?</p>
+    <ul class="choices">
+      <li><button class="choice">A: print head; B: ribbon</button></li>
+      <li><button class="choice" data-correct>A: ribbon; B: print head</button></li>
+      <li><button class="choice">A: tractor feed; B: ribbon</button></li>
+      <li><button class="choice">A: ribbon; B: tractor feed</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Faint = ribbon. Gaps = head.</strong> A ribbon running out of ink makes every strike lighter, so the whole page fades evenly. One pin that no longer strikes leaves the same gap in every character: a worn print head. (Let it cool before you touch it.) Tractor feed problems show as jams and skew, not as print quality. See <a href="0077-impact-printer-maintenance.html">lesson 0077</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's company phone is stolen. Security asks the carrier to <strong>block that handset</strong> so it can't be used on the network even if a thief puts in a different SIM. Which number identifies the handset?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>The handset's IMEI</button></li>
+      <li><button class="choice">The SIM's ICCID</button></li>
+      <li><button class="choice">The subscriber's IMSI</button></li>
+      <li><button class="choice">The line's number</button></li>
+    </ul>
+    <div class="explain" hidden>The <strong>IMEI</strong> identifies the phone's hardware and stays the same when the SIM changes, so it's what a carrier blocks. The ICCID names the SIM, the IMSI the subscriber, and the phone number the line: a thief swapping SIMs changes all three. (Also do a remote wipe through MDM, lesson 0028.) See <a href="0027-mobile-device-networks.html">lesson 0027</a>, 51 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A pharmacy loads a new box of receipt rolls. Paper feeds out normally but <strong>every receipt is blank</strong>. A fingernail scratch on the paper darkens only the side that was facing <strong>away from</strong> the print head. What's wrong?</p>
+    <ul class="choices">
+      <li><button class="choice">The heating element needs calibration</button></li>
+      <li><button class="choice">The ribbon cartridge is empty</button></li>
+      <li><button class="choice">The feed roller lost grip</button></li>
+      <li><button class="choice" data-correct>The roll is loaded backward</button></li>
+    </ul>
+    <div class="explain" hidden>The scratch test shows it's real thermal paper, coated on one side, and that side faced away from the heater. Flip the roll. A direct thermal receipt printer has no ribbon, and the paper fed fine, so the roller works. See <a href="0074-thermal-printers.html">lesson 0074</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An HP inkjet with the <strong>print head built into each cartridge</strong> prints with a missing cyan band. Three head cleanings changed nothing. What's the cheapest likely fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Run print head alignment again</button></li>
+      <li><button class="choice" data-correct>Replace the cyan ink cartridge</button></li>
+      <li><button class="choice">Replace the carriage drive belt</button></li>
+      <li><button class="choice">Order a permanent print head</button></li>
+    </ul>
+    <div class="explain" hidden>On this design a new cartridge brings a <strong>new print head</strong> with it, so a stubborn clog is fixed by swapping the cyan cartridge. Stop cleaning after about three rounds; it only burns ink. Alignment can't fix nozzles that don't fire. On a permanent-head (piezo) printer like most Epsons, a new cartridge would <em>not</em> help. See <a href="0072-inkjet-printers.html">lesson 0072</a> and <a href="0073-inkjet-printer-maintenance.html">lesson 0073</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A branch office on <strong>cable internet</strong> downloads quickly all day, but its nightly backup upload to the cloud crawls, worst between 7 and 10 p.m. The modem and cabling check out. What best explains it?</p>
+    <ul class="choices">
+      <li><button class="choice">Distance from the central office grows</button></li>
+      <li><button class="choice">Rain fade weakens the dish signal</button></li>
+      <li><button class="choice" data-correct>Shared cable node, slower upload path</button></li>
+      <li><button class="choice">Line of sight to tower blocked</button></li>
+    </ul>
+    <div class="explain" hidden>Cable (DOCSIS over coax) is <strong>asymmetric</strong>, with upload much slower than download, and neighbors <strong>share</strong> the line back to the provider's node, so evenings are busiest. Distance from the central office is DSL, rain fade is satellite and line of sight is WISP. Fixes: schedule the backup later, buy more upload, or move to fiber. See <a href="0018-internet-connection-types.html">lesson 0018</a>, 60 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A receipt printer has just finished a long run and needs its heating element cleaned. Which order is right?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Power off, let it cool, wipe with alcohol, let it dry</button></li>
+      <li><button class="choice">Power off, wipe with alcohol, let it cool, let it dry</button></li>
+      <li><button class="choice">Wipe with alcohol, power off, let it dry, let it cool</button></li>
+      <li><button class="choice">Let it cool, wipe with alcohol, power off, let it dry</button></li>
+    </ul>
+    <div class="explain" hidden>Power off first, then wait: the element is <strong>hot</strong> right after printing. Wipe with isopropyl alcohol (pen, swab or lint-free cloth; nothing abrasive, nothing sprayed), and let it <strong>dry completely</strong> before powering on. Remove the roll and sweep out debris while the cover is open. See <a href="0075-thermal-printer-maintenance.html">lesson 0075</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Marketing starts sending newsletters through a new online email platform. The domain's DMARC policy is <strong>p=reject</strong>, and customers never receive the newsletters. DMARC reports show the platform's servers <strong>failing SPF</strong>. What's the right fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Publish a second SPF TXT record</button></li>
+      <li><button class="choice">Lower the MX record preference number</button></li>
+      <li><button class="choice">Delete the DKIM selector CNAME records</button></li>
+      <li><button class="choice" data-correct>Add platform to existing SPF record</button></li>
+    </ul>
+    <div class="explain" hidden>SPF is the guest list, and the new sender isn't on it; with <strong>p=reject</strong>, DMARC tells receivers to refuse the failures. Edit the <strong>one existing</strong> SPF record (usually an extra <code>include:</code>). A second SPF record breaks SPF entirely, MX only affects incoming mail, and deleting DKIM removes your other way to pass. Setting up DKIM signing on the platform for your domain also works, since DMARC passes when either aligned check passes. See <a href="0013-spf-dkim-dmarc.html">lesson 0013</a>, 65 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An inkjet makes a <strong>grinding noise</strong> and shows a "carriage stall" error. No paper is stuck anywhere in the paper path. What do you check?</p>
+    <ul class="choices">
+      <li><button class="choice">The duplexing assembly flip path</button></li>
+      <li><button class="choice" data-correct>The carriage belt and rail</button></li>
+      <li><button class="choice">The pickup rollers and pad</button></li>
+      <li><button class="choice">The ink levels in cartridges</button></li>
+    </ul>
+    <div class="explain" hidden>The <strong>carriage</strong> holds the head, and a motor-driven <strong>belt</strong> pulls it across the page on a rail. A stall with grinding points at a slipping or broken belt, or something blocking the rail. Rollers and the duplexer move paper, which is fine here, and low ink causes faded or missing colors, not a stall. See <a href="0072-inkjet-printers.html">lesson 0072</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tech is working on site for a whole afternoon. The only connection is their phone's cellular data, the laptop is the only device that needs it, and the <strong>phone's battery is at 20%</strong>. Which option fits best?</p>
+    <ul class="choices">
+      <li><button class="choice">Wi-Fi hotspot from the phone</button></li>
+      <li><button class="choice">Bluetooth pairing with a headset</button></li>
+      <li><button class="choice">NFC tap to the laptop</button></li>
+      <li><button class="choice" data-correct>USB tethering to the laptop</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Tethering</strong> shares the phone's connection with one device, and over a USB cable the phone <strong>charges</strong> at the same time. A hotspot suits several devices but drains the battery. A headset carries no internet, and NFC only starts a connection. See <a href="0025-connecting-mobile-devices.html">lesson 0025</a>, 53 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Users report <strong>faint printing</strong> on four different printers. Which printer type is matched with the correct first fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Thermal: replace the toner</button></li>
+      <li><button class="choice">Inkjet: replace the fuser</button></li>
+      <li><button class="choice" data-correct>Impact: replace the ribbon</button></li>
+      <li><button class="choice">Laser: run head cleaning</button></li>
+    </ul>
+    <div class="explain" hidden>Each type makes its mark differently, so "faint" points to a different part. <strong>Impact</strong>: the ink is in the ribbon (<a href="0077-impact-printer-maintenance.html">lesson 0077</a>). <strong>Thermal</strong> has no toner: clean the heating element (<a href="0075-thermal-printer-maintenance.html">lesson 0075</a>). <strong>Inkjet</strong> has no fuser: nozzle check and cleaning (<a href="0073-inkjet-printer-maintenance.html">lesson 0073</a>). <strong>Laser</strong> has no print head nozzles: check toner, or the fuser if it smears (<a href="0070-laser-printer-maintenance.html">lesson 0070</a>).</div>
+  </section>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Explain it in your own words</h2>
+  <p>Say or write the answer before you open each one. If you can explain it to a coworker, you know it.</p>
+
+  <details class="recall">
+    <summary>Laser, inkjet, thermal, impact: for each, say what actually puts the mark on the page and what the routine consumable is. Then name the one that can print multipart forms, and why. <span class="hint">(lessons <a href="0072-inkjet-printers.html">0072</a>, <a href="0074-thermal-printers.html">0074</a>, <a href="0076-impact-printers.html">0076</a>)</span></summary>
+    <p><strong>Laser</strong>: toner placed by charge and melted in by the fuser; consumable = toner (plus a maintenance kit). <strong>Inkjet</strong>: drops fired from nozzles (heated into a bubble, or squeezed by a piezo crystal); consumable = ink cartridges. <strong>Thermal</strong>: a still heating element darkens coated paper; consumable = thermal paper. <strong>Impact</strong>: pins strike an inked ribbon; consumables = ribbon and paper. Only <strong>impact</strong> prints multipart forms, because only it presses hard enough to mark every layer.</p>
+  </details>
+
+  <details class="recall">
+    <summary>An inkjet's output looks wrong. How do you decide between head cleaning and calibration, and why shouldn't you run cleaning ten times in a row? <span class="hint">(<a href="0073-inkjet-printer-maintenance.html">lesson 0073</a>)</span></summary>
+    <p>Print a <strong>nozzle check</strong> first. Gaps, streaks or a missing color = nozzles not firing → <strong>clean</strong>, then check again. A perfect nozzle check but doubled text or offset colors = drops landing in the wrong place → <strong>calibrate</strong>. Every cleaning pushes ink through the nozzles, so stop after about three rounds with no change; then deeper cleaning, a new cartridge (if the head is in it), or service.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Direct thermal vs. thermal transfer: what's the difference, and what would you tell an office that keeps thermal receipts as tax records? <span class="hint">(<a href="0074-thermal-printers.html">lesson 0074</a>)</span></summary>
+    <p><strong>Direct thermal</strong> heats coated paper, no ribbon; prints fade with heat, light and time. <strong>Thermal transfer</strong> melts wax or resin from a ribbon onto ordinary labels; prints last for years. For records you must keep, <strong>scan or photograph</strong> thermal receipts soon after printing.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Explain SPF, DKIM and DMARC to a coworker using one picture each, and say why you'd start DMARC at p=none. <span class="hint">(<a href="0013-spf-dkim-dmarc.html">lesson 0013</a>, 65 days ago)</span></summary>
+    <p><strong>SPF</strong> = the guest list: which servers may send for the domain (one TXT record). <strong>DKIM</strong> = the wax seal: a signature proving the message came from the domain and wasn't changed (public key at selector._domainkey). <strong>DMARC</strong> = the bouncer's instructions: what to do when the checks fail and who gets the reports (TXT at _dmarc). Start at <strong>p=none</strong> to collect reports and find forgotten legitimate senders before quarantine or reject blocks them.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Toner probe vs. cable tester, and crimper vs. punchdown tool: give the question that tells you which one of each pair to grab. <span class="hint">(<a href="0019-network-tools.html">lesson 0019</a>, 59 days ago)</span></summary>
+    <p>"<strong>Do I know which cable it is?</strong>" No → toner probe to find it. Yes, but is it good? → cable tester. "<strong>Which end of the cable?</strong>" A plug on a loose end (patch cable) → crimper. Wires seated into a patch panel or wall jack → punchdown tool.</p>
+  </details>
+
+  <h2>Pace check</h2>
+  <div class="callout">
+    <span class="label">A+ Core 1: 56 of 63 videos covered (about 89%)</span>
+    <div class="meter"><span style="width:89%"></span></div>
+    <p>Fully covered so far: the 12 networking videos (objectives 2.1–2.8), the 5 mobile device videos (1.1–1.3), the 4 virtualization and cloud videos (4.1–4.2), and 35 hardware videos, including this week's six: Inkjet Printers, Inkjet Printer Maintenance, Thermal Printers, Thermal Printer Maintenance, Impact Printers and Impact Printer Maintenance. That finishes the printer types in objective 3.8.</p>
+    <p><strong>What the calendar needs:</strong> the syllabus puts all new material in weeks 1–17 (Sep 27 – Jan 23), about <strong>3.7 videos a week</strong>. Today ends week 11, so you'd expect about 41. You're at 56: <strong>ahead, by about fifteen videos</strong>, roughly four weeks of buffer. The lead grew by two this week (six videos, each short enough for one lesson).</p>
+    <p><strong>The trend:</strong> 7 videos remain and there are 6 weeks before review starts on Jan 24, so about one a week is enough. The February target holds comfortably. The syllabus planned hardware through Dec 26 and troubleshooting (5.1–5.6) from Dec 27; you'll reach troubleshooting about two weeks early, which is good news, since it's the biggest domain (28%).</p>
+    <p>Nothing in the plan was changed. Tomorrow's lesson picks up the next video in the course after Impact Printer Maintenance (possibly a short one on 3D printers, otherwise the start of troubleshooting). The spare weeks are yours to spend: a lighter holiday week, slower and deeper troubleshooting lessons with more hands-on practice, or extra practice exams before February.</p>
+  </div>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">Free CompTIA A+ 220-1201 course</a>. Rewatch the video behind whichever question you missed: the six inkjet, thermal and impact printer videos cover this week; Common Ports, DNS Configuration, Internet Connection Types, Network Tools, Connecting Mobile Devices and Mobile Device Networks cover the review questions. Free.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Missed one and the explanation didn't settle it? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0078, question 12, why does DMARC pass if only DKIM passes, and what does 'aligned' mean?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0077-impact-printer-maintenance.html">← Ribbon, head, paper</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
