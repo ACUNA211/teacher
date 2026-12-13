@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beeps, Blue Screens, Black Screens</title>
+<meta name="description" content="IT lesson 0079: A+ objective 5.1, troubleshooting hardware (part 1). Find where startup stopped: POST and beep codes, the blue screen and other crash screens, and blank screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0079 · A+ Core 1, objective 5.1</p>
+  <h1>Beeps, blue screens, black screens: where did startup stop?</h1>
+  <p class="lede">About 10 minutes. Hardware is done; today troubleshooting starts, the biggest domain on the exam (28%). The first troubleshooting video covers a list of symptoms: POST failures, the blue screen, crash screens, blank screens, no power, slow performance and overheating.<sup class="cite"><a href="#src-messer">[1]</a></sup> Today takes the first half. The win: one question, <strong>"how far did startup get?"</strong>, tells you whether to suspect hardware or Windows.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>Some "I can't sign in" tickets aren't account problems at all: the laptop crashes before or during sign-in. Before you reset a password or check a sign-in log, find out what the user actually saw. A beep and a dark screen point at hardware; a blue screen points at Windows and its drivers. That one detail sends the ticket to the right place.</p>
+  </div>
+
+  <h2>1. The startup ladder</h2>
+  <p>A PC starts in stages, and each symptom belongs to one of them (lesson <a href="0058-the-bios-uefi.html">0058</a>):</p>
+  <p><strong>Power → POST (firmware tests the hardware) → boot device → Windows loads → sign-in.</strong></p>
+  <p>Find the last stage that worked. Everything before it is probably fine; the problem sits at the next step.</p>
+
+  <h2>2. POST failures and beep codes</h2>
+  <p>The <strong>power-on self-test</strong> checks the CPU, memory, video and other basics before any operating system loads. When it finds a fault, it may not be able to show anything on screen yet, so it reports in other ways: <strong>beep codes</strong>, lights or a short message.<sup class="cite"><a href="#src-messer">[1]</a></sup></p>
+  <ul>
+    <li><strong>Codes are not universal.</strong> The meaning of a beep pattern depends on the firmware and motherboard maker. Look the pattern up in <strong>that maker's documentation</strong>; don't guess from a chart for a different board.<sup class="cite"><a href="#src-messer">[1]</a></sup></li>
+    <li><strong>Count carefully.</strong> Write down the pattern (long or short, how many, repeating or not) before you power off.</li>
+    <li><strong>Many newer boards</strong> use diagnostic lights or a two-digit code display instead of, or as well as, a speaker. Same idea: a code to look up.</li>
+  </ul>
+  <p>A POST failure means the problem is <strong>below Windows</strong>: memory, CPU, video, the board itself. Reinstalling Windows can't fix it.</p>
+
+  <h2>3. The blue screen and other crash screens</h2>
+  <p>The <strong>blue screen of death</strong> (BSoD; Microsoft calls it a <em>bug check</em> or <em>stop error</em>) is Windows stopping itself because continuing could damage data.<sup class="cite"><a href="#src-ms">[2]</a></sup> It tells you two things:</p>
+  <ul>
+    <li><strong>POST passed and Windows was running.</strong> The crash came from inside the operating system: very often a <strong>driver</strong>, sometimes failing hardware such as RAM.<sup class="cite"><a href="#src-ms">[2]</a></sup></li>
+    <li><strong>The stop code is your clue.</strong> Note it (or photograph the screen). Windows also writes a <strong>memory dump</strong> and logs the crash in the <strong>System log</strong> in Event Viewer (event 1001, source BugCheck), with the stop code.<sup class="cite"><a href="#src-ms-dump">[3]</a></sup></li>
+  </ul>
+  <p>Other systems have their own <strong>proprietary crash screens</strong>, and the exam expects you to recognize the idea: macOS shows a <strong>spinning wait cursor</strong> ("spinning pinwheel") when an app stops responding, and restarts with a "your computer restarted because of a problem" message after a kernel panic.<sup class="cite"><a href="#src-messer">[1]</a></sup></p>
+  <p class="sidenote">First moves after a blue screen: what changed recently (new driver, update, hardware)? Roll it back. If crashes are random with no pattern, test the memory.</p>
+
+  <h2>4. Blank (black) screen</h2>
+  <p>A blank screen is a symptom, not a cause. Split it by asking what else happens:<sup class="cite"><a href="#src-messer">[1]</a></sup></p>
+  <ul>
+    <li><strong>Beeps or code lights, no picture:</strong> POST found a fault. Look up the code (section 2).</li>
+    <li><strong>No beeps, PC seems to run, monitor dark:</strong> start with the easy outside things: is the <strong>monitor</strong> on, on the right <strong>input</strong>, with brightness up, and is the <strong>cable</strong> seated at both ends and plugged into the graphics card rather than the board's unused port? Try a known-good monitor or cable.</li>
+    <li><strong>Logo appears, then black:</strong> the hardware passed POST, so Windows or its display driver is the suspect. Safe mode (basic display driver) is the usual next step.</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Beeps = before Windows (look up the maker's code). Blue = inside Windows (stop code, recent driver). Black = ask how far it got.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>On a Windows PC, open PowerShell and look for past blue screens. No admin needed:</p>
+  <pre><code>Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 5 -ErrorAction SilentlyContinue | Format-List TimeCreated, ProviderName, Message</code></pre>
+  <p>Entries whose message says "The computer has rebooted from a bugcheck" are blue screens, with the stop code and the dump file's path. No output is good news. For a friendlier view, run <code>perfmon /rel</code> (Reliability Monitor): crashes show as red marks on a timeline next to the updates and installs that happened that day.</p>
+  <details class="recall">
+    <summary>Before checking: why is Reliability Monitor's timeline more useful than the stop code alone? <span class="hint">(then click to check)</span></summary>
+    <p>It puts the crash <strong>next to what changed</strong>: a driver install or update the same day is the first suspect to roll back. The stop code says what kind of failure; the timeline suggests why it started.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A desktop powers on and its fans spin, but the screen stays dark and the speaker plays a repeating pattern of beeps. What's the best next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall Windows from recovery media</button></li>
+      <li><button class="choice" data-correct>Look up the beep code</button></li>
+      <li><button class="choice">Replace the monitor's power cable</button></li>
+      <li><button class="choice">Update the graphics card driver</button></li>
+    </ul>
+    <div class="explain" hidden>Beeps come from <strong>POST</strong>: the firmware found a hardware fault before Windows ever loaded. Beep patterns differ by maker, so look the pattern up in <strong>that motherboard's documentation</strong>. Windows and its drivers haven't run yet, so reinstalling or updating them can't help.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">The day after a new docking station driver was installed, a laptop shows a blue screen with a stop code, then restarts. What does the blue screen tell you?</p>
+    <ul class="choices">
+      <li><button class="choice">The hardware failed POST</button></li>
+      <li><button class="choice">The monitor lost signal</button></li>
+      <li><button class="choice">The firmware chip corrupted</button></li>
+      <li><button class="choice" data-correct>Windows crashed after booting</button></li>
+    </ul>
+    <div class="explain" hidden>A blue screen is Windows stopping itself, so POST passed and the OS was running. With a <strong>new driver</strong> the day before, roll that driver back first; drivers are the most common cause of stop errors.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's PC shows its power light, makes no beeps, and the fans run normally, but the monitor stays black and its own light is amber. What do you check first?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the motherboard battery</button></li>
+      <li><button class="choice">Reseat every RAM module</button></li>
+      <li><button class="choice" data-correct>Check the monitor's input</button></li>
+      <li><button class="choice">Reinstall the video driver</button></li>
+    </ul>
+    <div class="explain" hidden>No beeps and a running PC suggest POST is fine. An amber monitor light usually means "no signal": check the easy outside things first: the <strong>input source</strong>, the cable at both ends, and which port it's plugged into. Open the case only after those.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user says their PC "blue-screened twice last week" but didn't note the code. Where in Windows do you find each crash's stop code?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>System log, Event Viewer</button></li>
+      <li><button class="choice">Security log, Event Viewer</button></li>
+      <li><button class="choice">The firmware setup screen</button></li>
+      <li><button class="choice">Task Manager startup tab</button></li>
+    </ul>
+    <div class="explain" hidden>After a bug check, Windows logs event <strong>1001</strong> (source BugCheck) in the <strong>System</strong> log with the stop code and dump location. The Security log holds sign-in and audit events, not crashes.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the startup ladder, and where a beep code, a blue screen and "logo, then black" each sit on it. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Power → POST → boot device → Windows → sign-in.</strong> Beep code: <strong>POST</strong> failed (hardware; maker's code chart). Blue screen: <strong>Windows</strong> was running and crashed (stop code; recent driver). Logo then black: POST passed, so suspect <strong>Windows or the display driver</strong> (try safe mode).</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>An office wants carbonless three-part invoices printed in one pass. A tech suggests the spare laser printer. Why won't that work? <span class="hint">(<a href="0076-impact-printers.html">lesson 0076</a>, 3 days ago)</span></summary>
+    <p>Multipart paper needs <strong>pressure</strong> to mark the copies underneath. Only an <strong>impact (dot-matrix)</strong> printer strikes the page; a laser printer never presses on it, so only the top sheet would get printed.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Two inkjet types: one heats the ink, one doesn't. How does each push a drop out, and which usually has a permanent head? <span class="hint">(<a href="0072-inkjet-printers.html">lesson 0072</a>, 7 days ago)</span></summary>
+    <p><strong>Thermal</strong>: heats ink into a bubble that pushes a drop out; the head is often part of the cartridge. <strong>Piezo</strong>: a crystal flexes and squeezes a drop out; the head is usually <strong>permanent</strong>.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A PSU lists three DC output rails. Name them, and say which one feeds the CPU and graphics card. <span class="hint">(<a href="0065-computer-power-supplies.html">lesson 0065</a>, 14 days ago)</span></summary>
+    <p><strong>+3.3 V, +5 V and +12 V.</strong> The <strong>+12 V</strong> rail feeds the CPU, the graphics card and fans. (Input side: 110–120 VAC or 220–240 VAC.)</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-hardware-220-1201/">Troubleshooting Hardware (220-1201, 5.1)</a>: POST, the blue screen and proprietary crash screens, blank screens, no power, sluggish performance and overheating. Watch the whole video; the next lesson covers its second half. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-ms">[2] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-checks--blue-screens-">Bug checks (blue screens)</a>: what a bug check is, checking the System log in Event Viewer, drivers and hardware as causes.</p>
+    <p id="src-ms-dump">[3] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-stop-errors-best-practices-dump-configuration-recommendations">Stop errors: best practices and dump configuration</a>: the crash sequence ends with event 1001, source BugCheck, in the System log, with the stop code and dump location.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0079, how would I tell a bad RAM stick from a bad driver if a PC blue-screens with a different stop code each time?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0078-week-quiz-2026-12-12.html">← Weekly quiz: Dec 6 – Dec 11</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
