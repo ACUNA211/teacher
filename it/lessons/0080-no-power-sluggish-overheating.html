@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead, Slow, Hot</title>
+<meta name="description" content="IT lesson 0080: A+ objective 5.1, troubleshooting hardware (part 2). No power: outside in. Sluggish performance: find the busy resource in Task Manager. Overheating: throttling, random shutdowns, dust and fans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0080 · A+ Core 1, objective 5.1</p>
+  <h1>Dead, slow, hot: no power, sluggish PCs and overheating</h1>
+  <p class="lede">About 10 minutes. Yesterday covered the first half of the Troubleshooting Hardware video: POST, crash screens and blank screens. Today finishes it with the last three symptoms: <strong>no power</strong>, <strong>sluggish performance</strong> and <strong>overheating</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> The win: a first move for each, and the link between them, because <strong>heat makes a PC slow</strong>.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"My laptop is so slow I can't even sign in" is a common ticket that sounds like an account problem. Before you look at the account, look at the machine: a CPU pinned at 100% or a laptop cooking on a blanket can make sign-in, sync and apps time out. Thirty seconds in Task Manager tells you which kind of ticket it really is.</p>
+  </div>
+
+  <h2>1. No power: work from the outside in</h2>
+  <p>No lights, no fans, nothing. On the startup ladder (power → POST → boot → Windows → sign-in) this is the very first rung, so nothing past it is suspect yet. The usual culprits are the <strong>outlet</strong> or the <strong>power supply</strong>, and you test the easiest, most obvious things before you open the case.<sup class="cite"><a href="#src-utp">[2]</a></sup></p>
+  <ol>
+    <li><strong>The outlet.</strong> Plug in something known to work, like a lamp or a phone charger. Is the power strip or surge protector switched on?</li>
+    <li><strong>The cable.</strong> Seated at both ends? Try a known-good one.</li>
+    <li><strong>The back of the PSU.</strong> Is its own <strong>on/off switch</strong> on? On an older supply, does the <strong>voltage switch</strong> match the outlet (lesson <a href="0065-computer-power-supplies.html">0065</a>)?</li>
+    <li><strong>Inside.</strong> Test the supply with a <strong>power supply tester</strong> or multimeter, or swap in a known-good supply. Check the front-panel power button cable on the motherboard header.</li>
+  </ol>
+  <p class="sidenote">Laptops: look for the charger's light, try a known-good charger, and if the design allows it, try running without the battery (or on the battery alone) to see which side is dead.</p>
+
+  <h2>2. Sluggish performance: find the busy resource</h2>
+  <p>"It's slow" is a feeling; your job is to find <strong>which resource</strong> is maxed out. Common causes: too little memory, a nearly full or failing drive, too many (or badly behaved) applications, malware, and heat.<sup class="cite"><a href="#src-utp">[2]</a></sup></p>
+  <p>Start in <strong>Task Manager</strong>: it shows live CPU, memory, disk and network use.<sup class="cite"><a href="#src-utp">[2]</a></sup><sup class="cite"><a href="#src-ms-tm">[3]</a></sup> Then match the busy resource to a cause:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Maxed out</th><th>Likely cause</th><th>Next step</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CPU</strong> near 100%</td><td>One runaway process, malware, or a CPU slowed by heat (section 3)</td><td>Sort Processes by CPU; end or update the culprit; scan for malware; check temperatures</td></tr>
+      <tr><td><strong>Memory</strong> nearly full</td><td>Too many apps for the installed RAM; Windows pages to disk</td><td>Close or remove startup apps; add RAM</td></tr>
+      <tr><td><strong>Disk</strong> at 100%</td><td>A hard drive struggling, a nearly full drive, or one that's failing</td><td>Free space; check drive health; an SSD upgrade (lesson <a href="0049-storage-devices-hdd-ssd-interfaces.html">0049</a>)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>For per-process detail, Task Manager's Performance tab links to <strong>Resource Monitor</strong> (tabs for CPU, Memory, Disk and Network).<sup class="cite"><a href="#src-ms-rm">[4]</a></sup> For a slowdown that comes and goes, Microsoft's approach is to log the same four areas over time with <strong>Performance Monitor</strong>.<sup class="cite"><a href="#src-ms-perf">[5]</a></sup></p>
+
+  <h2>3. Overheating: hot means slow, then off</h2>
+  <p>CPUs and GPUs protect themselves. As they get too hot they <strong>throttle</strong> (run slower) to avoid damage, so a hot PC feels sluggish.<sup class="cite"><a href="#src-utp">[2]</a></sup> If the heat keeps rising, the system <strong>shuts down</strong> on its own, which users report as "it turns off randomly."<sup class="cite"><a href="#src-utp">[2]</a></sup></p>
+  <p><strong>Signs:</strong> fans loud and constant, a case or laptop bottom too hot to hold, slowdowns that get worse the longer it runs, shutdowns under load.</p>
+  <p><strong>Causes</strong>, all on the heat path from lesson <a href="0063-cooling.html">0063</a>:<sup class="cite"><a href="#src-utp">[2]</a></sup></p>
+  <ul>
+    <li><strong>Dust</strong> clogging fans, heat sink fins and vents.</li>
+    <li>A <strong>failed or slow fan</strong> (CPU, case or power supply).</li>
+    <li><strong>Blocked airflow</strong>: a laptop on a bed or a lap, a desktop jammed against a wall or inside a closed cabinet.</li>
+    <li><strong>Dried-out or missing thermal paste</strong> between the CPU and its heat sink.</li>
+  </ul>
+  <p><strong>Fixes:</strong> check the temperatures and fan speeds in the firmware's hardware monitor page, clean out dust with compressed air, replace the failed fan, give it room to breathe, and reapply thermal paste if the heat sink was ever removed.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Dead: outlet, cable, switch, then PSU. Slow: Task Manager, find the maxed resource. Hot: dust, fans, airflow, paste. And hot causes slow.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <ol>
+    <li>Press <strong>Ctrl+Shift+Esc</strong> to open Task Manager. On the <strong>Processes</strong> page, click the <strong>CPU</strong> column header, then <strong>Memory</strong>, then <strong>Disk</strong>, to sort by each. Which app is top of each list?</li>
+    <li>Open the <strong>Performance</strong> page. Under Memory, note "In use" against the total installed. Under Disk, note whether it's an SSD or HDD.</li>
+    <li>Optional, in PowerShell (no admin needed), the five apps using the most memory:
+      <pre><code>Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 5 Name, @{n='MB';e={[int]($_.WorkingSet64/1MB)}}</code></pre>
+    </li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a PC shows Disk at 100% and CPU at 15%. Will adding a faster CPU help? <span class="hint">(then click to check)</span></summary>
+    <p>No. The CPU is mostly idle, <strong>waiting on the disk</strong>. Fix the bottleneck you found: free up space, check the drive's health, or move to an SSD. Upgrade what's maxed, not what's fast to buy.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A user's desktop is completely dead: no lights, no fans, no sound when the power button is pressed. It was fine yesterday. What do you do first?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall the display driver</button></li>
+      <li><button class="choice" data-correct>Check the outlet first</button></li>
+      <li><button class="choice">Replace the motherboard battery</button></li>
+      <li><button class="choice">Reseat both RAM modules</button></li>
+    </ul>
+    <div class="explain" hidden>With no power at all, work <strong>outside in</strong>: the outlet (and any power strip), then the cable, then the PSU's own switch, and only then the supply itself. Test the easiest, most obvious things before opening the case.<sup class="cite"><a href="#src-utp">[2]</a></sup> Drivers and RAM sit further up the startup ladder.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laptop is quick first thing in the morning but crawls by mid-afternoon. Its fan runs loudly all day and the bottom is hot. The user works with it on a couch cushion. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A failing hard drive</button></li>
+      <li><button class="choice">Too little RAM installed</button></li>
+      <li><button class="choice">An expired user password</button></li>
+      <li><button class="choice" data-correct>CPU throttling from heat</button></li>
+    </ul>
+    <div class="explain" hidden>Slowing down the longer it runs, a loud fan and a hot case all point to <strong>heat</strong>: the CPU <strong>throttles</strong> to protect itself.<sup class="cite"><a href="#src-utp">[2]</a></sup> The cushion blocks the vents. Fix the airflow (hard surface, clean vents) before replacing anything.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user says their PC "has been slow all week." No error messages, no recent changes they know of. What's the best first step?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Check usage in Task Manager</button></li>
+      <li><button class="choice">Replace the power supply unit</button></li>
+      <li><button class="choice">Upgrade the system firmware version</button></li>
+      <li><button class="choice">Add a second RAM module</button></li>
+    </ul>
+    <div class="explain" hidden>Find out <strong>which resource</strong> is maxed before changing anything. Task Manager shows live CPU, memory, disk and network use and which process is responsible.<sup class="cite"><a href="#src-utp">[2]</a></sup><sup class="cite"><a href="#src-ms-tm">[3]</a></sup> Adding RAM might help, but only if memory turns out to be the bottleneck.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A desktop shuts itself off with no warning after about 20 minutes of heavy work, then starts fine after a rest. With the side panel off, the CPU fan isn't spinning. What's the best fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall Windows from recovery media</button></li>
+      <li><button class="choice">Increase the page file size</button></li>
+      <li><button class="choice" data-correct>Replace the failed CPU fan</button></li>
+      <li><button class="choice">Replace the monitor video cable</button></li>
+    </ul>
+    <div class="explain" hidden>Shutdowns under load that go away after cooling off are a classic <strong>overheating</strong> pattern, and the stopped CPU fan is the cause.<sup class="cite"><a href="#src-utp">[2]</a></sup> Replace the fan (check the thermal paste while the heat sink is off). Software changes can't move heat.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the first move for "no power," "slow," and "hot and shutting off." <span class="hint">(then click to check)</span></summary>
+    <p><strong>No power:</strong> outside in: outlet, cable, PSU switch, then test or swap the PSU. <strong>Slow:</strong> Task Manager, find the maxed resource (CPU, memory, disk), then fix that one. <strong>Hot:</strong> check fans and temperatures, clean dust, clear the vents, reapply paste. Heat causes throttling, so a hot PC is also a slow one.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>An inkjet's printouts have thin white lines through one color. What do you run first, and what do you do if it still shows gaps? <span class="hint">(<a href="0073-inkjet-printer-maintenance.html">lesson 0073</a>, 7 days ago)</span></summary>
+    <p>Print a <strong>nozzle check</strong> to see which nozzles are clogged, then run the printer's <strong>head cleaning</strong>. Check again; repeat a cleaning if needed, and replace the cartridge (or head) if gaps remain. Lines that look misaligned rather than missing call for <strong>calibration</strong> (alignment).</p>
+  </details>
+
+  <details class="recall">
+    <summary>A new office printer gets shared to 64-bit Windows PCs. What must the driver match, and which page language keeps a design looking identical on every printer? <span class="hint">(<a href="0066-multifunction-devices-setup.html">lesson 0066</a>, 14 days ago)</span></summary>
+    <p>The driver must match the <strong>operating system and its architecture</strong> (64-bit Windows needs a 64-bit driver). <strong>PostScript</strong> is device-independent, so a page looks the same on every printer; <strong>PCL</strong> is faster for everyday office printing.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Two SSDs are both "fast," but one tops out near 600 MB/s and the other at several GB/s. What's the difference? <span class="hint">(<a href="0049-storage-devices-hdd-ssd-interfaces.html">lesson 0049</a>, about 30 days ago)</span></summary>
+    <p>The interface. The slower one is a <strong>SATA</strong> SSD (AHCI, built for spinning disks, about 600 MB/s). The faster one is <strong>NVMe over PCIe</strong>, a protocol made for flash with many deep queues.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-hardware-220-1201/">Troubleshooting Hardware (220-1201, 5.1)</a>: POST, the blue screen and proprietary crash screens, blank screens, no power, sluggish performance and overheating. Watch it end to end now that both halves are done. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-utp">[2] Union Test Prep, <a href="https://uniontestprep.com/comptia-a-core-series-exam/study-guide/220-1201-hardware-and-network-troubleshooting/pages/2">220-1201 Hardware and Network Troubleshooting study guide</a>: no power (outlet or PSU, easiest first), sluggish performance causes and Task Manager, overheating causes and throttling.</p>
+    <p id="src-ms-tm">[3] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager">Task Manager</a>: the Performance tab's CPU and memory views.</p>
+    <p id="src-ms-rm">[4] Microsoft Ask the Performance Team, <a href="https://techcommunity.microsoft.com/t5/askperf-blog/using-resource-monitor-to-troubleshoot-windows-performance/ba-p/375008">Using Resource Monitor to troubleshoot Windows performance</a>: CPU, Memory, Disk and Network tabs.</p>
+    <p id="src-ms-perf">[5] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows">Troubleshoot performance problems in Windows</a>: split the system into CPU, memory, storage and network, then log with Performance Monitor.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0080, how would I tell whether a slow laptop is throttling from heat or just has too little RAM?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0079-beeps-blue-screens-black-screens.html">← Beeps, blue screens, black screens</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
