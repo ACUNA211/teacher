@@ -480,6 +480,11 @@ window.HUB = {
       track: "app", num: "0011", date: "2026-12-07", covers: 0,
       title: "Build review: one list, two jobs (as const and types made from data)",
       path: "app-building/lessons/0011-build-review-2026-12-07.html"
+    },
+    {
+      track: "app", num: "0012", date: "2026-12-14", covers: 0,
+      title: "Build review: maybe it's there (?. and ...rest in the filter count)",
+      path: "app-building/lessons/0012-build-review-2026-12-14.html"
     }
   ]
 };

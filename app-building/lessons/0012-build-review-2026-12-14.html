@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maybe It's There</title>
+<meta name="description" content="App building lesson 0012, build review for 2026-12-14: how activeCount in two-player-bg-finder counts the filters you've set. Optional chaining (?.), optional properties, and object rest destructuring ({ a, ...rest }), compared to C#.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-app">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>App building</span>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+<main>
+  <p class="kicker">App building · Lesson 0012 · Build review, week of 2026-12-07</p>
+  <h1>Maybe it's there: <code>?.</code> and <code>...rest</code> in the filter count</h1>
+  <p class="lede">About 10 minutes. By the end you can say what <code>r?.min</code> does when <code>r</code> is missing, read <code>const { votes2, ...ranges } = f.ranges</code>, and predict the number on the <strong>Filters</strong> button.</p>
+
+  <div class="callout">
+    <span class="label">What got built this week</span>
+    <p>Nothing new in <a href="https://github.com/ACUNA211/two-player-bg-finder">two-player-bg-finder</a>. The last commit is still <a href="https://github.com/ACUNA211/two-player-bg-finder/commit/3a77ac7">3a77ac7</a> (2026-09-26), so we read existing code again. Today: the small function behind the <strong>Filters (2)</strong> label on the button that opens the filter panel. It uses two pieces of syntax no lesson has covered yet.</p>
+  </div>
+
+  <h2>1. The code</h2>
+  <p>From <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/filters.ts#L85-L98"><code>web/src/filters.ts</code> lines 85–98</a>:</p>
+<pre><code>const isSet = (r?: Range) =&gt; <span class="hl">r?.min</span> !== undefined || <span class="hl">r?.max</span> !== undefined;  <span class="hl">// ①</span>
+
+// How many filters differ from the defaults (the name search aside), for the Filters button.
+export function activeCount(f: Filters): number {
+  const <span class="hl">{ votes2, ...ranges }</span> = f.ranges;                                    <span class="hl">// ②</span>
+  return (
+    (f.types.length ? 1 : 0) +
+    (f.mustPlay.length ? 1 : 0) +
+    (f.twoOnly !== "any" ? 1 : 0) +
+    Object.values(ranges).filter(isSet).length +
+    ((votes2?.min ?? VOTE_FLOOR) &gt; VOTE_FLOOR || votes2?.max !== undefined ? 1 : 0) +  <span class="hl">// ③</span>
+    Object.values(f.tags).filter((v) =&gt; v?.length).length
+  );
+}</code></pre>
+  <p><a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/GamesBrowser.tsx#L53"><code>GamesBrowser.tsx</code> line 53</a> shows the result: <code>Filters{active &gt; 0 &amp;&amp; ` (${active})`}</code> (lesson 0005's <code>&amp;&amp;</code>). Each kind of filter adds at most 1: any Types ticked, any Must-play count, the 2p-only toggle off "Any", one per range you've narrowed, the vote floor raised, one per tag list with something in it.</p>
+  <p>Recall from lesson 0003: <code>Range</code> is <code>{ min?: number; max?: number }</code> and <code>f.ranges</code> is a <code>Partial&lt;Record&lt;RangeKey, Range&gt;&gt;</code>. Both are full of <em>maybe</em>: a range may have no <code>min</code>, and <code>f.ranges</code> may have no entry for <code>weight</code> at all. In JavaScript, reading a property that isn't there gives <code>undefined</code> (no exception, no <code>KeyNotFoundException</code>). This function is about handling those maybes.</p>
+
+  <h2>2. <code>?.</code>: stop if there's nothing there</h2>
+  <p>MDN: "If the object accessed or function called using this operator is <code>undefined</code> or <code>null</code>, the expression short circuits and evaluates to <code>undefined</code> instead of throwing an error."<sup class="cite"><a href="#src-oc">[1]</a></sup> So:</p>
+<pre><code>const r = undefined;
+r?.min   // undefined
+r.min    // TypeError: Cannot read properties of undefined (reading 'min')</code></pre>
+  <p>(I ran both in Node to get that exact message.) <strong>C# comparison:</strong> it's C#'s null-conditional <code>?.</code>, same spelling, same idea. Two differences: JavaScript has two "nothing" values, <code>null</code> and <code>undefined</code>, and <code>?.</code> stops on either; and it always gives back <code>undefined</code>, even when the left side was <code>null</code>.<sup class="cite"><a href="#src-oc">[1]</a></sup></p>
+  <p>Now read line ①. <code>r?: Range</code> means the parameter may be left out, so inside <code>isSet</code> its type is <code>Range | undefined</code> (lesson 0004's optional prop, on a function parameter). <code>isSet</code> returns <code>true</code> only if <code>r</code> exists <em>and</em> has a <code>min</code> or a <code>max</code>. A range with neither, like <code>{}</code> or the <code>{ min: undefined }</code> the panel leaves when you clear a box, counts as not set.</p>
+  <p><strong>Why it was built this way.</strong> TypeScript refuses the short version. I deleted the <code>?</code> from <code>r?.min</code> and <code>r?.max</code> and ran <code>npx tsc --noEmit</code>:</p>
+<pre><code>src/filters.ts(85,30): error TS18048: 'r' is possibly 'undefined'.
+src/filters.ts(85,53): error TS18048: 'r' is possibly 'undefined'.</code></pre>
+  <p>That's <code>strict</code> mode (on in this repo's <code>tsconfig.json</code>) doing the job C#'s nullable warnings do, except here it's an error and the build stops.<sup class="cite"><a href="#src-ts37">[3]</a></sup> Line ③ is the same pattern: <code>votes2?.min ?? VOTE_FLOOR</code> reads "the minimum if <code>votes2</code> exists and has one, otherwise 15" (<code>??</code> from lesson 0001). Removing that <code>?</code> gives <em>'votes2' is possibly 'undefined'</em>. <code>?.</code> and <code>??</code> are designed to pair up like this, in C# too.</p>
+
+  <h2>3. <code>{ votes2, ...ranges }</code>: take one out, keep the rest</h2>
+  <p>Line ② is <em>object destructuring</em> (lesson 0004 used it to pull fields out of props) with a <em>rest property</em> at the end. MDN: "For object destructuring, it copies all enumerable own properties of the object that are not already picked off by the destructuring pattern into a new object called <code>rest</code> (or any name you give it)."<sup class="cite"><a href="#src-ds">[2]</a></sup></p>
+<pre><code>const { a, ...rest } = { a: 1, b: 2, c: 3 };
+a     // 1
+rest  // { b: 2, c: 3 }   a new object; the original is untouched</code></pre>
+  <p>Same three dots as lesson 0003's spread <code>{ ...f, name }</code>, opposite direction: spread <em>pours an object in</em>, rest <em>gathers what's left over</em>. The rest property must come last.<sup class="cite"><a href="#src-ds">[2]</a></sup> C# has no direct equivalent; the nearest is a LINQ <code>.Where(kv =&gt; kv.Key != "votes2")</code> over a dictionary.</p>
+  <p><strong>Why it was built this way.</strong> <code>votes2</code> is the one range that is <em>never</em> empty: <code>emptyFilters()</code> starts it at <code>{ min: 15 }</code>, the vote floor. If it stayed in <code>ranges</code>, <code>isSet</code> would count it, and a fresh page would say <strong>Filters (1)</strong> with nothing chosen. So line ② splits it off, the general rule counts the others, and line ③ counts <code>votes2</code> only when its min rises above 15 or it gets a max. I tried it: with <code>const ranges = f.ranges</code> instead, <code>tsc</code> is happy but <code>npm test</code> fails 2 of 23, including <em>"active count ignores defaults and the name search"</em> (<a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/GamesBrowser.test.tsx#L144-L148">GamesBrowser.test.tsx lines 144–148</a>). That's the kind of bug only a test catches: the types are fine, the meaning is wrong.</p>
+
+  <div class="callout">
+    <span class="label">The big idea</span>
+    <p><code>a?.b</code> means "<code>a.b</code>, unless <code>a</code> is <code>null</code> or <code>undefined</code>; then just <code>undefined</code>". Strict TypeScript makes you write it wherever a value might be missing. <code>const { x, ...rest } = obj</code> lifts <code>x</code> out and puts everything else in a new object, which is how <code>activeCount</code> treats the vote floor differently from every other range.</p>
+  </div>
+
+  <h2>Practice</h2>
+  <section class="quiz">
+    <p class="q">What does <code>isSet(undefined)</code> return?</p>
+    <ul class="choices">
+      <li><button class="choice">It throws a TypeError immediately</button></li>
+      <li><button class="choice" data-correct>It returns false, nothing set</button></li>
+      <li><button class="choice">It returns true, both match</button></li>
+      <li><button class="choice">It returns undefined, not boolean</button></li>
+    </ul>
+    <div class="explain" hidden><code>r?.min</code> short-circuits to <code>undefined</code> instead of throwing. Then <code>undefined !== undefined</code> is <code>false</code>, the same for <code>max</code>, and <code>false || false</code> is <code>false</code>. The <code>?.</code> part can be <code>undefined</code>, but the comparison around it always gives a boolean.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An AI "tidies" line ① to <code>r.min !== undefined || r.max !== undefined</code>, keeping <code>r?: Range</code>. What does <code>npx tsc --noEmit</code> say?</p>
+    <ul class="choices">
+      <li><button class="choice">Nothing; it still compiles fine</button></li>
+      <li><button class="choice">A warning, but it builds</button></li>
+      <li><button class="choice" data-correct>Error: r is possibly undefined</button></li>
+      <li><button class="choice">Error: Range has no min</button></li>
+    </ul>
+    <div class="explain" hidden><code>r?: Range</code> makes <code>r</code>'s type <code>Range | undefined</code>, and strict mode won't let you read a property off something that might be <code>undefined</code>. I ran it: two <em>TS18048: 'r' is possibly 'undefined'</em> errors, one per <code>r.</code>. Since <code>npm run build</code> starts with <code>tsc</code> (lesson 0008), the build stops.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Someone replaces line ② with <code>const { votes2 } = f.ranges; const ranges = f.ranges;</code>. You open the app and touch nothing. What does the button say?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Filters (1), though nothing is set</button></li>
+      <li><button class="choice">Plain Filters, with no count shown</button></li>
+      <li><button class="choice">Filters (2), counting votes twice over</button></li>
+      <li><button class="choice">A crash: votes2 is not defined</button></li>
+    </ul>
+    <div class="explain" hidden>Now <code>ranges</code> still holds <code>votes2: { min: 15 }</code>, and <code>isSet</code> sees a <code>min</code>, so it counts 1. Line ③ adds 0 (15 is not greater than 15, and there's no max). Total 1, from a default you never changed. It compiles fine; two tests fail.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">With <code>f.tags = { mechanics: ["x"], designers: [] }</code>, what does the last line, <code>Object.values(f.tags).filter((v) =&gt; v?.length).length</code>, add?</p>
+    <ul class="choices">
+      <li><button class="choice">2, one for each key</button></li>
+      <li><button class="choice">0, since designers is empty</button></li>
+      <li><button class="choice">Throws on the empty list</button></li>
+      <li><button class="choice" data-correct>1, only the mechanics list</button></li>
+    </ul>
+    <div class="explain" hidden><code>Object.values</code> gives <code>[["x"], []]</code>. <code>["x"].length</code> is 1 (truthy, kept); <code>[].length</code> is 0, which is falsy (lesson 0005's zero trap, used on purpose this time), so it's dropped. One left. The test on line 147 uses exactly this case. The <code>?.</code> also covers a key set to <code>undefined</code>.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Try it in your copy (5 minutes)</h2>
+  <ol>
+    <li>In your local <code>two-player-bg-finder</code>, <code>cd web</code> and <code>git pull</code>. Open <code>src/GamesBrowser.test.tsx</code> and read the last test, lines 144–148.</li>
+    <li><strong>Predict</strong> before running anything: <code>activeCount(filt({ ranges: { votes2: { min: 15 }, weight: {} } }))</code>. Why 0 and not 1 or 2? Say which line of <code>activeCount</code> handles <code>votes2</code> and which handles <code>weight: {}</code>.</li>
+    <li>Add one line inside that test: <code>expect(activeCount(filt({ ranges: { votes2: { max: 500 } } }))).toBe(1);</code>. Predict pass or fail, then run <code>npm test</code>.</li>
+    <li>Delete the <code>?</code> in <code>votes2?.min</code> on line 95 and run <code>npx tsc --noEmit</code>. Read the error. Undo with <code>git checkout src</code>.</li>
+  </ol>
+  <details class="recall">
+    <summary>What should you see? <span class="hint">(after trying it)</span></summary>
+    <p>Step 2: line ② pulls <code>votes2</code> out, and line ③ adds 0 because 15 isn't above the floor and there's no max. <code>weight: {}</code> stays in <code>ranges</code>, but <code>isSet({})</code> is false. Step 3: it passes. <code>votes2?.min</code> is <code>undefined</code>, <code>?? VOTE_FLOOR</code> makes it 15, not above 15, but <code>votes2?.max !== undefined</code> is true, so 1. Step 4: <em>error TS18048: 'votes2' is possibly 'undefined'</em> at line 95. I ran steps 3 and 4 in this week's automated session (all tests otherwise passed, 23 of 23); tell your teacher if you see something different.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Spaced review from lessons 0006 and 0009: <code>main.tsx</code> writes <code>document.getElementById("root")!</code>. How is that <code>!</code> different from <code>?.</code>? <span class="hint">(answer, then click)</span></summary>
+    <p><code>!</code> is a promise to the compiler, "trust me, it isn't null", and it's erased: no check runs, and if it <em>was</em> null the next step crashes. <code>?.</code> is real JavaScript that runs in the browser: it checks for <code>null</code>/<code>undefined</code> every time and stops safely. Use <code>!</code> when you know better than the types; use <code>?.</code> when "missing" is a normal case, like an untouched filter.</p>
+  </details>
+
+  <div class="callout source" id="src-oc">
+    <span class="label">Primary source: read next</span>
+    <p>[1] MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining">Optional chaining (?.)</a>. Read the Description and the "Short-circuiting" section. About 10 minutes.</p>
+    <p id="src-ds">[2] MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring#rest_property">Destructuring: Rest property</a>.</p>
+    <p id="src-ts37">[3] TypeScript 3.7 release notes, <a href="https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#optional-chaining">Optional Chaining</a>, where TypeScript introduced <code>?.</code> and <code>??</code>. Compiler and test messages are from running <code>tsc</code> and <code>vitest</code> on the repo at <code>3a77ac7</code>, where the code is quoted from.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In app lesson 0012, when would I use ?. versus ! versus an if check?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0011-build-review-2026-12-07.html">← 0011 One list, two jobs</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next build review: next Monday →</span>
+</nav>
+</body>
+</html>
