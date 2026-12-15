@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clicks, Grinds, Missing Drives</title>
+<meta name="description" content="IT lesson 0081: A+ objective 5.2, troubleshooting storage devices (part 1). Back up first. Grinding and clicking drives, a drive that isn't recognized or won't boot, and S.M.A.R.T. warnings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0081 · A+ Core 1, objective 5.2</p>
+  <h1>Clicks, grinds and missing drives</h1>
+  <p class="lede">About 10 minutes. A new video: <strong>Troubleshooting Storage Devices</strong>. It covers grinding noises, drives that aren't recognized, data loss and corruption, RAID problems, S.M.A.R.T. and IOPS.<sup class="cite"><a href="#src-messer">[1]</a></sup> Today is the first half: <strong>a drive that's dying or missing</strong>. Tomorrow: data corruption, slow drives and RAID. The win: one rule that comes before every fix, and a first move for each symptom.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>When a laptop's drive is failing, two questions decide how bad the day gets: <strong>are the user's files somewhere else</strong> (synced to cloud storage, or backed up)? And if the drive is encrypted with BitLocker, <strong>can you find the recovery key</strong>? In a managed fleet the key is often stored with the device's record in Entra ID or Intune. Check both before you touch the drive, not after.</p>
+  </div>
+
+  <h2>Rule zero: back up first</h2>
+  <p>Storage is the one part where the <strong>data</strong> is usually worth more than the <strong>hardware</strong>. When the symptoms point at a drive, get a good backup before you run anything else, then run the diagnostics.<sup class="cite"><a href="#src-messer-old">[2]</a></sup> A dying drive may only survive a few more hours of use, so don't spend them on repeated restarts or long scans.</p>
+
+  <h2>1. Grinding and clicking: a mechanical drive failing</h2>
+  <p>A hard disk drive (HDD) has spinning platters and a moving read/write head (lesson <a href="0049-storage-devices-hdd-ssd-interfaces.html">0049</a>). <strong>Grinding</strong> or repeated <strong>clicking</strong> from the drive means those moving parts are failing.<sup class="cite"><a href="#src-messer">[1]</a></sup> Treat it as a drive on its last legs: copy the important data off <strong>now</strong>, then replace the drive.</p>
+  <p class="sidenote">An SSD has no moving parts, so it makes no noise.<sup class="cite"><a href="#src-sony">[4]</a></sup> If a PC with only an SSD is grinding, look at the fans instead (lesson <a href="0063-cooling.html">0063</a>).</p>
+
+  <h2>2. Drive not recognized: who can see it?</h2>
+  <p>Ask how far down the chain the drive is visible. Each step needs the one before it:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Firmware setup lists it?</th><th>Windows sees it?</th><th>Likely cause and next step</th></tr></thead>
+    <tbody>
+      <tr><td><strong>No</strong></td><td>No</td><td><strong>Physical.</strong> Reseat the data and power cables (SATA) or the M.2 card and its screw; try another port or cable; check the slot supports that drive (SATA vs. NVMe M.2, lesson <a href="0051-m2-msata-flash-optical.html">0051</a>). Still missing: the drive is dead.</td></tr>
+      <tr><td>Yes</td><td>Won't boot ("bootable device not found")</td><td><strong>Boot settings or boot files.</strong> Check the boot order in firmware (lesson <a href="0059-bios-settings.html">0059</a>) and remove USB sticks; then repair the startup files with Windows recovery tools.</td></tr>
+      <tr><td>Yes</td><td>In Disk Management, but not in File Explorer</td><td><strong>A new, blank drive.</strong> It needs to be <strong>initialized</strong>, then given a partition and a format, before it gets a drive letter.<sup class="cite"><a href="#src-ms-init">[5]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>"Bootable device not found" is the startup ladder from lesson <a href="0079-beeps-blue-screens-black-screens.html">0079</a> again: power and POST worked, and it stopped at the <strong>boot device</strong> rung. Your first question is whether the firmware can see the drive at all.</p>
+
+  <h2>3. S.M.A.R.T.: the drive's own warning</h2>
+  <p><strong>S.M.A.R.T.</strong> (Self-Monitoring, Analysis and Reporting Technology) is health tracking built into the drive. It counts things like read errors, remapped bad sectors, temperature and, on SSDs, wear.<sup class="cite"><a href="#src-messer">[1]</a></sup><sup class="cite"><a href="#src-ms-src">[3]</a></sup> When those counters cross the maker's limits, the drive reports that it is predicting a failure. You may see a warning at POST or in a disk tool.</p>
+  <p>A S.M.A.R.T. warning on a drive that "works fine" still means <strong>back up, then replace it</strong>.<sup class="cite"><a href="#src-sony">[4]</a></sup> The warning is the early notice you want; turning it off only hides it.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Back up first, always. Noise = HDD dying, copy now. Not seen in firmware = cable, seat or dead drive; seen but won't boot = boot order or boot files; seen but no letter = initialize and format. S.M.A.R.T. warning = replace before it fails.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <ol>
+    <li>In PowerShell (no admin needed), each drive's health:
+      <pre><code>Get-PhysicalDisk | Format-Table FriendlyName, MediaType, HealthStatus, OperationalStatus</code></pre>
+      You want <strong>Healthy</strong> and <strong>OK</strong>.<sup class="cite"><a href="#src-ms-gpd">[6]</a></sup> "Warning" or "Unhealthy" means back up now.</li>
+    <li>Optional, in PowerShell <strong>as admin</strong>, the drive's own reliability counters:
+      <pre><code>Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-Table DeviceId, Wear, ReadErrorsTotal, Temperature</code></pre>
+      <strong>Wear</strong> is a percentage: 100 means the drive has reached its estimated wear limit.<sup class="cite"><a href="#src-ms-src">[3]</a></sup> Some drives leave fields blank.</li>
+    <li>Press <strong>Win+X</strong> and open <strong>Disk Management</strong>. Every disk should show its partitions; a new one would show "Not Initialized" or "Unallocated."</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a user's PC shows "bootable device not found," but the firmware setup lists the drive with its correct size. Is the drive dead? <span class="hint">(then click to check)</span></summary>
+    <p>Probably not. The firmware can talk to it, so the cables and the drive's electronics work. Check the <strong>boot order</strong> (a USB stick or network boot first?) and then the <strong>boot files</strong>. Back up anyway if you can reach the data, and keep an eye on S.M.A.R.T.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A desktop's hard drive has started making a steady clicking sound, and files take a long time to open. What should the technician do first?</p>
+    <ul class="choices">
+      <li><button class="choice">Defragment the drive right now</button></li>
+      <li><button class="choice" data-correct>Copy important data off immediately</button></li>
+      <li><button class="choice">Run Windows Update right away</button></li>
+      <li><button class="choice">Reinstall the operating system first</button></li>
+    </ul>
+    <div class="explain" hidden>Clicking from an HDD means its <strong>moving parts are failing</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Get the data off while you still can, then replace the drive.<sup class="cite"><a href="#src-messer-old">[2]</a></sup> Defragmenting or reinstalling puts heavy load on a drive that may not survive it.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A PC shows "bootable device not found" after the weekend. In the firmware setup, no storage drive is listed at all. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">Wrong boot order set</button></li>
+      <li><button class="choice">Expired Windows product key</button></li>
+      <li><button class="choice" data-correct>Drive disconnected or dead</button></li>
+      <li><button class="choice">Corrupted user profile folder</button></li>
+    </ul>
+    <div class="explain" hidden>If the <strong>firmware can't see the drive</strong>, the problem is physical: a loose data or power cable, a badly seated M.2 card, or a dead drive. Boot order only matters once the drive is listed. Product keys and profiles live inside Windows, which never started.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A technician installs a second, brand-new internal drive. It shows in the firmware setup and in Disk Management, but not in File Explorer. What's the fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the SATA cable</button></li>
+      <li><button class="choice">Update the chipset driver</button></li>
+      <li><button class="choice">Enable it in firmware</button></li>
+      <li><button class="choice" data-correct>Initialize, partition, then format</button></li>
+    </ul>
+    <div class="explain" hidden>Windows can see the hardware, so cables and firmware are fine. A <strong>new disk</strong> has no partition table yet: initialize it in Disk Management, create a volume and format it, and it gets a drive letter.<sup class="cite"><a href="#src-ms-init">[5]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laptop shows a S.M.A.R.T. warning for its drive at startup. The user says everything works fine and asks you to make the message go away. What do you do?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Back up, then replace it</button></li>
+      <li><button class="choice">Ignore it while it works</button></li>
+      <li><button class="choice">Reset the firmware to defaults</button></li>
+      <li><button class="choice">Turn S.M.A.R.T. off in firmware</button></li>
+    </ul>
+    <div class="explain" hidden>S.M.A.R.T. is the drive <strong>predicting its own failure</strong> from its error and wear counters.<sup class="cite"><a href="#src-ms-src">[3]</a></sup> "Works fine" is exactly the window you get to save the data. Back up, then replace the drive.<sup class="cite"><a href="#src-sony">[4]</a></sup> Hiding the warning doesn't change the drive.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the rule that comes first, and the next step for a noisy drive, a drive the firmware can't see, and a S.M.A.R.T. warning. <span class="hint">(then click to check)</span></summary>
+    <p><strong>First:</strong> back up the data. <strong>Grinding or clicking:</strong> a mechanical HDD failing; copy data off now, replace. <strong>Not in firmware:</strong> cables, seating, slot type, else a dead drive. <strong>S.M.A.R.T. warning:</strong> the drive predicts failure; back up and replace, even if it seems fine.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A laptop is quick in the morning, crawls by the afternoon, and its fan runs loudly all day. What's going on, and why does it make the laptop slow? <span class="hint">(<a href="0080-no-power-sluggish-overheating.html">lesson 0080</a>, yesterday)</span></summary>
+    <p><strong>Overheating.</strong> The CPU <strong>throttles</strong> (runs slower) to protect itself, so a hot PC is a slow one; if the heat keeps rising it shuts down. Fix the cause: dust, a failed fan, blocked vents or old thermal paste.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A new roll goes into a receipt printer. Paper feeds normally but every receipt comes out blank. Most likely cause? <span class="hint">(<a href="0074-thermal-printers.html">lesson 0074</a>, 7 days ago)</span></summary>
+    <p>The roll is in <strong>backward</strong>, so the uncoated side faces the heating element. Flip it (the scratch test shows which side is coated). Second guess: it isn't thermal paper at all.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A laptop's M.2 SSD reports BusType SATA. Before buying an NVMe drive to speed it up, what do you check? <span class="hint">(<a href="0051-m2-msata-flash-optical.html">lesson 0051</a>, 30 days ago)</span></summary>
+    <p>Whether the laptop's M.2 slot supports <strong>NVMe (PCIe)</strong> or only SATA, and the length it takes (often 2280). In a SATA-only slot an NVMe drive isn't detected at all, which is today's "not in firmware" symptom.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-storage-devices-220-1201/">Troubleshooting Storage Devices (220-1201, 5.2)</a>: grinding noises, drives not recognized, data loss, corruption, RAID issues, S.M.A.R.T. and IOPS. Watch it now; tomorrow's lesson covers the second half. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-messer-old">[2] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-702/troubleshooting-storage-devices">Troubleshooting Storage Devices (older 220-702 version)</a>: when errors point at a storage device, get a good backup, then run the drive diagnostics.</p>
+    <p id="src-ms-src">[3] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/powershell/module/storage/get-storagereliabilitycounter">Get-StorageReliabilityCounter</a> and the <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-storagereliabilitycounter">MSFT_StorageReliabilityCounter</a> class: read errors, temperature, and Wear as a percentage (100 = wear limit reached).</p>
+    <p id="src-sony">[4] Sony support, <a href="https://www.sony.ca/en/electronics/support/articles/00010691">Troubleshooting hard drive noise</a>: a S.M.A.R.T. failure means the drive must be replaced; SSDs make no noise; back up before anything else.</p>
+    <p id="src-ms-init">[5] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks">Initialize new disks</a>: a new disk must be initialized in Disk Management before it can be partitioned and formatted.</p>
+    <p id="src-ms-gpd">[6] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/powershell/module/storage/get-physicaldisk">Get-PhysicalDisk</a>: lists physical disks with OperationalStatus and HealthStatus.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0081, how would I get files off a clicking drive if Windows won't boot from it?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0080-no-power-sluggish-overheating.html">← Dead, slow, hot</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
