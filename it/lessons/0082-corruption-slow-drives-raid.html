@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corruption, Slow Drives, RAID</title>
+<meta name="description" content="IT lesson 0082: A+ objective 5.2, troubleshooting storage devices (part 2). Data loss and corruption with chkdsk, slow reads and writes and IOPS, and degraded or failed RAID arrays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0082 · A+ Core 1, objective 5.2</p>
+  <h1>Corrupt files, slow drives and broken RAID</h1>
+  <p class="lede">About 10 minutes. The second half of <strong>Troubleshooting Storage Devices</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Yesterday (<a href="0081-clicks-grinds-missing-drives.html">lesson 0081</a>) was a drive that's dying or missing. Today the drive is there, but something is wrong with what's on it, how fast it works, or the array it belongs to. The win: tell "fix the file system" apart from "replace the drive," and "degraded" apart from "failed."</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"My file won't open" and "my PC is slow" reach the help desk long before anyone says "disk." When files are corrupt, the fastest fix is often not a repair at all: it's the <strong>previous version</strong> of the file in the company's cloud storage, or a restore from backup. Check that first, then look at the drive.</p>
+  </div>
+
+  <p>Rule zero from yesterday still comes first: <strong>back up before you repair</strong>.<sup class="cite"><a href="#src-messer-old">[2]</a></sup></p>
+
+  <h2>1. Data loss and corruption</h2>
+  <p>Symptoms: files that won't open or open as garbage, "the file or directory is corrupted and unreadable," folders that vanish, or a disk check that runs at startup. Two usual causes:</p>
+  <ul>
+    <li><strong>The file system was interrupted</strong>: a power cut, a forced shutdown, or a USB drive pulled out mid-copy. The drive is fine; its index of files is not.</li>
+    <li><strong>The drive is failing</strong>: bad sectors can't be read back. Check S.M.A.R.T. (lesson <a href="0081-clicks-grinds-missing-drives.html">0081</a>). If it's warning, stop and copy data off.</li>
+  </ul>
+  <p>Windows' repair tool is <strong>chkdsk</strong> (check disk), run as admin:<sup class="cite"><a href="#src-chkdsk">[3]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>chkdsk C:</code></td><td><strong>Read-only</strong>: reports problems, fixes nothing</td></tr>
+      <tr><td><code>chkdsk C: /f</code></td><td><strong>Fixes</strong> file system errors (the logical index)</td></tr>
+      <tr><td><code>chkdsk C: /r</code></td><td>Does /f <strong>plus</strong> finds bad sectors and recovers readable data. Reads every sector, so it can take hours</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The C: drive is in use while Windows runs, so chkdsk can't lock it and offers to run at the <strong>next restart</strong> instead.<sup class="cite"><a href="#src-chkdsk">[3]</a></sup> Don't run a long <code>/r</code> on a drive that's clicking or failing S.M.A.R.T.: every extra hour of reads is a risk to the data. Copy first.</p>
+
+  <h2>2. Extended read/write times and IOPS</h2>
+  <p>A drive that is slow to open files, save, or boot shows up in <strong>Task Manager → Performance → Disk</strong> as <strong>Active time</strong> stuck near 100% and a high <strong>Average response time</strong>. Remember lesson <a href="0080-no-power-sluggish-overheating.html">0080</a>: sluggish PC, find the maxed resource. Here it's the disk.</p>
+  <p><strong>IOPS</strong> (input/output operations per second) is how many separate reads and writes a drive completes each second. It's the number that makes a PC <em>feel</em> fast, because Windows does many small reads at once. An HDD has to move its head for each one, so its IOPS are far lower than an SSD's.<sup class="cite"><a href="#src-messer">[1]</a></sup> IOPS that drop over time on the same drive are a warning sign: a failing drive retries reads it can't get the first time.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Likely cause of slow reads/writes</th><th>Next step</th></tr></thead>
+    <tbody>
+      <tr><td>Drive nearly full</td><td>Free space (Storage settings, Disk Cleanup)</td></tr>
+      <tr><td>HDD fragmented</td><td><strong>Optimize Drives</strong> (defragments an HDD; on an SSD it sends TRIM instead)</td></tr>
+      <tr><td>Drive failing, retrying reads</td><td>Check S.M.A.R.T. and Get-PhysicalDisk; back up; replace</td></tr>
+      <tr><td>It's just an HDD</td><td>Upgrade to an SSD: the biggest single speed-up for an older PC</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>3. RAID failures: degraded vs. failed</h2>
+  <p>RAID levels are in lesson <a href="0052-raid-levels.html">0052</a>. When a member drive dies, the RAID controller reports one of two states:<sup class="cite"><a href="#src-intel">[4]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>State</th><th>Meaning</th><th>What you do</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Degraded</strong></td><td>A drive failed, but the array still works using the others. <strong>No redundancy left.</strong></td><td>Back up now. Find the failed drive (controller utility; on a server or NAS, usually an amber fault LED on that bay). Replace it with one of the same or larger size and <strong>rebuild</strong>.</td></tr>
+      <tr><td><strong>Failed</strong></td><td>More drives failed than the level survives. The volume is offline.</td><td>Restore from backup. (This is why RAID is not a backup.)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Three traps: <strong>RAID 0</strong> has no degraded state, since one dead drive means failed. A <strong>rebuild</strong> is slow and works every remaining drive hard, so the array is at its most fragile until it finishes. And if the whole array disappears after a controller, firmware or cable change, check the controller and its settings; <strong>never initialize or create a new array</strong> over the old drives, which wipes it.<sup class="cite"><a href="#src-intel">[4]</a></sup></p>
+  <p class="sidenote">LED meanings are vendor-specific; check the maker's guide. On many servers a slow-blinking drive LED means that drive is rebuilding.<sup class="cite"><a href="#src-lenovo">[5]</a></sup></p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Corrupt files: previous version or backup first, then chkdsk (/f fixes the index, /r also hunts bad sectors). Slow disk: Active time 100%; full, fragmented, failing or just an HDD. RAID degraded = still up, no safety net, replace and rebuild. RAID failed = restore from backup.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <ol>
+    <li>Open <strong>Task Manager</strong> (Ctrl+Shift+Esc) → <strong>Performance</strong> → <strong>Disk 0</strong>. Note <strong>Active time</strong> and <strong>Average response time</strong>, then open a big app and watch them jump.</li>
+    <li>In PowerShell (no admin needed), each volume's health:
+      <pre><code>Get-Volume | Format-Table DriveLetter, FileSystem, HealthStatus, SizeRemaining</code></pre>
+      You want <strong>Healthy</strong>. Low SizeRemaining on C: is a common cause of slowness.</li>
+    <li>Optional, in a terminal <strong>as admin</strong>: <code>chkdsk C:</code> with no switches. It only reports, so it's safe; read the last lines for "found no problems."<sup class="cite"><a href="#src-chkdsk">[3]</a></sup></li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a four-drive RAID 5 shows "degraded" but the shared folder still works fine. Can you leave it until next month? <span class="hint">(then click to check)</span></summary>
+    <p>No. RAID 5 survives <strong>one</strong> failure, and it's already used it. One more failure and the array is <strong>failed</strong>. Back up now, replace the failed drive, and rebuild.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">After a power outage, a user's PC boots, but several documents give "file is corrupted and unreadable." S.M.A.R.T. reports the drive as healthy. Best repair tool?</p>
+    <ul class="choices">
+      <li><button class="choice">Defragment it with Optimize Drives</button></li>
+      <li><button class="choice">Replace the drive right away</button></li>
+      <li><button class="choice" data-correct>Run chkdsk with /f switch</button></li>
+      <li><button class="choice">Reset the firmware to defaults</button></li>
+    </ul>
+    <div class="explain" hidden>A sudden power loss interrupted writes, damaging the <strong>file system</strong>, not the drive (S.M.A.R.T. is fine). <code>chkdsk /f</code> fixes file system errors.<sup class="cite"><a href="#src-chkdsk">[3]</a></sup> Check for previous versions or a backup of the documents too. Defragmenting doesn't repair anything.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An older office PC takes minutes to open apps. Task Manager shows Disk active time at 100% with no heavy apps running. Drive health is OK and it has plenty of free space. Best long-term fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Add a second memory module</button></li>
+      <li><button class="choice" data-correct>Replace the HDD with SSD</button></li>
+      <li><button class="choice">Run chkdsk with /r switch</button></li>
+      <li><button class="choice">Turn off S.M.A.R.T. drive monitoring</button></li>
+    </ul>
+    <div class="explain" hidden>The disk is the maxed resource, it's healthy and not full: the drive is simply too slow. An HDD's low <strong>IOPS</strong> can't keep up with Windows' many small reads; an SSD handles far more.<sup class="cite"><a href="#src-messer">[1]</a></sup> chkdsk /r takes hours and fixes nothing on a healthy drive.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A small office's RAID 1 NAS emails an alert: one drive has failed and the volume is degraded. Files are still reachable. What do you do?</p>
+    <ul class="choices">
+      <li><button class="choice">Create a new array right away</button></li>
+      <li><button class="choice">Restore every single file from backup</button></li>
+      <li><button class="choice">Wait until the second drive fails</button></li>
+      <li><button class="choice" data-correct>Back up, replace drive, then rebuild</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Degraded</strong> means it still works on the good drive but has <strong>no redundancy left</strong>.<sup class="cite"><a href="#src-intel">[4]</a></sup> Take a fresh backup, swap the failed drive for one of the same or larger size, and rebuild. Creating a new array would wipe the data; a restore is for a <strong>failed</strong> array.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A workstation's two-drive RAID 0 volume disappeared after one drive died. The user asks you to rebuild it. What do you tell them?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Replace it, then restore from backup</button></li>
+      <li><button class="choice">Rebuild from the surviving drive's parity</button></li>
+      <li><button class="choice">Run chkdsk on the surviving drive</button></li>
+      <li><button class="choice">Resync the mirror from the survivor</button></li>
+    </ul>
+    <div class="explain" hidden>RAID 0 is striping with <strong>no redundancy</strong> (lesson <a href="0052-raid-levels.html">0052</a>): each file is split across both drives, and there's no mirror or parity. One failure means the array has <strong>failed</strong>. Replace the drive, recreate the volume and restore from backup.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: chkdsk with no switch, /f and /r; four causes of slow reads/writes; degraded vs. failed RAID. <span class="hint">(then click to check)</span></summary>
+    <p><strong>chkdsk</strong>: read-only report; /f fixes file system errors; /r also finds bad sectors and recovers data (slow). <strong>Slow disk</strong>: nearly full, fragmented HDD, failing drive retrying reads, or just an HDD (low IOPS). <strong>Degraded</strong>: still running, no redundancy; back up, replace, rebuild. <strong>Failed</strong>: offline; restore from backup.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A PC shows the maker's logo, then goes to a black screen. Where on the startup ladder did it stop, and what's the usual next step? <span class="hint">(<a href="0079-beeps-blue-screens-black-screens.html">lesson 0079</a>, 3 days ago)</span></summary>
+    <p>The logo means <strong>POST passed</strong>, so the hardware checks are fine; suspect <strong>Windows or its display driver</strong>. Next step: <strong>safe mode</strong>, which loads a basic display driver. (Beeps = POST failed; blue screen = Windows crashed, read the stop code.)</p>
+  </details>
+
+  <details class="recall">
+    <summary>Three thermal printer maintenance tasks, and the two rules for cleaning its head. <span class="hint">(<a href="0075-thermal-printer-maintenance.html">lesson 0075</a>, 7 days ago)</span></summary>
+    <p><strong>Paper, swab, sweep</strong>: the right thermal paper loaded the right way; clean the head with an isopropyl alcohol swab; clear lint and label glue from the paper path. Clean the head only when it's <strong>cool</strong>, and use nothing sharp or sprayed.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A laser printer pulls in several sheets at once. Another one pulls in none. Which part for each? <span class="hint">(<a href="0068-laser-printer-parts.html">lesson 0068</a>, 14 days ago)</span></summary>
+    <p>Several sheets: the <strong>separation pad</strong> (it lets only one sheet through). No sheet: the <strong>pickup roller</strong> (it grabs the paper). Both wear out and are cheap to replace.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-storage-devices-220-1201/">Troubleshooting Storage Devices (220-1201, 5.2)</a>: data loss, corruption, RAID issues, S.M.A.R.T. and IOPS. If you watched it for yesterday's lesson, rewatch the second half now. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-messer-old">[2] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-702/troubleshooting-storage-devices">Troubleshooting Storage Devices (older 220-702 version)</a>: get a good backup first, then run the drive diagnostics.</p>
+    <p id="src-chkdsk">[3] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk">chkdsk</a>: without parameters it only reports; /f fixes errors; /r locates bad sectors and recovers readable information (includes /f, can take much longer); a volume in use can be checked at the next restart.</p>
+    <p id="src-intel">[4] Intel support, <a href="https://www.intel.com/content/www/us/en/support/articles/000006418.html">RAID volume status (Intel Rapid Storage Technology)</a>: degraded = one member failed or disconnected and redundancy is lost; failed = too many members lost; rebuild a degraded volume to a new disk of equal or larger size.</p>
+    <p id="src-lenovo">[5] Lenovo, <a href="https://pubs.lenovo.com/sr645-v3/drive_leds">Drive LEDs</a>: an example of vendor-specific drive status LEDs (activity, fault, rebuild).</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0082, why is a RAID rebuild the riskiest time for the array?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0081-clicks-grinds-missing-drives.html">← Clicks, grinds, missing drives</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
