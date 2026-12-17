@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Signal, Fuzzy, Flicker, Color</title>
+<meta name="description" content="IT lesson 0083: A+ objective 5.3, troubleshooting display issues (part 1). No signal and the wrong input source, cabling, fuzzy images and native resolution, flashing screens, and incorrect colors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0083 · A+ Core 1, objective 5.3</p>
+  <h1>No signal, fuzzy text, flicker and wrong colors</h1>
+  <p class="lede">About 10 minutes. The first half of <strong>Troubleshooting Display Issues</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Storage is done; now the screen. Today is the <strong>signal</strong>: the picture that never arrives, or arrives wrong. Tomorrow is the <strong>panel and projector</strong> itself (bulbs, burn-in, dead pixels, dim images, audio). The win: a three-question split that finds most display faults in under five minutes.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"My monitor doesn't work" is one of the most common tickets in any office with docking stations, hot desks or meeting-room screens. It's almost never a broken monitor. It's an input setting, a cable, or a laptop that decided to send the picture somewhere else. Knowing the order of checks turns a desk visit into a two-minute phone fix.</p>
+  </div>
+
+  <h2>1. The split: monitor, cable, or computer?</h2>
+  <p>Every display problem lives in one of three places. Ask in this order, easiest first:</p>
+  <ol>
+    <li><strong>Is the monitor alive?</strong> Power light on? Does its own on-screen menu (the buttons on the monitor) appear? If the menu looks fine, the panel works and the problem is the signal coming in. Many monitors also have a <strong>built-in self-test</strong>: unplug the video cable and the monitor shows a test pattern or a "no cable" box by itself.<sup class="cite"><a href="#src-dell">[2]</a></sup></li>
+    <li><strong>Is the cable good?</strong> Reseat both ends, check for bent pins, swap in a <strong>known-good cable</strong>.</li>
+    <li><strong>Is the computer sending?</strong> Try a <strong>known-good monitor</strong> on that computer, or this monitor on another computer. Whichever side the fault follows is the broken side.</li>
+  </ol>
+
+  <h2>2. Four symptoms</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Symptom</th><th>Usual cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><strong>"No signal"</strong> (monitor on, nothing from the PC)</td><td><strong>Incorrect input source</strong>: the monitor is listening on HDMI 1 while the cable is in DisplayPort. Or a loose/bad cable, or the PC is asleep or sending to another screen</td><td>Pick the right input on the monitor's menu; reseat or swap the cable; wake the PC; press <strong>Win+P</strong> to choose PC screen / Duplicate / Extend</td></tr>
+      <tr><td><strong>Fuzzy image</strong> (soft, blurry text)</td><td>Resolution not set to the panel's <strong>native resolution</strong>. An LCD has a fixed grid of pixels; anything else gets stretched<sup class="cite"><a href="#src-messer">[1]</a></sup></td><td>Settings → System → Display: choose the resolution marked <strong>(Recommended)</strong>. Make text bigger with <strong>Scale</strong>, not by lowering resolution</td></tr>
+      <tr><td><strong>Flashing or flickering</strong></td><td>Loose or damaged cable (flicker when the desk is bumped), a refresh rate the monitor or cable can't handle, or a graphics driver glitch</td><td>Reseat/swap cable; set refresh rate to a supported value (Advanced display); press <strong>Win+Ctrl+Shift+B</strong> to restart the graphics driver<sup class="cite"><a href="#src-ms-reset">[3]</a></sup>; update the driver</td></tr>
+      <tr><td><strong>Incorrect colors</strong> (tint, missing color)</td><td>A <strong>bent pin or damaged cable</strong> drops one color channel (classic on VGA, where red, green and blue have their own pins). Or a software setting: Night light, color filters, a wrong color profile</td><td>Check the monitor's own menu: if <em>it</em> looks right, the panel is fine, so check the cable and pins, then Windows color settings<sup class="cite"><a href="#src-sony">[4]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Remember lesson <a href="0035-display-attributes.html">0035</a>: <strong>resolution</strong> is the pixel grid and <strong>refresh rate</strong> is redraws per second (Hz). Both must match what the monitor <em>and</em> the cable can carry. An old HDMI cable may not carry 4K at a high refresh rate, which shows up as flicker or blank flashes.</p>
+  <p class="sidenote">Win+Ctrl+Shift+B makes the screen blink for a moment, then come back. It helps with software glitches only; it won't fix a bad cable or a failing card.<sup class="cite"><a href="#src-ms-reset">[3]</a></sup></p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Monitor, cable, computer: swap in known-good parts until the fault moves. No signal = input source first. Fuzzy = not native resolution (pick "Recommended", use Scale for size). Flicker = cable, refresh rate, driver. Wrong colors = if the monitor's own menu looks right, blame the cable.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <ol>
+    <li>Open <strong>Settings → System → Display</strong>. Find the resolution marked <strong>(Recommended)</strong>: that's your panel's native resolution. Note the <strong>Scale</strong> value right above it.</li>
+    <li>Press <strong>Win+P</strong> and look at the four choices (PC screen only, Duplicate, Extend, Second screen only). Press Esc without changing anything.</li>
+    <li>Press <strong>Win+Ctrl+Shift+B</strong>. The screen goes black for a moment and comes back: that was the graphics driver restarting.<sup class="cite"><a href="#src-ms-reset">[3]</a></sup></li>
+    <li>Optional, on a desk monitor: press its menu button. If you see a crisp menu, you've just proved the panel works, the first step of the split.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a user's external monitor shows a perfect on-screen menu, but the Windows desktop on it has a green tint. Panel, cable or Windows? <span class="hint">(then click to check)</span></summary>
+    <p>Not the panel: its own menu looks right. Check the <strong>cable and its pins</strong> (swap in a known-good one), then Windows color settings such as Night light or color filters.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A user plugs a laptop into a different desk's dock. The monitor's power light is on and it shows "No signal." The laptop screen works. What do you check first?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the laptop graphics adapter</button></li>
+      <li><button class="choice" data-correct>Select the monitor's correct input</button></li>
+      <li><button class="choice">Reinstall the operating system first</button></li>
+      <li><button class="choice">Lower the screen refresh rate</button></li>
+    </ul>
+    <div class="explain" hidden>"No signal" with the power light on means the monitor is alive but hears nothing on the input it's listening to. The <strong>input source</strong> is the easiest first check, then the cable and Win+P.<sup class="cite"><a href="#src-messer">[1]</a></sup> Replacing parts or reinstalling comes far later.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A new 2560×1440 monitor makes all text look soft and slightly blurry. Display settings show 1920×1080. What's the fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Run chkdsk on the system drive</button></li>
+      <li><button class="choice">Swap in a higher refresh monitor</button></li>
+      <li><button class="choice">Turn off the Night light feature</button></li>
+      <li><button class="choice" data-correct>Set resolution to the Recommended value</button></li>
+    </ul>
+    <div class="explain" hidden>An LCD looks sharp only at its <strong>native resolution</strong>, the one Windows marks <strong>(Recommended)</strong>. At 1920×1080 the image is stretched across 2560×1440 pixels, which blurs it.<sup class="cite"><a href="#src-messer">[1]</a></sup> If text is then too small, raise <strong>Scale</strong> instead.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A monitor flickers and briefly goes black whenever the user bumps the desk. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>A loose or damaged video cable</button></li>
+      <li><button class="choice">An outdated display color profile setting</button></li>
+      <li><button class="choice">A burned-out bulb inside the panel</button></li>
+      <li><button class="choice">The monitor running at native resolution</button></li>
+    </ul>
+    <div class="explain" hidden>Flicker that follows physical movement is a <strong>connection</strong> problem: reseat both ends and swap in a known-good cable.<sup class="cite"><a href="#src-sony">[4]</a></sup> Native resolution is the goal, not a fault; color profiles don't react to bumps.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An older monitor on a VGA cable shows everything with a purple tint. The monitor's own on-screen menu looks normal. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">Display scaling set too high</button></li>
+      <li><button class="choice">Graphics driver needs a restart</button></li>
+      <li><button class="choice" data-correct>Bent pin or damaged cable</button></li>
+      <li><button class="choice">Monitor panel's backlight is failing</button></li>
+    </ul>
+    <div class="explain" hidden>The menu looks right, so the panel and backlight are fine. VGA carries red, green and blue on separate pins: lose green and you get a purple (red + blue) tint. Check for a <strong>bent pin</strong> and swap the cable.<sup class="cite"><a href="#src-sony">[4]</a></sup></div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the three-place split, and the first fix for no signal, fuzzy, flicker and wrong colors. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Monitor, cable, computer</strong>: swap known-good parts until the fault moves. <strong>No signal</strong>: input source (then cable, Win+P). <strong>Fuzzy</strong>: native ("Recommended") resolution. <strong>Flicker</strong>: cable, refresh rate, driver (Win+Ctrl+Shift+B). <strong>Wrong colors</strong>: cable and pins, then Night light / color settings.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A drive's S.M.A.R.T. status is warning and some files won't open. Is now the time for <code>chkdsk C: /r</code>? <span class="hint">(<a href="0082-corruption-slow-drives-raid.html">lesson 0082</a>, yesterday)</span></summary>
+    <p><strong>Not yet.</strong> <code>/r</code> reads every sector and can take hours, which is risky on a failing drive. <strong>Copy the data off first</strong>, then replace the drive. (/f fixes the file system; /r also hunts bad sectors; no switch only reports.)</p>
+  </details>
+
+  <details class="recall">
+    <summary>The seven steps of the laser imaging process, in order. <span class="hint">(<a href="0069-laser-imaging-process.html">lesson 0069</a>, 14 days ago)</span></summary>
+    <p><strong>Processing, Charging, Exposing, Developing, Transferring, Fusing, Cleaning</strong>: "Please Call Every Day To Find Cats."</p>
+  </details>
+
+  <details class="recall">
+    <summary>Will a Micro-ATX board fit an ATX case? Will an ATX board fit a Mini-ITX case? <span class="hint">(<a href="0053-motherboard-form-factors.html">lesson 0053</a>, 30 days ago)</span></summary>
+    <p>Micro-ATX in ATX: <strong>yes</strong> (small board, big case). ATX in Mini-ITX: <strong>no</strong> (big board, small case).</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-display-issues-220-1201/">Troubleshooting Display Issues (220-1201, 5.3)</a>: input sources, cabling, fuzzy images, flashing screens, incorrect colors, projector bulbs, burn-in, dead pixels and more. Watch it all; tomorrow covers the second half. Free. If the link moves, find it on the <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">course index</a>.</p>
+    <p id="src-dell">[2] Dell support, <a href="https://www.dell.com/support/kbdoc/en-us/000213901/how-to-run-the-dell-monitor-built-in-diagnostics">How to run the Dell monitor built-in diagnostics</a>: a self-test that runs with the video cable unplugged; a clean test means the monitor works, so troubleshoot the cable, graphics card and computer. Other makers have similar tests.</p>
+    <p id="src-ms-reset">[3] Microsoft Support, <a href="https://support.microsoft.com/en-us/article/7e336882-0aa5-4679-86e2-588dfe2506ca">Troubleshoot screen flickering / black screen in Windows</a>: Windows logo key + Ctrl + Shift + B refreshes the connection to the graphics driver; the screen blinks and returns.</p>
+    <p id="src-sony">[4] Sony support, <a href="https://www.sony.ca/en/electronics/support/articles/00024011">monitor flickering and color problems</a>: reseat and check the video cable; a recurring wrong-color fault on a VGA cable usually means replacing the cable.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0083, why does a lower resolution look blurry on an LCD but not on an old CRT?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0082-corruption-slow-drives-raid.html">← Corrupt files, slow drives, RAID</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
