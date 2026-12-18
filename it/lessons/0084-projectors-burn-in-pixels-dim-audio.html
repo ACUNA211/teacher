@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projectors, Burn-in, Dim Screens</title>
+<meta name="description" content="IT lesson 0084: A+ objective 5.3, troubleshooting display issues (part 2). Projector bulbs and overheating shutdowns, dim images and the flashlight test, burn-in, dead and stuck pixels, and no sound from a display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0084 · A+ Core 1, objective 5.3</p>
+  <h1>Projector bulbs, burn-in, dead pixels, dim screens and no sound</h1>
+  <p class="lede">About 10 minutes. The second half of <strong>Troubleshooting Display Issues</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Yesterday was the <strong>signal</strong> (input, cable, resolution). Today the signal arrives fine, and the fault is in the <strong>thing making the light</strong>: a projector lamp, a backlight, a worn or broken pixel. Plus one that isn't a picture problem at all: no sound. The win: for each symptom, know whether it's a part to replace, a setting to change, or a warranty claim.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>Meeting-room projectors and screens fail in front of an audience, so these tickets arrive urgent. "The projector keeps turning off mid-meeting" and "the TV shows the slides but there's no sound" are both fixable in minutes once you know they're a dusty filter and a Windows output setting, not a broken device.</p>
+  </div>
+
+  <h2>1. Projectors: the lamp and the heat</h2>
+  <p>Many projectors make light with a <strong>lamp</strong> (bulb). A lamp is a consumable, like toner: it has a rated life in hours, and the projector counts those hours in its menu.<sup class="cite"><a href="#src-epson-lamp">[2]</a></sup></p>
+  <ul>
+    <li><strong>Dim or no image, lamp light on:</strong> the lamp is wearing out or <strong>burned out</strong>. Many projectors show a "replace the lamp" message near the end of rated life, but a lamp can dim or fail before that.<sup class="cite"><a href="#src-epson-lamp">[2]</a></sup> Replace it with the maker's lamp, then <strong>reset the lamp timer</strong> in the menu.</li>
+    <li><strong>Let it cool first.</strong> Lamps run extremely hot. Power off, unplug, wait, then swap.</li>
+    <li><strong>Intermittent shutdown</strong> (runs a while, then turns itself off, temperature light on): <strong>overheating</strong>. Check for <strong>blocked vents</strong> and a <strong>clogged air filter</strong> first; clean the filter per the manual. If it still overheats, suspect the <strong>cooling fan</strong> and send it for service.<sup class="cite"><a href="#src-epson-heat">[3]</a></sup></li>
+  </ul>
+  <p class="sidenote">Laser and LED projectors have no lamp to replace, but they still need clear vents and clean filters.</p>
+
+  <h2>2. Monitors and laptop screens</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Symptom</th><th>Usual cause</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dim image</strong></td><td>Brightness turned down, battery saver or adaptive brightness on a laptop; or a failing <strong>backlight</strong> (old CCFL laptops: the <strong>inverter</strong>)</td><td>Check brightness keys and power settings first. Then the <strong>flashlight test</strong> from lesson <a href="0034-display-types.html">0034</a>: a faint image under a flashlight means the panel draws the picture but nothing lights it, so replace the backlight (or inverter)</td></tr>
+      <tr><td><strong>Burn-in</strong> (a ghost of a logo or taskbar that never leaves)</td><td>The same static image shown for very long periods wears those pixels unevenly. A risk mainly for <strong>OLED</strong> (and old plasma/CRT)</td><td>Burn-in is <strong>permanent</strong>: replace the display. Prevent it: screen saver or screen-off timeout, auto-hide static bars, keep the panel's pixel-shift / panel-care features on.<sup class="cite"><a href="#src-corsair">[5]</a></sup> A ghost that fades after a while is temporary <em>image retention</em>, not burn-in</td></tr>
+      <tr><td><strong>Dead pixel</strong> (always black)</td><td>A pixel whose subpixels are permanently off</td><td>Can't be repaired. Check the maker's <strong>pixel policy</strong>: many allow a few dark pixels before a warranty replacement, and fewer (often zero) bright ones<sup class="cite"><a href="#src-dell-pixel">[4]</a></sup></td></tr>
+      <tr><td><strong>Stuck pixel</strong> (always one color, or white)</td><td>Subpixels permanently on</td><td>Sometimes recovers with a color-cycling tool, but no guarantee;<sup class="cite"><a href="#src-corsair">[5]</a></sup> otherwise the same warranty route</td></tr>
+      <tr><td><strong>No sound from the display</strong></td><td><strong>HDMI and DisplayPort carry audio</strong> (lesson <a href="0041-video-cables-hdmi-displayport-dvi-vga.html">0041</a>), so Windows may send sound to the screen, or away from it. A monitor may have no speakers at all, or be muted. VGA and DVI carry no audio</td><td>Settings → System → Sound → <strong>Output</strong>: pick the right device (the TV/projector, or the room speakers). Check the display's own volume/mute. Then cable and audio driver<sup class="cite"><a href="#src-ms-sound">[6]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Notice the pattern from yesterday still works: if the display's <strong>own menu</strong> shows the dead pixel or the burned-in ghost, the fault is the panel, not the cable or computer. Swap cables all day and it won't move.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Projector dim = lamp (cool it, replace, reset the timer). Projector shuts off = heat (vents, filter, fan). Dim laptop = settings, then flashlight test. Burn-in and dead pixels = permanent, check the pixel policy. No sound = Windows output device.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <ol>
+    <li>Open <strong>Settings → System → Sound</strong>. Under <strong>Output</strong>, look at the list. If you have a monitor on HDMI or DisplayPort, it may appear here by name: that's the display's audio.</li>
+    <li>Open <strong>Settings → System → Power &amp; battery</strong> (on a laptop) and find <strong>Energy saver</strong> / battery saver: one reason a laptop screen dims by itself.</li>
+    <li>Optional, on any meeting-room projector you have access to: open its menu and find the <strong>lamp hours</strong> (or "light source hours") counter.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a laptop on HDMI plays slides on the room TV, but the sound comes out of the laptop. Cable, TV, or Windows? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Windows.</strong> The HDMI cable carries audio already; Windows is just sending sound to the laptop speakers. Change the <strong>Output</strong> device in Sound settings to the TV.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A conference-room projector works for about 40 minutes, then shuts off by itself with its temperature light on. What do you check first?</p>
+    <ul class="choices">
+      <li><button class="choice">Swap the HDMI cable for another</button></li>
+      <li><button class="choice">Reset the projector's lamp hour timer</button></li>
+      <li><button class="choice" data-correct>Clean the air filter and vents</button></li>
+      <li><button class="choice">Lower the laptop's screen resolution setting</button></li>
+    </ul>
+    <div class="explain" hidden>Shutting off after running a while, with the temperature light on, is <strong>overheating</strong>. Blocked vents and a clogged <strong>air filter</strong> are the first suspects; if cleaning doesn't help, the cooling fan may be failing.<sup class="cite"><a href="#src-epson-heat">[3]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laptop screen is almost black. With a flashlight held at an angle, you can faintly see the desktop. Brightness is at maximum. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>A failed backlight in the display</button></li>
+      <li><button class="choice">The wrong input source is selected</button></li>
+      <li><button class="choice">A stuck pixel near the center</button></li>
+      <li><button class="choice">The graphics driver needs an update</button></li>
+    </ul>
+    <div class="explain" hidden>A faint image under a flashlight proves the LCD is drawing the picture; nothing is <strong>lighting</strong> it. That's the <strong>backlight</strong> (or the inverter on an old CCFL laptop). Brightness is already at maximum, so it isn't a setting.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A lobby OLED screen shows a faint ghost of the company logo even when it plays other content, and it hasn't faded for weeks. What is it?</p>
+    <ul class="choices">
+      <li><button class="choice">A loose cable dropping one color</button></li>
+      <li><button class="choice">An aging backlight losing its brightness</button></li>
+      <li><button class="choice">The display running below native resolution</button></li>
+      <li><button class="choice" data-correct>Permanent burn-in from a static image</button></li>
+    </ul>
+    <div class="explain" hidden>A static image shown for long periods wears OLED pixels unevenly, leaving a permanent ghost: <strong>burn-in</strong>. A ghost that fades is temporary image retention; one that stays for weeks is burn-in. Prevention: screen-off timeouts, moving content, pixel-shift features.<sup class="cite"><a href="#src-corsair">[5]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's new monitor has one pixel that is always black. They ask you to fix it. What's the right next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Run chkdsk on the system drive</button></li>
+      <li><button class="choice" data-correct>Check the maker's pixel warranty policy</button></li>
+      <li><button class="choice">Set the refresh rate much lower</button></li>
+      <li><button class="choice">Replace the video cable right away</button></li>
+    </ul>
+    <div class="explain" hidden>A <strong>dead pixel</strong> is a fault in the panel itself; no cable, setting or driver fixes it. Makers publish <strong>pixel policies</strong> that say how many dark or bright pixels qualify for a replacement.<sup class="cite"><a href="#src-dell-pixel">[4]</a></sup></div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the cause or first step for a dim projector, a projector that shuts itself off, a dim laptop screen, burn-in, a dead pixel and no sound from a TV on HDMI. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Dim projector</strong>: lamp worn out; let it cool, replace, reset the timer. <strong>Shuts off</strong>: overheating; vents, filter, then fan. <strong>Dim laptop</strong>: brightness and power settings, then flashlight test for the backlight. <strong>Burn-in</strong>: permanent, prevent with timeouts and moving content. <strong>Dead pixel</strong>: unrepairable, check the pixel policy. <strong>No sound</strong>: Windows Sound → Output device.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A drive shows in Disk Management but has no drive letter and says "Not initialized." What's the cause, and what's the fix? <span class="hint">(<a href="0081-clicks-grinds-missing-drives.html">lesson 0081</a>, 3 days ago)</span></summary>
+    <p>A <strong>new, blank disk</strong>: the firmware and Windows see it, but it has no partition table yet. <strong>Initialize</strong> it, then create and format a volume. (Never initialize a disk that holds data or belongs to a RAID array.)</p>
+  </details>
+
+  <details class="recall">
+    <summary>An impact printer prints every character with the same thin white line through it. Ribbon, print head or paper path? <span class="hint">(<a href="0077-impact-printer-maintenance.html">lesson 0077</a>, 7 days ago)</span></summary>
+    <p><strong>Print head</strong>: a missing line in every character means a pin isn't firing. (Faint all over = ribbon; jams or skew = paper path.) Let the head cool before touching it.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A new build powers on, fans spin, but there's no display and no POST. The 24-pin cable is in. Which other power plug do you check? <span class="hint">(<a href="0054-motherboard-power-headers-tpm.html">lesson 0054</a>, 30 days ago)</span></summary>
+    <p>The <strong>4/8-pin CPU power</strong> connector near the socket. Without it the processor has no power, so the board can't POST.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-display-issues-220-1201/">Troubleshooting Display Issues (220-1201, 5.3)</a>: input sources, projector bulbs, fuzzy images, burn-in, dead pixels, flashing screens and more. You've now covered the whole video; watch it end to end as review. Free. Next in the course: <em>Troubleshooting Mobile Devices</em> (5.4).</p>
+    <p id="src-epson-lamp">[2] Epson support, <a href="https://files.support.epson.com/docid/cpd6/cpd65395/EN/Maintenance/Concepts/maint_lamp.html">Lamp replacement</a>: the projector tracks lamp hours; a replace-lamp message appears near the end of rated life, but a lamp may dim or fail before it; use genuine lamps.</p>
+    <p id="src-epson-heat">[3] Epson support, <a href="https://epson.com/faq/SPT_ELP-3500~faq-46930">The temperature light is red</a>: let the projector cool, check that vents aren't blocked and clean a clogged air filter; if it still overheats, the fan or internal parts may need service.</p>
+    <p id="src-dell-pixel">[4] Dell support, <a href="https://www.dell.com/support/kbdoc/en-us/000126004/dell-display-pixel-guidelines">Dell display pixel guidelines</a>: bright ("stuck") vs. dark ("dead") pixels and how many of each qualify for replacement (varies by model).</p>
+    <p id="src-corsair">[5] Corsair, <a href="https://www.corsair.com/explorer/glossary/what-is-a-dead-pixel/">What is a dead pixel</a>: dead vs. stuck pixels, color-cycling for stuck pixels, and OLED pixel-shift / panel-care features against image retention.</p>
+    <p id="src-ms-sound">[6] Microsoft Support, <a href="https://support.microsoft.com/help/4026994">Fix sound or audio problems in Windows</a>: choose the output device in Settings → Sound, run the audio troubleshooter, check drivers.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0084, why does OLED burn in but an LED-backlit LCD doesn't?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0083-no-signal-fuzzy-flicker-color.html">← No signal, fuzzy, flicker, color</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>

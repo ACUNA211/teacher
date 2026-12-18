@@ -1,7 +1,7 @@
 /* Hub data. The teacher updates this file after every lesson; index.html renders it.
    Keep it free of personal data: the site is public. */
 window.HUB = {
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   tracks: [
     {
       id: "it", name: "IT and certs", folder: "it", cls: "track-it", status: "active",
@@ -440,6 +440,11 @@ window.HUB = {
       track: "it", num: "0083", date: "2026-12-17", covers: 0,
       title: "No signal, fuzzy text, flicker and wrong colors",
       path: "it/lessons/0083-no-signal-fuzzy-flicker-color.html"
+    },
+    {
+      track: "it", num: "0084", date: "2026-12-18", covers: 1,
+      title: "Projector bulbs, burn-in, dead pixels, dim screens and no sound",
+      path: "it/lessons/0084-projectors-burn-in-pixels-dim-audio.html"
     },
     {
       track: "app", num: "0001", date: "2026-09-28", covers: 0,
