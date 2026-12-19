@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Quiz: Dec 13 – Dec 18</title>
+<meta name="description" content="IT lesson 0085: Saturday in-depth quiz on week twelve (troubleshooting hardware, storage and displays, objectives 5.1–5.3) mixed with networking and laptop lessons from nine to twelve weeks ago, plus an A+ Core 1 pace check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/network-settings.html">Cheat sheet</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0085 · Saturday quiz · A+ Core 1, objectives 5.1–5.3, 2.x and 1.x review</p>
+  <h1>Weekly quiz: Dec 13 – Dec 18</h1>
+  <p class="lede">About 20 minutes. Fifteen questions: nine on this week, your first week of troubleshooting (startup failures, dead, slow and hot PCs, failing drives and RAID, and display problems), and six pulled back from nine to twelve weeks ago (file sharing ports, server roles, DNS records, network types, switches and routers, laptop cameras). They're shuffled on purpose. Troubleshooting questions on the exam rarely say which topic they're about: the skill is reading the symptom and placing it.</p>
+
+  <div class="callout">
+    <span class="label">How to take it</span>
+    <p>No scrolling back to the lessons until you've answered. A wrong answer followed by the explanation sticks better than a right answer you looked up. Each explanation links to the lesson that taught it, so you know exactly what to reread.</p>
+  </div>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <section class="quiz">
+    <p class="q">A user's desktop hard drive has started <strong>clicking</strong>, and files take ages to open. They need a spreadsheet off it for a deadline this afternoon, and ask you to "just run a full repair scan overnight." What do you do first?</p>
+    <ul class="choices">
+      <li><button class="choice">Run chkdsk /r overnight tonight</button></li>
+      <li><button class="choice">Defragment it with Optimize Drives</button></li>
+      <li><button class="choice" data-correct>Copy the data off first</button></li>
+      <li><button class="choice">Reinitialize it in Disk Management</button></li>
+    </ul>
+    <div class="explain" hidden>Clicking from an HDD means its <strong>moving parts are failing</strong>. Rule zero: <strong>back up first</strong>, starting with the file they need today. A chkdsk /r reads every sector for hours, and defragmenting moves data around: both work a dying drive hard. Initializing wipes the partition table. Copy, then replace the drive. See <a href="0081-clicks-grinds-missing-drives.html">lesson 0081</a> (and <a href="0082-corruption-slow-drives-raid.html">lesson 0082</a> for why not to run /r on a failing drive).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A small business has just moved its domain to Microsoft 365. Mail arrives and the domain shows as verified, but Outlook on every PC <strong>can't find the mailbox settings automatically</strong>. Which DNS record is most likely missing?</p>
+    <ul class="choices">
+      <li><button class="choice">An MX record, lowest priority</button></li>
+      <li><button class="choice" data-correct>A CNAME record named autodiscover</button></li>
+      <li><button class="choice">A TXT record with MS=</button></li>
+      <li><button class="choice">An AAAA record for www</button></li>
+    </ul>
+    <div class="explain" hidden>Microsoft 365 asks for three records: a <strong>TXT</strong> (MS=…) to verify the domain, an <strong>MX</strong> so mail reaches Exchange Online, and a <strong>CNAME called autodiscover</strong> so Outlook can find its settings. Mail arrives, so MX is there; the domain verified, so the TXT is there. That leaves autodiscover. AAAA is just an IPv6 address for a website. See <a href="0012-dns-records.html">lesson 0012</a>, 73 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Two monitor tickets arrive. <strong>Monitor A</strong> (a 2560×1440 panel): all text looks soft and slightly blurry; Windows shows 1920×1080. <strong>Monitor B</strong>: flickers and briefly goes black whenever someone bumps the desk. What does each need?</p>
+    <ul class="choices">
+      <li><button class="choice">A: new cable; B: Recommended resolution</button></li>
+      <li><button class="choice">A: lower refresh; B: driver restart</button></li>
+      <li><button class="choice">A: driver restart; B: Recommended resolution</button></li>
+      <li><button class="choice" data-correct>A: Recommended resolution; B: new cable</button></li>
+    </ul>
+    <div class="explain" hidden>An LCD is a fixed grid of pixels, so it's only sharp at its <strong>native resolution</strong>, the one Windows marks <strong>(Recommended)</strong>. At 1920×1080 the picture is stretched, which blurs it (use Scale for bigger text). Flicker that follows <strong>physical movement</strong> is a connection: reseat both ends, then a known-good cable. Win+Ctrl+Shift+B only helps software glitches. See <a href="0083-no-signal-fuzzy-flicker-color.html">lesson 0083</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A PC has blue-screened five times this week, each time with a <strong>different stop code</strong>. Nothing was installed or updated recently, and Reliability Monitor shows no changes around the crashes. What's the best next step?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Test the memory modules</button></li>
+      <li><button class="choice">Look up beep codes</button></li>
+      <li><button class="choice">Check the monitor input</button></li>
+      <li><button class="choice">Initialize the system drive</button></li>
+    </ul>
+    <div class="explain" hidden>A blue screen means POST passed and <strong>Windows was running</strong> when it crashed. With a recent change, roll back the driver. With <strong>no pattern</strong> and nothing changed, suspect hardware, and random stop codes are a classic sign of bad RAM: run a memory test (Windows Memory Diagnostic). Beep codes come from POST, which isn't failing here, and initializing a drive erases it. See <a href="0079-beeps-blue-screens-black-screens.html">lesson 0079</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a firewall change, users can still sign in and browse the web, but every <strong>mapped drive</strong> (\\server\share) shows a red X and won't open. The file server is up. Which port did the change most likely block?</p>
+    <ul class="choices">
+      <li><button class="choice">TCP 389 for LDAP</button></li>
+      <li><button class="choice">UDP 514 for syslog</button></li>
+      <li><button class="choice" data-correct>TCP 445 for SMB</button></li>
+      <li><button class="choice">TCP 636 for LDAPS</button></li>
+    </ul>
+    <div class="explain" hidden>Every \\server\share path and mapped drive speaks <strong>SMB</strong>, which modern Windows carries directly on <strong>TCP 445</strong> (the old NetBIOS path is 137–139). LDAP (389) and LDAPS (636) are directory lookups, and sign-in still works, so the directory is fine. Syslog (514) only carries logs. <code>Test-NetConnection server -Port 445</code> confirms it. See <a href="0005-file-sharing-directory-ports.html">lesson 0005</a>, 80 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laptop is connected to a meeting-room TV with an <strong>HDMI</strong> cable. The slides appear on the TV, but the video's <strong>sound plays from the laptop's own speakers</strong>. What's the fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the HDMI cable first</button></li>
+      <li><button class="choice" data-correct>Change Windows Sound output device</button></li>
+      <li><button class="choice">Turn up the TV's volume</button></li>
+      <li><button class="choice">Use DVI for the audio</button></li>
+    </ul>
+    <div class="explain" hidden>HDMI already carries audio, and the picture proves the cable works. Windows is simply <strong>sending sound to the wrong device</strong>: Settings → System → Sound → Output, pick the TV. The TV's volume can't matter while no sound is sent to it, and DVI carries no audio at all. See <a href="0084-projectors-burn-in-pixels-dim-audio.html">lesson 0084</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tech replaces a failed <strong>RAID controller</strong> in a small server. On restart the four-drive RAID 5 volume is gone, and the new controller's setup utility offers "Create new array." The drives themselves report healthy. What should the tech do?</p>
+    <ul class="choices">
+      <li><button class="choice">Create a new array there</button></li>
+      <li><button class="choice">Initialize each drive in Windows</button></li>
+      <li><button class="choice">Restore everything from the backup</button></li>
+      <li><button class="choice" data-correct>Check the controller's configuration first</button></li>
+    </ul>
+    <div class="explain" hidden>When a whole array disappears after a <strong>controller, firmware or cable change</strong>, the data is usually still on the drives: the new controller just hasn't picked up the existing array (look for an import or "foreign configuration" option and match its settings). <strong>Never create a new array or initialize over the old drives</strong>: that wipes them. Restoring from backup is for a truly failed array, and costs hours you may not need to spend. See <a href="0082-corruption-slow-drives-raid.html">lesson 0082</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A database server uses storage on a separate, isolated <strong>iSCSI</strong> network. The server sees the storage as a raw disk, which it <strong>partitions and formats itself</strong>. What kind of network is this?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>A storage area network</button></li>
+      <li><button class="choice">A NAS file share</button></li>
+      <li><button class="choice">A metropolitan area network</button></li>
+      <li><button class="choice">A personal area network</button></li>
+    </ul>
+    <div class="explain" hidden>A <strong>SAN</strong> hands a server <strong>blocks</strong>, as if the disk were inside it, so the server formats the volume. SANs usually run on their own fast, isolated network using Fibre Channel or iSCSI. A <strong>NAS</strong> shares <strong>files</strong> by name over SMB or NFS; the server never sees raw blocks. MAN and PAN describe reach (a city, a person), not storage. See <a href="0017-network-types.html">lesson 0017</a>, 68 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A desktop slows down after an hour of work and lately <strong>shuts itself off under load</strong>. Its fans run loudly. The firmware's hardware monitor shows the CPU at 98 °C. Yesterday a tech <strong>blew out all the dust</strong>, and nothing changed. What's the next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Add more RAM for speed</button></li>
+      <li><button class="choice">Replace the PSU right away</button></li>
+      <li><button class="choice" data-correct>Reapply paste and reseat cooler</button></li>
+      <li><button class="choice">Reinstall Windows from recovery media</button></li>
+    </ul>
+    <div class="explain" hidden>Slow, then shutting off, with a 98 °C CPU is <strong>overheating</strong>: the CPU throttles, then the system protects itself. Walk the heat path: dust is cleared and the fans are spinning, so the next link is between the CPU and its heat sink: <strong>dried-out thermal paste</strong> or a cooler that isn't seated. RAM, the PSU and Windows can't move heat. See <a href="0080-no-power-sluggish-overheating.html">lesson 0080</a> (and <a href="0063-cooling.html">lesson 0063</a> for the heat path).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">On Monday a PC shows <strong>"bootable device not found."</strong> In the firmware setup, the SSD is listed with its correct size. A USB stick from a presentation is still plugged in. What's the next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the drive now</button></li>
+      <li><button class="choice" data-correct>Check the boot order</button></li>
+      <li><button class="choice">Initialize it in Windows</button></li>
+      <li><button class="choice">Reseat the RAM modules</button></li>
+    </ul>
+    <div class="explain" hidden>The firmware can see the drive, so its cables and electronics work: it isn't dead. The ladder stopped at the <strong>boot device</strong> rung. Pull the USB stick and check the <strong>boot order</strong>; if that's right, repair the boot files with Windows recovery tools. "Initialize" is for a brand-new blank disk and would wipe this one. RAM problems fail at POST, earlier on the ladder. See <a href="0081-clicks-grinds-missing-drives.html">lesson 0081</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Ten users on <strong>different PCs</strong> report that their jobs to the same shared printer just sit in the queue. At the printer, a self-test page prints perfectly. Where do you look first?</p>
+    <ul class="choices">
+      <li><button class="choice">Each user's local driver version</button></li>
+      <li><button class="choice">The printer's fuser and rollers</button></li>
+      <li><button class="choice">The DHCP server's lease scope</button></li>
+      <li><button class="choice" data-correct>The print server's job queue</button></li>
+    </ul>
+    <div class="explain" hidden>Work backwards from the symptom. <strong>Everyone</strong> is stuck, so it isn't ten separate PCs, and the self-test proves the printer's hardware works. What everyone shares is the <strong>print server</strong>, which holds the queue and drivers. Check its queue for a stuck job (and its spooler). DHCP problems show as 169.254 addresses, not stuck jobs. See <a href="0010-server-roles.html">lesson 0010</a>, 75 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A meeting-room projector's image has grown <strong>dim and yellowish</strong> over a few weeks. Its temperature light is off, and the lamp-hours counter is near the rated life. Which order is right?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Let it cool, replace lamp, reset timer</button></li>
+      <li><button class="choice">Reset timer, replace lamp, let it cool</button></li>
+      <li><button class="choice">Clean the filter, reset timer, replace fan</button></li>
+      <li><button class="choice">Replace lamp, reset timer, let it cool</button></li>
+    </ul>
+    <div class="explain" hidden>A lamp is a <strong>consumable</strong> with a rated life, and a slow dimming near the end of it is the lamp wearing out. Lamps run extremely hot: power off, unplug and <strong>let it cool</strong> before you touch it, fit the maker's replacement lamp, then <strong>reset the lamp timer</strong> so the counter starts again. Filter and fan are for a projector that <em>shuts itself off</em> with the temperature light on. See <a href="0084-projectors-burn-in-pixels-dim-audio.html">lesson 0084</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's laptop camera shows only a <strong>black image</strong> in every app, including the Windows Camera app. Device Manager shows the camera as OK, and camera access is turned on in Privacy &amp; security. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A missing infrared camera</button></li>
+      <li><button class="choice" data-correct>The privacy shutter closed</button></li>
+      <li><button class="choice">An Intune camera policy</button></li>
+      <li><button class="choice">The wrong meeting device</button></li>
+    </ul>
+    <div class="explain" hidden>The device and its driver are fine, and Windows allows access, so the camera "works": it just can't see. A closed <strong>privacy shutter</strong> gives exactly that black image in every app. A policy would block access (greyed-out switches, "managed by your organization"), the wrong meeting device would still work in the Camera app, and IR only matters for Windows Hello face. Physical first, then privacy, device, policy. See <a href="0024-laptop-nfc-cameras-microphones.html">lesson 0024</a>, 61 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a forced shutdown, several documents give "file is corrupted and unreadable." S.M.A.R.T. reports the drive healthy. A tech runs <strong>chkdsk C:</strong> with no switches; it lists errors, but the documents still won't open. What's the next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the drive right away</button></li>
+      <li><button class="choice">Defragment with Optimize Drives first</button></li>
+      <li><button class="choice" data-correct>Run chkdsk /f, then restart</button></li>
+      <li><button class="choice">Turn off S.M.A.R.T. in firmware</button></li>
+    </ul>
+    <div class="explain" hidden>chkdsk with no switch is <strong>read-only</strong>: it reports and fixes nothing. <strong>/f</strong> fixes file system errors, and because C: is in use, chkdsk offers to run at the next <strong>restart</strong>. The drive is healthy, so the power cut damaged the index, not the hardware. Check for previous versions or a backup of the documents too. See <a href="0082-corruption-slow-drives-raid.html">lesson 0082</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A desktop can print to the network printer <strong>on its own subnet</strong> and open a share on the server next to it, but it can't reach anything on <strong>other subnets or the internet</strong>. Which device is the most likely fault?</p>
+    <ul class="choices">
+      <li><button class="choice">The patch panel port</button></li>
+      <li><button class="choice">The access switch port</button></li>
+      <li><button class="choice">The PC's network card</button></li>
+      <li><button class="choice" data-correct>The router (default gateway)</button></li>
+    </ul>
+    <div class="explain" hidden>Traffic on the same subnet works, so the cable, patch panel, switch port and network card are all fine: they carry those frames too. A <strong>switch</strong> forwards by MAC inside one network; a <strong>router</strong> forwards by IP <strong>between</strong> networks, and it's the default gateway. Check the PC's gateway setting, then the router (or a firewall rule on it). See <a href="0020-network-devices-switch-router-ap.html">lesson 0020</a>, 65 days ago.</div>
+  </section>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Explain it in your own words</h2>
+  <p>Say or write the answer before you open each one. If you can explain it to a coworker, you know it.</p>
+
+  <details class="recall">
+    <summary>Draw the startup ladder from memory. Then place beeps, a blue screen, "logo, then black," "bootable device not found," and "no lights at all" on it, and give the first move for each. <span class="hint">(lessons <a href="0079-beeps-blue-screens-black-screens.html">0079</a>, <a href="0080-no-power-sluggish-overheating.html">0080</a>, <a href="0081-clicks-grinds-missing-drives.html">0081</a>)</span></summary>
+    <p>Power → POST → boot device → Windows → sign-in. <strong>No lights</strong>: power rung; outlet, cable, PSU switch, then the PSU. <strong>Beeps</strong>: POST failed; look up the maker's code. <strong>Bootable device not found</strong>: boot device rung; does the firmware see the drive? If yes, boot order and boot files; if no, cables, seating or a dead drive. <strong>Logo, then black</strong>: POST passed; suspect Windows or the display driver (safe mode). <strong>Blue screen</strong>: Windows was running; note the stop code, roll back recent drivers, test RAM if it's random.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A RAID array can be "degraded" or "failed." Explain the difference, what you do for each, and why this is the reason people say "RAID is not a backup." <span class="hint">(<a href="0082-corruption-slow-drives-raid.html">lesson 0082</a>, with <a href="0052-raid-levels.html">lesson 0052</a>)</span></summary>
+    <p><strong>Degraded</strong>: a member drive failed but the array still runs on the others, with no redundancy left. Back up now, replace the drive (same size or larger), rebuild, and expect the rebuild to be slow and stressful for the remaining drives. <strong>Failed</strong>: more drives failed than the level survives (any one drive in RAID 0); the volume is offline, so restore from backup. RAID only protects against a drive dying. It does nothing about deleted files, corruption, ransomware or a lost array, which is why you still need backups.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A user says "my screen is broken." Explain how you'd decide whether the fault is the monitor, the cable or the computer, and what the display's own on-screen menu tells you. <span class="hint">(lessons <a href="0083-no-signal-fuzzy-flicker-color.html">0083</a>, <a href="0084-projectors-burn-in-pixels-dim-audio.html">0084</a>)</span></summary>
+    <p>Easiest first: is the monitor alive (power light, its own menu, its self-test with the cable unplugged)? Then reseat or swap the cable. Then try a known-good monitor on this computer, or this monitor on another computer: the side the fault follows is the broken one. If the display's <strong>own menu</strong> looks right, the panel works and the problem is the signal (input source, cable, resolution, Windows settings). If the menu itself shows the fault (a dead pixel, a burned-in ghost, dimness), it's the panel, and no cable swap will move it.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Switch, router, access point, firewall: for each, say what it looks at to decide where traffic goes. Then explain why "works on my subnet, nothing beyond it" points at one of them. <span class="hint">(<a href="0020-network-devices-switch-router-ap.html">lesson 0020</a>, 65 days ago)</span></summary>
+    <p><strong>Switch</strong>: MAC address, within one network. <strong>Access point</strong>: MAC address too; it bridges Wi-Fi onto the wired network and doesn't route. <strong>Router</strong>: IP address, forwarding <em>between</em> networks; it's the default gateway. <strong>Firewall</strong>: its rule list (ports, and on newer ones, applications). Same-subnet traffic only needs the switch, so if that works and nothing beyond does, the way off the subnet is broken: the gateway setting, the router, or a rule on it.</p>
+  </details>
+
+  <h2>Pace check</h2>
+  <div class="callout">
+    <span class="label">A+ Core 1: 59 of 63 videos covered (about 94%)</span>
+    <div class="meter"><span style="width:94%"></span></div>
+    <p>Fully covered so far: the 12 networking videos (objectives 2.1–2.8), the 5 mobile device videos (1.1–1.3), the 4 virtualization and cloud videos (4.1–4.2), 35 hardware videos (3.1–3.8), and this week's 3 troubleshooting videos: Troubleshooting Hardware (5.1), Troubleshooting Storage Devices (5.2) and Troubleshooting Display Issues (5.3). Each of those was long enough to take two lessons, so six lessons this week added three videos.</p>
+    <p><strong>What the calendar needs:</strong> the syllabus puts all new material in weeks 1–17 (Sep 27 – Jan 23), about <strong>3.7 videos a week</strong>. Today ends week 12, so you'd expect about 44. You're at 59: <strong>ahead, by about fifteen videos</strong>, roughly four weeks of buffer. The lead held steady this week (three videos against a pace of 3.7).</p>
+    <p><strong>The trend:</strong> 4 videos remain, the rest of troubleshooting (mobile devices 5.4, networks 5.5, printers 5.6), with 5 weeks before review starts on Jan 24. The syllabus planned troubleshooting for Dec 27 – Jan 23; you started it on Dec 13, two weeks early. At two lessons per video you'd finish new material around the end of December. The February target holds comfortably.</p>
+    <p>Nothing in the plan was changed. Tomorrow's lesson starts Troubleshooting Mobile Devices (5.4). The spare weeks are yours to spend: a lighter holiday week, extra hands-on troubleshooting practice (it's the biggest domain, 28%), or an early start on practice exams. The syllabus still lists choosing a practice-exam source as an open gap to settle before week 18.</p>
+  </div>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">Free CompTIA A+ 220-1201 course</a>. Rewatch the video behind whichever question you missed: Troubleshooting Hardware, Troubleshooting Storage Devices and Troubleshooting Display Issues cover this week; Common Ports, Network Services, DNS Configuration, Network Types, Network Devices and Laptop Hardware cover the review questions. Free.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Missed one and the explanation didn't settle it? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0085, question 7, what does importing a foreign RAID configuration actually do, and how is it different from creating a new array?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0084-projectors-burn-in-pixels-dim-audio.html">← Projector bulbs, burn-in, dead pixels</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
