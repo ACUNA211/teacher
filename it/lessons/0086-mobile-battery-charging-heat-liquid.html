@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Batteries, Charging, Heat, Liquid</title>
+<meta name="description" content="IT lesson 0086: A+ objective 5.4, troubleshooting mobile devices (part 1). Worn and swollen batteries, phones that won't charge, damaged ports, overheating and liquid damage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0086 · A+ Core 1, objective 5.4</p>
+  <h1>Worn and swollen batteries, bad charging, heat and water</h1>
+  <p class="lede">About 10 minutes. The first half of <strong>Troubleshooting Mobile Devices</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Phones, tablets and laptops share one weak spot: the battery and everything that feeds or stresses it. Today covers the <strong>power and physical</strong> problems: a battery that's worn out, one that's swelling, a device that won't charge, one that's too hot, and one that got wet. The win: know which of these are a quick fix, which are a replacement, and which one means <strong>stop using it now</strong>.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>For many users the phone <em>is</em> their sign-in: the authenticator app for MFA lives there. A phone that won't charge or has to go away for repair turns into "I can't sign in" by the next morning. Spotting the fault fast, and planning a temporary sign-in method before the device leaves the user's hands, keeps a hardware problem from becoming an access problem.</p>
+  </div>
+
+  <h2>1. The battery: worn out or swelling?</h2>
+  <p>Lithium-ion batteries are consumables. Every charge cycle wears them a little, so a two-year-old phone simply holds less charge than it did new. That's <strong>poor battery health</strong>, and it's normal aging, not a fault.</p>
+  <ul>
+    <li><strong>Check, don't guess.</strong> iPhone: Settings → Battery → Battery Health shows <strong>Maximum Capacity</strong>, the capacity compared with when it was new.<sup class="cite"><a href="#src-apple-batt">[2]</a></sup> Android phones show battery status under Settings (wording varies by maker). Windows laptops: the <code>powercfg /batteryreport</code> design-vs-full-charge comparison from lesson <a href="0023-laptop-batteries-keyboards-ssd.html">0023</a>.</li>
+    <li><strong>Before replacing, rule out drain.</strong> The battery settings screen lists which apps used the most power. One app (or a bright screen, or weak signal making the radio work hard) can empty a healthy battery fast.</li>
+    <li><strong>Fix:</strong> replace the battery. Most phones have sealed batteries, so that's a service-center or repair-shop job, not a user swap.</li>
+  </ul>
+  <p>A <strong>swollen battery</strong> is different and urgent. A failing lithium-ion cell can produce gas and puff up. The signs are physical: a case that rocks on a table, a back cover bulging, a screen or trackpad lifting at one edge.</p>
+  <div class="callout warn">
+    <span class="label">Swollen battery: safety first</span>
+    <p><strong>Stop using it and stop charging it.</strong> Power it off. Never press it flat, puncture it or try to pry it out yourself; a damaged lithium cell can catch fire. Replace the battery (and often the damaged enclosure) through the maker or a qualified repair shop, and recycle the old one properly.<sup class="cite"><a href="#src-dell-swell">[3]</a></sup></p>
+  </div>
+
+  <h2>2. Won't charge, or charges badly</h2>
+  <p><strong>Improper charging</strong> has a short list of suspects. Work along the power path, swapping in known-good parts, exactly like the monitor-cable-computer split in lesson <a href="0083-no-signal-fuzzy-flicker-color.html">0083</a>:</p>
+  <ol>
+    <li><strong>Charger and cable.</strong> Try a known-good adapter and cable. A low-power adapter may charge a big phone or a USB-C laptop very slowly, or not keep up while it's in use.</li>
+    <li><strong>The port.</strong> Pocket lint packs into charging ports, so the plug never seats fully: it charges only at an angle, or not at all. Look with a flashlight; clean gently with something non-metal.</li>
+    <li><strong>Physically damaged port:</strong> a loose, bent or cracked connector that stays intermittent with every cable. That's a hardware repair (port or board). Wireless charging, if the device has it, is a handy stopgap.</li>
+    <li><strong>Wireless charging:</strong> check alignment on the pad and remove thick or metal cases.</li>
+    <li><strong>Temperature.</strong> Too hot or too cold, a phone pauses charging on purpose (see next).</li>
+  </ol>
+
+  <h2>3. Overheating and liquid damage</h2>
+  <p><strong>Overheating:</strong> heavy use (games, video calls, navigation), charging at the same time, direct sun, a hot car. A phone protects itself: when it's too hot, charging slows or stops, the screen dims and a temperature warning can appear. iPhones show <strong>"Charging On Hold"</strong> until the temperature returns to normal.<sup class="cite"><a href="#src-apple-temp">[4]</a></sup> Fix: unplug, close heavy apps, take it out of the case and the sun, and let it cool on its own. Not the freezer. Overheating that happens with no load is a hardware fault: often the battery.</p>
+  <p><strong>Liquid damage:</strong> water shorts circuits and corrodes contacts, sometimes days later. Even a water-resistant phone isn't waterproof, and liquid damage usually isn't covered by warranty.<sup class="cite"><a href="#src-apple-warranty">[6]</a></sup> If it got wet:</p>
+  <ul>
+    <li>Power it off and <strong>don't charge it</strong> while the port may be wet. iPhones show a <strong>liquid-detected</strong> alert when they sense liquid in the charging port.<sup class="cite"><a href="#src-apple-liquid">[5]</a></sup></li>
+    <li>Dry the outside, then let it <strong>air-dry</strong>, port facing down, in a dry place with some airflow.</li>
+    <li><strong>No rice, no hair dryer, no compressed air, nothing poked in the port.</strong> Apple says rice particles can damage the phone, and heat can damage it too.<sup class="cite"><a href="#src-apple-liquid">[5]</a></sup></li>
+    <li>Many devices have <strong>liquid contact indicators</strong>: small stickers that change color when wet. Repair shops check them.</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Short battery life = check health, then app drain, then replace. Bulging = stop, power off, don't charge, replace. Won't charge = charger → cable → port (lint) → damaged port. Hot = cool it down, don't freeze it. Wet = off, no charging, air-dry, no rice.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <ol>
+    <li>On your phone, open the battery settings. Find the <strong>battery health</strong> (or status) screen and the list of apps using the most battery.</li>
+    <li>Shine a flashlight into the charging port. Any lint? (Don't clean it with a pin or paper clip.)</li>
+    <li>On a Windows laptop, if you didn't in lesson 0023: run <code>powercfg /batteryreport</code> in a terminal and compare <strong>Design capacity</strong> with <strong>Full charge capacity</strong>.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a user says their phone "dies by lunch," but Battery Health shows 96%. Replace the battery? <span class="hint">(then click to check)</span></summary>
+    <p><strong>No, not yet.</strong> 96% is a healthy battery. Look at <strong>which apps</strong> used the most power, screen brightness, and weak signal. Something is draining a good battery.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A user's company phone now rocks when laid flat on a desk, and the screen is lifting slightly at one corner. What do you do?</p>
+    <ul class="choices">
+      <li><button class="choice">Press the screen firmly back into place</button></li>
+      <li><button class="choice" data-correct>Power it off and replace the battery</button></li>
+      <li><button class="choice">Charge it fully to recalibrate the battery</button></li>
+      <li><button class="choice">Update the operating system right away now</button></li>
+    </ul>
+    <div class="explain" hidden>A case that rocks and a lifting screen are signs of a <strong>swollen battery</strong>. It's a safety risk: power off, stop charging, never press or puncture it, and have the battery replaced by a qualified service.<sup class="cite"><a href="#src-dell-swell">[3]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A phone only charges when the cable is held at an angle. A second, known-good cable and charger behave exactly the same way. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A worn battery needing a replacement</button></li>
+      <li><button class="choice">Malware draining power in the background</button></li>
+      <li><button class="choice" data-correct>Lint packed inside the charging port</button></li>
+      <li><button class="choice">A charger with too much wattage</button></li>
+    </ul>
+    <div class="explain" hidden>The fault followed the <strong>phone</strong>, not the cable. Pocket lint packed into the port stops the plug seating fully, so it connects only at an angle. Check with a flashlight and clean gently with something non-metal. If the port is loose or bent instead, it's a port repair.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A phone left on a car dashboard on a summer afternoon is plugged in, but the lock screen says "Charging On Hold." What's going on?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>It's too hot; let it cool down</button></li>
+      <li><button class="choice">The battery has failed; replace it today</button></li>
+      <li><button class="choice">The cable is damaged; swap it now</button></li>
+      <li><button class="choice">The port is wet; dry it out</button></li>
+    </ul>
+    <div class="explain" hidden>Phones pause charging on purpose when the battery is outside its safe temperature range. Move it out of the sun and let it cool (not in a freezer); charging resumes on its own.<sup class="cite"><a href="#src-apple-temp">[4]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user dropped their phone in a sink and pulled it out within seconds. It still turns on. What do you advise?</p>
+    <ul class="choices">
+      <li><button class="choice">Bury it in dry rice overnight</button></li>
+      <li><button class="choice">Heat the port with a hairdryer</button></li>
+      <li><button class="choice">Charge it right away to test</button></li>
+      <li><button class="choice" data-correct>Power off, air-dry, then charge later</button></li>
+    </ul>
+    <div class="explain" hidden>Liquid can short or corrode the device later, and charging with a wet port can damage it. Power off, let it <strong>air-dry</strong> port-down with some airflow, and charge only once it's dry. Apple advises against rice and against heat or compressed air.<sup class="cite"><a href="#src-apple-liquid">[5]</a></sup></div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the first move for poor battery life, a swollen battery, a phone that won't charge, an overheating phone and a wet phone. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Poor battery life</strong>: check battery health, then app drain; replace if worn. <strong>Swollen</strong>: power off, stop charging, don't press or puncture, replace. <strong>Won't charge</strong>: known-good charger and cable, then the port (lint, then damage). <strong>Overheating</strong>: unplug, stop heavy apps, cool it naturally. <strong>Wet</strong>: power off, don't charge, air-dry, no rice.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A user's new monitor works, but all the text looks soft and slightly blurry. What's the first setting you check? <span class="hint">(<a href="0083-no-signal-fuzzy-flicker-color.html">lesson 0083</a>, 3 days ago)</span></summary>
+    <p>The <strong>resolution</strong>: an LCD is sharp only at its <strong>native resolution</strong>. In Settings → Display, pick the one marked "(Recommended)". If text is then too small, change <strong>Scale</strong>, not the resolution.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A desktop powers on and its fans spin, but there's no picture and the speaker plays a repeating beep pattern. What does that tell you, and where do you look next? <span class="hint">(<a href="0079-beeps-blue-screens-black-screens.html">lesson 0079</a>, 7 days ago)</span></summary>
+    <p>The <strong>POST</strong> found a hardware fault before Windows loaded. Beep patterns differ by maker, so look the pattern up in <strong>that motherboard's documentation</strong>. Windows drivers haven't run yet, so they can't be the cause.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A technician has a spare AMD desktop CPU and an old desktop with an Intel motherboard. Can it be installed? <span class="hint">(<a href="0056-motherboard-cpu-compatibility.html">lesson 0056</a>, 30 days ago)</span></summary>
+    <p><strong>No.</strong> Intel and AMD CPUs use different sockets, so an AMD CPU needs a board with an AMD socket. No BIOS update or adapter changes that.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-mobile-devices-220-1201/">Troubleshooting Mobile Devices (220-1201, 5.4)</a>: battery issues, broken screens, improper charging, liquid damage, overheating, digitizer issues, cursor drift and more. Free. Today covered the battery, charging, port, heat and liquid parts; the next lesson covers screens, digitizers and cursor drift.</p>
+    <p id="src-apple-batt">[2] Apple Support, <a href="https://support.apple.com/HT208387">iPhone battery and performance</a>: Battery Health shows Maximum Capacity (capacity relative to when new) and peak performance capability.</p>
+    <p id="src-dell-swell">[3] Dell Support, <a href="https://www.dell.com/support/kbdoc/en-us/000128491/swollen-battery-information-and-guidance">Swollen battery information and guidance</a>: a swollen battery can damage the enclosure and should be replaced as soon as it's detected; don't puncture or try to repair it.</p>
+    <p id="src-apple-temp">[4] Apple Support, <a href="https://support.apple.com/118431">If your iPhone or iPad gets too hot or too cold</a>: when too hot, charging slows or stops, the screen dims and a temperature warning appears; "Charging On Hold" until it returns to normal temperature.</p>
+    <p id="src-apple-liquid">[5] Apple Support, <a href="https://support.apple.com/102643">If you see a liquid-detection alert on your iPhone</a>: don't charge while liquid is detected; let it dry with airflow; don't use heat, compressed air, objects in the port, or a bag of rice.</p>
+    <p id="src-apple-warranty">[6] Apple Support, <a href="https://support.apple.com/109350">Water and other liquid damage to iPhone or iPod isn't covered by warranty</a>: liquid damage is excluded from the limited warranty; liquid contact indicators show exposure.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0086, why does a lithium-ion battery swell, and why is it dangerous to puncture?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0085-week-quiz-2026-12-19.html">← Weekly quiz: Dec 13 – Dec 18</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
