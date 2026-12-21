@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broken Screens, Digitizers, Cursor Drift</title>
+<meta name="description" content="IT lesson 0087: A+ objective 5.4, troubleshooting mobile devices (part 2). Cracked screens, dead or misaligned touch (the digitizer), ghost touches and cursor drift, and touch calibration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0087 · A+ Core 1, objective 5.4</p>
+  <h1>Cracked screens, dead touch and cursor drift</h1>
+  <p class="lede">About 10 minutes. The second half of <strong>Troubleshooting Mobile Devices</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Yesterday was power and physical damage. Today is the part you touch: the <strong>screen</strong> and the <strong>digitizer</strong> layer that senses your finger. The win: from one look at the symptom, tell a <em>display</em> fault from a <em>touch</em> fault, and know when a calibration fixes it and when only a new part will.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>A phone whose touchscreen stops responding can't approve an MFA prompt or type a PIN, even though it powers on fine. Before it goes in for repair, make sure the user has another way to sign in: a second registered method, or a temporary sign-in code their admin can issue. Same lesson as yesterday: plan the access side before the hardware leaves their hands.</p>
+  </div>
+
+  <h2>1. Two layers: what you see and what you touch</h2>
+  <p>A touchscreen is two jobs stacked together. The <strong>display</strong> (LCD or OLED, lessons <a href="0034-display-types.html">0034</a>–<a href="0035-display-attributes.html">0035</a>) makes the picture. The <strong>digitizer</strong> is the touch-sensing layer on top of it that turns your finger (or a pen) into coordinates. On most phones and tablets they're fused into one <strong>screen assembly</strong>, so a repair usually replaces both together.</p>
+  <p>That split is your first diagnostic question:</p>
+  <ul>
+    <li><strong>Picture broken, touch fine</strong> (lines, black patches, flicker, but taps still work) → the <strong>display</strong>.</li>
+    <li><strong>Picture fine, touch broken</strong> (taps ignored, wrong spot, or taps by themselves) → the <strong>digitizer</strong>, or something interfering with it.</li>
+  </ul>
+
+  <h2>2. Broken screens</h2>
+  <p>Cracked glass is the most common phone repair. Even if everything still works, a crack lets in dust and moisture, spreads with time, can cut a finger, and often leaves a <strong>dead zone</strong> where touch stops registering.</p>
+  <ul>
+    <li><strong>Back up first.</strong> A cracked screen that works today may not tomorrow, and a dead digitizer makes it hard to reach the data.</li>
+    <li><strong>Fix:</strong> replace the screen assembly through the maker or a qualified repair shop. A screen protector over a crack is only a stopgap.</li>
+    <li><strong>Workaround if touch is dead but the picture works:</strong> plug in or pair a <strong>mouse and keyboard</strong> (USB-C or Bluetooth), or use voice control, long enough to back up and sign out.</li>
+  </ul>
+
+  <h2>3. Digitizer issues: taps ignored or in the wrong place</h2>
+  <p>Before blaming the hardware, rule out the easy things. Apple's own checklist for a screen that doesn't respond, or responds intermittently, is:<sup class="cite"><a href="#src-apple-screen">[2]</a></sup></p>
+  <ol>
+    <li><strong>Restart</strong> the device (a frozen app or OS can look like dead touch).</li>
+    <li><strong>Clean the screen</strong>: water or debris on the glass confuses touch sensing.</li>
+    <li><strong>Remove the case and screen protector</strong>: a thick, lifted or badly fitted protector blocks or mis-registers touches.</li>
+    <li><strong>Unplug accessories and chargers</strong>. If touch then works, the charger or cable was the problem: try a different one.</li>
+  </ol>
+  <p>Still wrong after all four, especially after a drop? The digitizer is damaged: replace the screen assembly.</p>
+
+  <h2>4. Cursor drift, ghost touches and calibration</h2>
+  <p><strong>Cursor drift</strong> is the pointer (or the touch point) moving or tapping when nobody is touching it. On a touchscreen this shows up as <strong>ghost touches</strong>: apps opening and keys typing by themselves. It's more common on older screens and with noisy chargers.<sup class="cite"><a href="#src-utp">[3]</a></sup></p>
+  <ul>
+    <li><strong>Touchscreen ghost touches:</strong> the same four steps as above (clean, protector, unplug the charger, restart). If it continues, it's the digitizer.</li>
+    <li><strong>Touches land in the wrong spot</strong> (always a little left, or worse near the edges): <strong>calibrate</strong>. In Windows, search <code>Calibrate</code> → <em>Calibrate the screen for pen or touch input</em> → <strong>Tablet PC Settings</strong> → Display tab → <strong>Calibrate</strong>, then tap the crosshairs it shows. <strong>Reset</strong> on the same tab clears a bad calibration.<sup class="cite"><a href="#src-dell-cal">[4]</a></sup> Most phones calibrate themselves; a restart is their version.</li>
+    <li><strong>Laptop pointer drifting:</strong> on a touchpad, check for dirt, moisture or a palm resting on it, and update the touchpad driver. On a <strong>pointing stick</strong> (the small nub in the middle of some keyboards), drift is a classic symptom; it usually re-centers if you leave it untouched for a few seconds, and keeps drifting if it's faulty.<sup class="cite"><a href="#src-utp">[3]</a></sup> Workaround: an external mouse, and turn the built-in device off.</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Picture bad = display. Touch bad = digitizer. Cracked = back up, replace the assembly. Ignored or ghost taps = restart, clean, remove protector, unplug charger, then replace. Taps in the wrong spot = calibrate. Drifting pointer on a laptop = clean, driver, then external mouse.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <ol>
+    <li><strong>Windows touchscreen PC</strong>: search <code>Calibrate</code> and open <em>Calibrate the screen for pen or touch input</em>. Find the Calibrate and Reset buttons (you don't need to run it). On a PC without touch, this tool may not appear at all.</li>
+    <li><strong>Android</strong>: if Developer options are on, turn on <strong>Show taps</strong> or <strong>Pointer location</strong>. Every touch is now drawn on screen: exactly how a tech proves ghost touches or a dead zone. Turn it off again after.</li>
+    <li><strong>Any phone</strong>: find where you'd turn on voice control, your way in if the touchscreen ever dies.</li>
+  </ol>
+  <details class="recall">
+    <summary>Before checking: a phone's picture is perfect, but taps in the bottom third of the screen do nothing since it was dropped. Display or digitizer? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Digitizer.</strong> The picture is fine, so the display works; the touch layer has a dead zone. Restart and remove the protector to be sure, then back up (mouse or voice control if needed) and replace the screen assembly.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A user's phone screen has a crack across one corner. The picture and touch still work perfectly. What do you advise?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Back up now, then replace the screen</button></li>
+      <li><button class="choice">Ignore it while the touch still works</button></li>
+      <li><button class="choice">Recalibrate the touchscreen in its display settings</button></li>
+      <li><button class="choice">Reset the phone to its factory defaults</button></li>
+    </ul>
+    <div class="explain" hidden>A crack lets in dust and moisture, spreads, and can kill touch in part of the screen at any time. <strong>Back up first</strong>, then replace the screen assembly. Calibration fixes misplaced touches, not broken glass.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a drop, a tablet's picture looks perfect but no taps register anywhere. A restart and removing the case didn't help. Most likely faulty part?</p>
+    <ul class="choices">
+      <li><button class="choice">The LCD backlight has failed</button></li>
+      <li><button class="choice" data-correct>The touch digitizer is damaged</button></li>
+      <li><button class="choice">The battery is badly swollen</button></li>
+      <li><button class="choice">The graphics driver is outdated</button></li>
+    </ul>
+    <div class="explain" hidden>Picture fine, touch broken: that's the <strong>digitizer</strong>, the touch layer over the display. On most tablets and phones it's part of the screen assembly, so that's the replacement. A failed backlight would make the picture dark, not the touch dead.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">On a Windows touchscreen laptop, every tap lands about a centimeter to the left of the user's finger. Touch otherwise works. What do you try first?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the whole display assembly right away</button></li>
+      <li><button class="choice">Update the BIOS to the latest version</button></li>
+      <li><button class="choice">Lower the display resolution in Windows Settings</button></li>
+      <li><button class="choice" data-correct>Calibrate the touch in Tablet PC Settings</button></li>
+    </ul>
+    <div class="explain" hidden>Touch works but lands in the wrong place: a <strong>calibration</strong> problem. Search "Calibrate" → <em>Calibrate the screen for pen or touch input</em> → Tablet PC Settings → Calibrate (or Reset to clear a bad one).<sup class="cite"><a href="#src-dell-cal">[4]</a></sup> Replace hardware only if calibration doesn't fix it.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A tablet opens apps and types letters by itself, but only while it's plugged into a cheap travel charger. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A failing touch digitizer layer</button></li>
+      <li><button class="choice">Malware tapping the screen remotely</button></li>
+      <li><button class="choice" data-correct>A faulty or low-quality charger</button></li>
+      <li><button class="choice">An outdated operating system version</button></li>
+    </ul>
+    <div class="explain" hidden>The ghost touches follow the <strong>charger</strong>: they stop when it's unplugged. A faulty charger can make a touchscreen misbehave, which is why Apple's checklist says to unplug accessories and try a different charger.<sup class="cite"><a href="#src-apple-screen">[2]</a></sup> A failing digitizer would misbehave on battery too.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <details class="recall">
+    <summary>From memory: the whole of objective 5.4 in one breath. Battery, swelling, charging, heat, liquid, cracked screen, dead touch, wrong-spot touch, drift. <span class="hint">(then click to check)</span></summary>
+    <p><strong>Poor battery</strong>: health, app drain, replace. <strong>Swollen</strong>: power off, don't charge, replace. <strong>Won't charge</strong>: charger → cable → port. <strong>Hot</strong>: cool naturally. <strong>Wet</strong>: off, air-dry, no rice. <strong>Cracked</strong>: back up, replace assembly. <strong>Dead or ghost touch</strong>: restart, clean, protector, unplug charger, then digitizer. <strong>Wrong spot</strong>: calibrate. <strong>Laptop drift</strong>: clean, driver, external mouse.</p>
+  </details>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A conference-room projector shows a picture for about twenty minutes, then shuts itself off and a temperature light comes on. Cause and fix? <span class="hint">(<a href="0084-projectors-burn-in-pixels-dim-audio.html">lesson 0084</a>, 3 days ago)</span></summary>
+    <p><strong>Overheating.</strong> The projector protects its lamp by shutting down. Clear the vents, clean or replace the <strong>air filter</strong>, and check the <strong>fan</strong> is spinning.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A desktop shows no lights and no fans when you press the power button. List your first checks, in order. <span class="hint">(<a href="0080-no-power-sluggish-overheating.html">lesson 0080</a>, 7 days ago)</span></summary>
+    <p>Work from the outside in: the <strong>outlet</strong> (test with a known-good device; is the power strip on?), the <strong>cable</strong>, the <strong>PSU's own switch</strong> (and voltage switch on old supplies), then inside with a <strong>power supply tester</strong> or a known-good PSU, and the front-panel button cable.</p>
+  </details>
+
+  <details class="recall">
+    <summary>After a new inkjet cartridge, printouts show text that looks doubled and colors slightly offset, but no missing lines. Clean or calibrate? <span class="hint">(<a href="0073-inkjet-printer-maintenance.html">lesson 0073</a>, 14 days ago)</span></summary>
+    <p><strong>Calibrate</strong> (alignment). Doubled text and offset colors mean drops land in the wrong place. Missing lines or gaps would point to a nozzle check and <strong>cleaning</strong> instead.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-mobile-devices-220-1201/">Troubleshooting Mobile Devices (220-1201, 5.4)</a>: battery issues, broken screens, improper charging, liquid damage, overheating, digitizer issues, cursor drift and more. Free. You've now covered the whole video; watch it end to end as review. Next in the course: <em>Troubleshooting Networks</em> (5.5).</p>
+    <p id="src-apple-screen">[2] Apple Support, <a href="https://support.apple.com/102567">If the screen isn't working on your iPhone or iPad</a>: restart; make sure the screen is clean and free of debris or water; remove cases and screen protectors; disconnect accessories and try a different cable or charger; otherwise set up service.</p>
+    <p id="src-utp">[3] Union Test Prep, <a href="https://uniontestprep.com/comptia-a-core-series-exam/study-guide/220-1201-hardware-and-network-troubleshooting/pages/2">220-1201 Hardware and Network Troubleshooting study guide</a>: digitizer recalibration and the mouse-and-keyboard workaround; cursor drift as random movement with no input, common on older screens and with faulty pointing sticks.</p>
+    <p id="src-dell-cal">[4] Dell Support, <a href="https://www.dell.com/support/kbdoc/en-us/000123813">How to calibrate the touchscreen in Windows 11 and Windows 10</a>: Tablet PC Settings → Display → Calibrate, choose pen or touch, tap the points; check touch drivers if the option is missing.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0087, how does a capacitive touchscreen sense my finger, and why does water on the glass confuse it?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0086-mobile-battery-charging-heat-liquid.html">← Worn and swollen batteries, bad charging, heat and water</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
