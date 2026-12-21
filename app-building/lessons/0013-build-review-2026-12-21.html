@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unique and Sorted</title>
+<meta name="description" content="App building lesson 0013, build review for 2026-12-21: how two-player-bg-finder builds the Designer, Mechanic and Publisher dropdown lists in one line. flatMap, Set, spread into an array, and sort with localeCompare, compared to C# LINQ's SelectMany, Distinct and OrderBy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-app">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>App building</span>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+<main>
+  <p class="kicker">App building · Lesson 0013 · Build review, week of 2026-12-14</p>
+  <h1>Unique and sorted: <code>flatMap</code>, <code>Set</code> and <code>sort</code> in the dropdowns</h1>
+  <p class="lede">About 10 minutes. By the end you can read the one line that builds every tag dropdown, say what each of its four steps does, and explain why <code>.sort()</code> on its own would quietly put some names in the wrong place.</p>
+
+  <div class="callout">
+    <span class="label">New activity in other repos</span>
+    <p>New activity in <strong>Deal-Finder</strong> and <strong>MobileBaseBall</strong>. Want them registered for Monday reviews? Tell your teacher. (Neither is in <code>REPOS.md</code>, so this review didn't read them.)</p>
+  </div>
+
+  <div class="callout">
+    <span class="label">What got built this week</span>
+    <p>Nothing new in <a href="https://github.com/ACUNA211/two-player-bg-finder">two-player-bg-finder</a>. The last commit is still <a href="https://github.com/ACUNA211/two-player-bg-finder/commit/3a77ac7">3a77ac7</a> (2026-09-26), so we read existing code again. Today: where the options in the <strong>Designer</strong>, <strong>Publisher</strong> and <strong>More mechanics</strong> dropdowns come from. It's one dense line, and it's the JavaScript version of a LINQ chain you'd write in C# without thinking.</p>
+  </div>
+
+  <h2>1. The code</h2>
+  <p>From <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/GamesBrowser.tsx#L35-L39"><code>web/src/GamesBrowser.tsx</code> lines 35–39</a>:</p>
+<pre><code>const tagOptions = useMemo(() =&gt; {
+  const out = {} as Record&lt;TagKey, string[]&gt;;
+  for (const { key } of TAG_FIELDS)
+    out[key] = <span class="hl">[...new Set(games.flatMap((g) =&gt; g[key]))].sort((a, b) =&gt; a.localeCompare(b))</span>;
+  return out;
+}, [games]);</code></pre>
+  <p>(Line 37 is one long line in the repo; I've wrapped it after the <code>for</code>.) Context you already have: <code>TAG_FIELDS</code> is lesson 0011's <code>as const</code> list of six keys (<code>categories</code>, <code>mechanics</code>, <code>designers</code>, <code>publishers</code>, <code>artists</code>, <code>families</code>). <code>for (const { key } of TAG_FIELDS)</code> is C#'s <code>foreach</code>, with lesson 0004's destructuring pulling out just <code>key</code>. <code>{} as Record&lt;…&gt;</code> starts with an empty object and tells TypeScript "this will hold a list for every key" (a promise, like lesson 0001's types: nothing checks it at run time). <code>useMemo(…, [games])</code> is lesson 0002's cache.</p>
+  <p>Each game has a list per key, for example <code>mechanics: ["Dice Rolling", "Hand Management"]</code>. The highlighted expression turns 3,638 games into one clean dropdown list. Read it inside out, in four steps.</p>
+
+  <h2>2. Four steps, inside out</h2>
+<pre><code>games.flatMap((g) =&gt; g.mechanics)   // ① every game's list, joined: 21,442 strings
+new Set(…)                           // ② duplicates dropped: 193 left
+[...…]                               // ③ back into an array
+.sort((a, b) =&gt; a.localeCompare(b))  // ④ alphabetical, the human way</code></pre>
+  <p><strong>① <code>flatMap</code>.</strong> MDN: it is "identical to a <code>map()</code> followed by a <code>flat()</code> of depth 1".<sup class="cite"><a href="#src-fm">[2]</a></sup> <code>map</code> alone would give a list of lists (<code>string[][]</code>), one per game; <code>flatMap</code> joins them into a single <code>string[]</code>. <strong>C#:</strong> this is exactly <code>SelectMany</code>.</p>
+  <p><strong>② <code>new Set(…)</code>.</strong> A <code>Set</code> is a collection where "a value in the set may only occur once", and iterating it visits values "in insertion order".<sup class="cite"><a href="#src-set">[3]</a></sup> So passing the 21,442 strings in keeps the first copy of each, in the order first seen. <strong>C#:</strong> <code>new HashSet&lt;string&gt;(…)</code>, or <code>.Distinct()</code>.</p>
+  <p><strong>③ <code>[...set]</code>.</strong> Lesson 0003's spread, but pouring into an <em>array</em> instead of an object: "make a new array with everything in the set". It's needed because a <code>Set</code> is not an array and has no <code>.sort</code>. <strong>C#:</strong> <code>.ToList()</code>.</p>
+  <p><strong>④ <code>.sort(compare)</code>.</strong> MDN: <code>sort()</code> "sorts the elements of an array in place and returns the reference to the same array".<sup class="cite"><a href="#src-sort">[1]</a></sup> The function you pass decides each pair: "a negative value indicates that <code>a</code> should come before <code>b</code>", positive means after, <code>0</code> means equal.<sup class="cite"><a href="#src-sort">[1]</a></sup> That's the same contract as C#'s <code>IComparer&lt;T&gt;.Compare</code> or <code>List.Sort(Comparison&lt;T&gt;)</code>. <code>a.localeCompare(b)</code> returns exactly such a number, using language-aware ordering.<sup class="cite"><a href="#src-lc">[4]</a></sup></p>
+
+  <h2>3. Why not just <code>.sort()</code>?</h2>
+  <p>Here is the trap, and the reason this line was written with a compare function. MDN: "The default sort order is ascending, built upon converting the elements into strings, then comparing their sequences of UTF-16 code unit values."<sup class="cite"><a href="#src-sort">[1]</a></sup> That's raw character codes, not alphabet order. I ran these in Node:</p>
+<pre><code>["Zombies", "apple", "Éclair", "banana"].sort()
+// [ 'Zombies', 'apple', 'banana', 'Éclair' ]    capitals first, accents last
+["Zombies", "apple", "Éclair", "banana"].sort((a, b) =&gt; a.localeCompare(b))
+// [ 'apple', 'banana', 'Éclair', 'Zombies' ]    what a person expects
+
+[10, 9, 1, 100].sort()
+// [ 1, 10, 100, 9 ]    numbers are turned into strings first!
+[10, 9, 1, 100].sort((a, b) =&gt; a - b)
+// [ 1, 9, 10, 100 ]</code></pre>
+  <p><strong>This is where C# habits mislead you.</strong> In C#, <code>OrderBy(s =&gt; s)</code> on strings is culture-aware by default, and sorting an <code>int[]</code> sorts numbers as numbers. In JavaScript, plain <code>.sort()</code> does neither. Rule of thumb: <em>always pass a compare function</em>: <code>localeCompare</code> for text, <code>a - b</code> for numbers.</p>
+  <p><strong>Why it matters in this app.</strong> I counted on the real <code>games.json</code>. For Mechanics and Categories, plain <code>.sort()</code> happens to give the same order (every name starts with a plain capital letter). For Designers, 5 names start with an accented capital letter; with plain <code>.sort()</code> the first of them drops from position 196 to 2,273 of 2,281, behind every Z, shifting about 2,100 names on the way. And <code>npm test</code> still passes, 23 of 23: the tests never check the order of a dropdown. A bug that compiles, passes tests, and only shows up for some names is exactly the kind you want to recognize on sight.</p>
+
+  <div class="callout">
+    <span class="label">The big idea</span>
+    <p><code>[...new Set(list.flatMap(f))].sort((a, b) =&gt; a.localeCompare(b))</code> is JavaScript's <code>SelectMany → Distinct → ToList → OrderBy</code>. Read it inside out. And never trust a bare <code>.sort()</code>: it compares character codes of strings, even for numbers.</p>
+  </div>
+
+  <h2>Practice</h2>
+  <section class="quiz">
+    <p class="q">What does <code>[...new Set(["b", "a", "b"])]</code> give?</p>
+    <ul class="choices">
+      <li><button class="choice">["a", "b"], sorted for you</button></li>
+      <li><button class="choice" data-correct>["b", "a"], in first-seen order</button></li>
+      <li><button class="choice">["b", "a", "b"], nothing dropped</button></li>
+      <li><button class="choice">A Set object, not array</button></li>
+    </ul>
+    <div class="explain" hidden>A <code>Set</code> keeps one copy of each value, in insertion order: <code>"b"</code> was seen first, then <code>"a"</code>; the second <code>"b"</code> is ignored. A <code>Set</code> never sorts. The outer <code>[... ]</code> makes it an array again. That's why line 37 needs step ④.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An AI "tidies" line 37 by deleting the <code>[...</code> and <code>]</code>, leaving <code>new Set(…).sort(…)</code>. What does <code>npx tsc --noEmit</code> say?</p>
+    <ul class="choices">
+      <li><button class="choice">Nothing; Sets sort just like arrays</button></li>
+      <li><button class="choice">Nothing, but the list is unsorted</button></li>
+      <li><button class="choice">Error: Set cannot hold any strings</button></li>
+      <li><button class="choice" data-correct>Error: sort doesn't exist on Set</button></li>
+    </ul>
+    <div class="explain" hidden>I ran it: <em>error TS2339: Property 'sort' does not exist on type 'Set&lt;string&gt;'.</em> A <code>Set</code> has no <code>sort</code> method, so the spread into an array is not decoration; it's what makes step ④ possible. TypeScript catches it before the browser ever sees it.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Someone removes <code>new Set</code> (keeping <code>games.flatMap(…)</code> and the sort). It compiles and all 23 tests pass. What do you see in the real app's More mechanics list?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Hand Management listed over a thousand times</button></li>
+      <li><button class="choice">The same list, just in random order</button></li>
+      <li><button class="choice">An empty list with no options showing</button></li>
+      <li><button class="choice">A red error page instead of filters</button></li>
+    </ul>
+    <div class="explain" hidden>Without the <code>Set</code>, nothing removes duplicates: all 21,442 strings stay, sorted, so "Hand Management" appears 1,242 times in a row. Each one is rendered with <code>key={o}</code>, so React also warns about duplicate keys (lesson 0007). Tests pass because no two test games share a mechanic.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">What does <code>[3, 20, 100].sort()</code> return in JavaScript?</p>
+    <ul class="choices">
+      <li><button class="choice">[3, 20, 100], left already in order</button></li>
+      <li><button class="choice">[100, 20, 3], largest number first</button></li>
+      <li><button class="choice" data-correct>[100, 20, 3], compared as strings</button></li>
+      <li><button class="choice">A TypeError: numbers need a compare</button></li>
+    </ul>
+    <div class="explain" hidden>Default <code>sort()</code> turns each number into a string and compares character codes: <code>"1"</code> comes before <code>"2"</code> before <code>"3"</code>, so <code>"100"</code>, <code>"20"</code>, <code>"3"</code>. It looks like "largest first" here only by accident. Fix: <code>.sort((a, b) =&gt; a - b)</code>.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Try it in your copy (5 minutes)</h2>
+  <ol>
+    <li>In your local <code>two-player-bg-finder</code>, <code>cd web</code> and <code>git pull</code>. Open <code>src/GamesBrowser.tsx</code> and find line 37. Point at each of the four steps.</li>
+    <li><strong>Predict</strong>, then run: <code>node -e 'console.log(["b","B","a","A"].sort())'</code>. Then the same with <code>.sort((x, y) =&gt; x.localeCompare(y))</code>.</li>
+    <li>On line 37, change <code>flatMap</code> to <code>map</code>. Predict what <code>npx tsc --noEmit</code> complains about, then run it and read the first error.</li>
+    <li>Undo with <code>git checkout src</code> and run <code>npm test</code> to confirm all 23 still pass.</li>
+  </ol>
+  <details class="recall">
+    <summary>What should you see? <span class="hint">(after trying it)</span></summary>
+    <p>Step 2: plain <code>.sort()</code> gives <code>[ 'A', 'B', 'a', 'b' ]</code> (all capitals come before all lowercase in character codes); with <code>localeCompare</code> you get <code>[ 'a', 'A', 'b', 'B' ]</code>, letters together. Step 3: <em>error TS2322: Type 'string[][]' is not assignable to type 'string[]'</em>, because <code>map</code> gives one list per game instead of one flat list (there's also a <em>Property 'localeCompare' does not exist on type 'string[]'</em>, since each item is now a list). I ran steps 3 and 4 in this week's automated session; tell your teacher if you see something different.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Spaced review from lesson 0002: <code>filtered</code> uses <code>useMemo(…, [games, filters])</code>, but <code>tagOptions</code> uses only <code>[games]</code>. Why is that right? <span class="hint">(answer, then click)</span></summary>
+    <p>The dependency array lists what the result is computed from. The dropdown options are every value across <em>all</em> games; ticking a filter doesn't change them, so recomputing on every filter change would sort thousands of strings for nothing. <code>filtered</code> really does depend on <code>filters</code>, so it lists both.</p>
+  </details>
+
+  <div class="callout source" id="src-sort">
+    <span class="label">Primary source: read next</span>
+    <p>[1] MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort">Array.prototype.sort()</a>. Read the Description and "Sorting non-ASCII characters". About 10 minutes.</p>
+    <p id="src-fm">[2] MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap">Array.prototype.flatMap()</a>.</p>
+    <p id="src-set">[3] MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set">Set</a>.</p>
+    <p id="src-lc">[4] MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare">String.prototype.localeCompare()</a>. Quotes checked against MDN's source (the mdn/content repo). Compiler and test messages and the counts are from running <code>tsc</code>, <code>vitest</code> and Node on the repo at <code>3a77ac7</code>, where the code is quoted from.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In app lesson 0013, how would I sort the games table by year, newest first, with missing years last?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0012-build-review-2026-12-14.html">← 0012 Maybe it's there</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next build review: next Monday →</span>
+</nav>
+</body>
+</html>

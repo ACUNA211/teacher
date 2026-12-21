@@ -520,6 +520,11 @@ window.HUB = {
       track: "app", num: "0012", date: "2026-12-14", covers: 0,
       title: "Build review: maybe it's there (?. and ...rest in the filter count)",
       path: "app-building/lessons/0012-build-review-2026-12-14.html"
+    },
+    {
+      track: "app", num: "0013", date: "2026-12-21", covers: 0,
+      title: "Build review: unique and sorted (flatMap, Set and sort in the dropdowns)",
+      path: "app-building/lessons/0013-build-review-2026-12-21.html"
     }
   ]
 };
