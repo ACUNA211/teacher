@@ -317,6 +317,21 @@
   </div>
   <p>PoE switch = <strong>endspan</strong> (powers many ports). PoE injector = <strong>midspan</strong> (one device, from a non-PoE switch).</p>
 
+  <h2>Troubleshooting networks (objective 5.5)</h2>
+  <p><strong>The ladder</strong>: link → address (<code>ipconfig</code>) → ping gateway → ping a public IP → ping a name. The first rung that fails is where to look.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Symptom</th><th>Usual causes</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>No connectivity</td><td>No link: cable, port, switch, Wi-Fi not joined, adapter disabled, airplane mode</td><td>Check link light / Wi-Fi status; known-good cable and port</td></tr>
+      <tr><td>Limited connectivity ("No internet")</td><td>APIPA <code>169.254.x.x</code> (DHCP not reached); gateway or DNS problem</td><td>One device: <code>ipconfig /release</code>, <code>/renew</code>, rejoin. Many: DHCP server or full scope</td></tr>
+      <tr><td>Intermittent wireless</td><td>Weak signal (distance, walls), interference, busy channel, old driver, adapter power saving</td><td>Move closer as a test; relocate or add an access point; change channel or band; update driver</td></tr>
+      <tr><td>Slow speeds (wireless)</td><td>Distance, older Wi-Fi standard, crowded channel</td><td>Compare with wired; improve coverage; newer standard</td></tr>
+      <tr><td>Slow speeds (wired)</td><td>Network overloaded; link negotiated at 100 Mbps (damaged cable, gigabit needs all 4 pairs)</td><td>Check <code>LinkSpeed</code>; known-good cable; everyone slow = the uplink or internet</td></tr>
+    </tbody>
+  </table>
+  </div>
+
   <h2>Commands (Windows)</h2>
   <div class="table-wrap">
   <table>
@@ -337,6 +352,7 @@
       <tr><td><code>Resolve-DnsName name -Type A|AAAA|CNAME|MX|TXT</code></td><td>PowerShell: ask DNS for one record type (<code>nslookup -type=mx name</code> also works)</td></tr>
       <tr><td><code>Get-VpnConnection</code></td><td>PowerShell: built-in VPN profiles with <code>TunnelType</code>, <code>SplitTunneling</code>, <code>ConnectionStatus</code>; add <code>-AllUserConnection</code> for device-wide ones</td></tr>
       <tr><td><code>netsh wlan show networks mode=bssid</code></td><td>Built-in Wi-Fi analyzer: every visible access point radio (BSSID) with signal %, radio type, band and channel</td></tr>
+      <tr><td><code>Get-NetAdapter | Select-Object Name, Status, LinkSpeed</code></td><td>PowerShell: each adapter's status and negotiated speed (100 Mbps on a gigabit switch = suspect the cable)</td></tr>
       <tr><td><code>Get-NetNeighbor -AddressFamily IPv4</code></td><td>PowerShell: the ARP cache, IP → MAC (<code>LinkLayerAddress</code>); find the default gateway's MAC. <code>arp -a</code> also works</td></tr>
     </tbody>
   </table>

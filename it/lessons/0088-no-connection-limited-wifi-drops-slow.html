@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Connection, Wi-Fi Drops, Slow Network</title>
+<meta name="description" content="IT lesson 0088: A+ objective 5.5, troubleshooting networks (part 1). No connectivity, limited connectivity and APIPA, intermittent wireless, and slow network speeds, using a step-by-step connectivity ladder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/network-settings.html">Network cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0088 · A+ Core 1, objective 5.5</p>
+  <h1>No connection, limited connection, Wi-Fi drops and slow speeds</h1>
+  <p class="lede">About 10 minutes. The first half of <strong>Troubleshooting Networks</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Back to the domain you started with in lesson <a href="0001-four-ip-settings.html">0001</a>, now as a troubleshooter. The win: one short <strong>ladder</strong> of checks that tells you <em>where</em> a connection breaks, plus the usual fixes for Wi-Fi that keeps dropping and a network that's just slow.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>Many "I can't sign in" or "Outlook says disconnected" tickets aren't account problems at all. If the device has no route to the internet, it can't reach the cloud sign-in service, so no password reset will help. Two minutes on the ladder below tells you whether to look at the account or at the network.</p>
+  </div>
+
+  <h2>1. The connectivity ladder</h2>
+  <p>Work from the device outward. Each rung that passes rules out everything below it. The first rung that fails is where you look.</p>
+  <ol>
+    <li><strong>Link</strong>: is the cable in and the port light on, or does the Wi-Fi icon say it's connected? No link = cable, port, switch, or Wi-Fi not joined.</li>
+    <li><strong>Address</strong>: run <code>ipconfig</code>. A normal address and a default gateway? Or <code>169.254.x.x</code> with a blank gateway (APIPA, lesson <a href="0001-four-ip-settings.html">0001</a>)?</li>
+    <li><strong>Gateway</strong>: <code>ping</code> the default gateway. Fails = problem on the local network.</li>
+    <li><strong>Outside by IP</strong>: ping a known public IP address. Fails = the router or the internet connection.</li>
+    <li><strong>Outside by name</strong>: ping a website name. The IP worked but the name fails = <strong>DNS</strong>.</li>
+  </ol>
+  <p class="sidenote">These are the same tools from lesson <a href="0019-network-tools.html">0019</a>. Some servers and firewalls block ping on purpose, so one failed ping to an outside host isn't proof by itself; try a second one.</p>
+
+  <h2>2. No connectivity vs. limited connectivity</h2>
+  <ul>
+    <li><strong>No connectivity</strong>: nothing works at all, not even the local network. Start at rung 1: cable, port light, Wi-Fi joined, adapter not disabled (or airplane mode on).</li>
+    <li><strong>Limited connectivity</strong>: Windows shows a warning like <em>No internet</em> on the network icon. The device is connected to <em>something</em> but can't get further.<sup class="cite"><a href="#src-utp">[2]</a></sup> The classic cause is an <strong>APIPA</strong> address: DHCP never answered, so Windows gave itself a <code>169.254.x.x</code> address that can only talk to other devices on the same link.<sup class="cite"><a href="#src-ms-dhcp">[3]</a></sup></li>
+  </ul>
+  <p>With APIPA: if only <em>this</em> device has it, try <code>ipconfig /release</code> then <code>ipconfig /renew</code>, check the cable or rejoin the Wi-Fi.<sup class="cite"><a href="#src-ms-dhcp">[3]</a></sup> If <em>many</em> devices have it, look at the DHCP server or a full scope (lesson <a href="0014-dhcp-scopes-leases.html">0014</a>).</p>
+
+  <h2>3. Intermittent wireless connectivity</h2>
+  <p>Wi-Fi that works, then drops, then comes back. The usual suspects:<sup class="cite"><a href="#src-utp">[2]</a></sup></p>
+  <ul>
+    <li><strong>Weak signal</strong>: too far from the access point, or walls and metal in the way. Check the signal; move closer as a test. Fix: move the access point somewhere more central, or add another one.</li>
+    <li><strong>Interference and busy channels</strong>: neighbors on the same channel, or devices like microwaves on 2.4 GHz. Fix: a different channel, or the 5 or 6 GHz band (lesson <a href="0006-wifi-bands-channels.html">0006</a>). Interference gets its own look next lesson.</li>
+    <li><strong>The device itself</strong>: an old Wi-Fi driver, or adapter power saving that turns the radio down. Update the driver; test with a different device in the same spot.</li>
+  </ul>
+
+  <h2>4. Slow network speeds</h2>
+  <p>It connects, but everything crawls. First measure it (a speed test, or copy a large file) and compare: wired vs. Wi-Fi, this device vs. its neighbor.</p>
+  <ul>
+    <li><strong>Wireless</strong>: distance from the access point is a common cause, plus an older Wi-Fi standard on the device or the access point (lesson <a href="0007-wifi-standards.html">0007</a>), and a crowded channel.</li>
+    <li><strong>Wired</strong>: usually the network is <strong>overloaded</strong> (many users or a big transfer at once).<sup class="cite"><a href="#src-utp">[2]</a></sup> Also check the <strong>link speed</strong>: a PC showing 100 Mbps on a gigabit switch often has a damaged cable, because gigabit needs all four wire pairs (lesson <a href="0037-network-cables-twisted-pair.html">0037</a>). Swap in a known-good cable.</li>
+    <li><strong>Everyone is slow at once</strong>: it's not the device. Look at the internet connection or the network equipment.</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Link, address, gateway, IP, name.</strong> No link = cable or Wi-Fi. 169.254 = DHCP. Gateway fails = local network. Name fails but IP works = DNS. <strong>Drops</strong> = signal, channel, driver. <strong>Slow</strong> = distance, overload, link speed. One device or everyone?</p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>On a Windows PC, open a terminal and climb the ladder:</p>
+<pre><code>ipconfig
+ping &lt;your default gateway&gt;
+ping 1.1.1.1
+ping example.com
+Get-NetAdapter | Select-Object Name, Status, LinkSpeed
+netsh wlan show interfaces</code></pre>
+  <p class="sidenote">The last two lines are your speed clues: <code>LinkSpeed</code> shows what each adapter negotiated (look for 1 Gbps on a wired desktop), and on Wi-Fi, <code>netsh wlan show interfaces</code> shows <strong>Signal</strong> (%) and the receive and transmit rates. Walk away from the access point and run it again to watch the signal drop.</p>
+  <details class="recall">
+    <summary>Before checking: <code>ping 1.1.1.1</code> replies, but <code>ping example.com</code> says it could not find the host. Which rung failed, and what do you look at? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Outside by name, so DNS.</strong> The internet path works (the IP replied), so the cable, address and gateway are fine. Check the DNS server setting in <code>ipconfig /all</code>, and the DNS server itself.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A user's laptop shows "No internet" on Wi-Fi. <code>ipconfig</code> shows <code>169.254.10.20</code> and no default gateway. Other laptops on the same Wi-Fi work fine. What do you try first?</p>
+    <ul class="choices">
+      <li><button class="choice">Reset the user's password in Entra</button></li>
+      <li><button class="choice" data-correct>Release and renew the DHCP lease</button></li>
+      <li><button class="choice">Replace the laptop's wireless network adapter</button></li>
+      <li><button class="choice">Change the DNS server to public</button></li>
+    </ul>
+    <div class="explain" hidden>A <code>169.254</code> address is <strong>APIPA</strong>: DHCP never answered this device. Others are fine, so the server works; start on this laptop with <code>ipconfig /release</code> and <code>/renew</code> (or forget and rejoin the network).<sup class="cite"><a href="#src-ms-dhcp">[3]</a></sup> A password has nothing to do with getting an address, and DNS doesn't matter until the device has a real one.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A PC can ping its default gateway and a public IP address, but pinging any website name fails. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>A DNS resolution problem</button></li>
+      <li><button class="choice">A bad network cable</button></li>
+      <li><button class="choice">An exhausted DHCP scope</button></li>
+      <li><button class="choice">A wrong default gateway</button></li>
+    </ul>
+    <div class="explain" hidden>Every rung up to "outside by IP" passed, so the cable, address and gateway work. Only <strong>names</strong> fail: that's DNS turning names into IP addresses. Check the DNS server in <code>ipconfig /all</code>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Laptops in the far meeting room keep dropping off Wi-Fi. There the signal reads about 30%; next to the access point it's fine. Best fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall the operating system from scratch</button></li>
+      <li><button class="choice">Reset each user's account password today</button></li>
+      <li><button class="choice" data-correct>Improve coverage with another access point</button></li>
+      <li><button class="choice">Switch the laptops to static addressing</button></li>
+    </ul>
+    <div class="explain" hidden>The drops follow <strong>distance</strong>: a weak signal far from the access point. Fix the coverage: move the access point somewhere more central, or add another one near that room.<sup class="cite"><a href="#src-utp">[2]</a></sup> Software and addressing changes don't make a radio signal stronger.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A wired desktop downloads much slower than its neighbors. <code>Get-NetAdapter</code> shows a link speed of 100 Mbps on a gigabit switch. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">An exhausted pool of DHCP addresses</button></li>
+      <li><button class="choice">A wrong DNS server in settings</button></li>
+      <li><button class="choice">Too many browser tabs left open</button></li>
+      <li><button class="choice" data-correct>A damaged or poorly wired cable</button></li>
+    </ul>
+    <div class="explain" hidden>Gigabit Ethernet needs all four wire pairs; 100 Mbps gets by on two. A damaged pair or bad termination often makes the link fall back to <strong>100 Mbps</strong>. Swap in a known-good cable and check the link speed again. DHCP and DNS problems stop connections; they don't slow a working one.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A phone's picture is perfect, but after a drop no taps register anywhere, even after a restart. Which part, and what do you do before it goes for repair? <span class="hint">(<a href="0087-broken-screens-digitizer-cursor-drift.html">lesson 0087</a>, yesterday)</span></summary>
+    <p>The <strong>digitizer</strong> (picture fine, touch broken). Back up first, using a mouse and keyboard or voice control if needed, make sure the user has another sign-in method, then replace the screen assembly.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A desktop's hard drive has started clicking steadily and files open slowly. What's the first thing you do? <span class="hint">(<a href="0081-clicks-grinds-missing-drives.html">lesson 0081</a>, 7 days ago)</span></summary>
+    <p><strong>Back up the data now.</strong> Clicking from a hard drive is a mechanical failure in progress. Get the data off, then replace the drive. Don't defragment or reinstall first: heavy load can finish off a dying drive.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A PC powers on and the fans spin, but it beeps several times and never shows a logo. Which firmware stage found the problem, and what is it doing? <span class="hint">(<a href="0058-the-bios-uefi.html">lesson 0058</a>, 30 days ago)</span></summary>
+    <p><strong>POST</strong> (power-on self-test). The firmware checks the hardware before anything else loads and reports faults with beep codes, messages or lights. Look up the pattern for that motherboard.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-networks-220-1201/">Troubleshooting Networks (220-1201, 5.5)</a>: lack of connectivity, intermittent wireless connections, high jitter, poor VoIP quality, port flapping, high latency and more. Free. Today covered roughly the first half; the rest (jitter, VoIP, latency, port flapping, interference) comes next lesson.</p>
+    <p id="src-utp">[2] Union Test Prep, <a href="https://uniontestprep.com/comptia-a-core-series-exam/study-guide/220-1201-hardware-and-network-troubleshooting/pages/2">220-1201 Hardware and Network Troubleshooting study guide</a>: intermittent wireless (channel, signal strength, access point placement), slow speeds (overload on wired, distance on wireless), limited connectivity and APIPA.</p>
+    <p id="src-ms-dhcp">[3] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/training/modules/troubleshoot-premises-hybrid-networking/2-diagnose-dhcp-problems">Diagnose DHCP problems</a>: a client that can't reach a DHCP server falls back to an APIPA address; <code>ipconfig /release</code> and <code>/renew</code>; check cabling and that the adapter isn't disabled.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0088, why can a 169.254 address still reach some devices on the same network but never the internet?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0087-broken-screens-digitizer-cursor-drift.html">← Cracked screens, dead touch and cursor drift</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
