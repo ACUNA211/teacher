@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jitter, Latency, Choppy Calls, Port Flapping and Interference</title>
+<meta name="description" content="IT lesson 0089: A+ objective 5.5, troubleshooting networks (part 2). Latency vs. jitter, poor VoIP and video call quality, port flapping, and external wireless interference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/network-settings.html">Network cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0089 · A+ Core 1, objective 5.5</p>
+  <h1>Jitter, latency, choppy calls, port flapping and interference</h1>
+  <p class="lede">About 10 minutes. The second half of <strong>Troubleshooting Networks</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Yesterday's problems were "it doesn't connect" and "it's slow". Today's are sneakier: the network <em>works</em>, but calls sound robotic, video freezes, or a link keeps blinking on and off. The win: two numbers (<strong>latency</strong> and <strong>jitter</strong>) and one question that splits these problems apart.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"My Teams calls keep breaking up" is a common ticket, and it is often blamed on the account or the app. Real-time voice and video are the first things to suffer when a network is <em>unsteady</em>, even when web pages and email feel fine. Knowing what latency and jitter mean lets you show whether it's the network, and whose network.</p>
+  </div>
+
+  <h2>1. Latency vs. jitter</h2>
+  <ul>
+    <li><strong>Latency</strong> is the delay: how long a packet takes to get there (ping shows the round trip as <code>time=</code>). Some latency is always normal; it becomes a problem when it's <strong>high</strong>.</li>
+    <li><strong>Jitter</strong> is how much that delay <strong>varies</strong> from packet to packet. Pings of 20, 21, 19 ms = low jitter. Pings of 20, 95, 30, 140 ms = high jitter.</li>
+  </ul>
+  <p>Downloads don't care much about jitter: TCP waits and reassembles. A live call can't wait: audio that arrives late or out of order is useless, so you hear gaps, robotic voices and talking over each other.<sup class="cite"><a href="#src-search">[2]</a></sup> As a rough guide, Microsoft's Teams call health treats round-trip time under 200 ms, jitter under 30 ms and packet loss under 2% as typical.<sup class="cite"><a href="#src-ms-teams">[3]</a></sup></p>
+
+  <h2>2. High latency and poor VoIP quality</h2>
+  <ul>
+    <li><strong>Find where the delay is.</strong> Check the response time at each hop on the path with <code>tracert</code> (or <code>pathping</code>, which also measures loss per hop).<sup class="cite"><a href="#src-search">[2]</a></sup> Big jump at the first hop = the local network or Wi-Fi. Jump further out = the internet provider or beyond.</li>
+    <li><strong>Congestion</strong> is the usual cause of both high latency and jitter: a big upload, backups, or too many users on one link. Fix: move the heavy traffic, add bandwidth, or turn on <strong>QoS</strong> (Quality of Service) so voice packets go first. A network with no QoS, or QoS set up wrong, often shows jitter when it gets busy.<sup class="cite"><a href="#src-search">[2]</a></sup></li>
+    <li><strong>Wi-Fi</strong> adds jitter on its own (weak signal, retries, interference). Test the same call on a wired connection: if it's clean wired, look at the wireless.</li>
+    <li><strong>Old equipment</strong>: an aging router or switch that can't keep up is another fix on the list: replace it.</li>
+  </ul>
+
+  <h2>3. Port flapping</h2>
+  <p>A switch port (or the PC's network adapter) keeps going <strong>up, down, up, down</strong>. The link light blinks off and on, the switch log fills with "link up / link down" messages, and the user sees the connection drop every few seconds or minutes.<sup class="cite"><a href="#src-search">[2]</a></sup></p>
+  <p>Almost always physical. Work through it in order: <strong>swap the patch cable</strong> for a known-good one, then <strong>move to a different switch port</strong>, then suspect the device's network adapter or the wall jack and cable run (lessons <a href="0019-network-tools.html">0019</a> and <a href="0037-network-cables-twisted-pair.html">0037</a>). Replace whatever the problem follows.</p>
+
+  <h2>4. External interference</h2>
+  <p>Wireless shares the air with other things. The common sources are predictable: <strong>microwave ovens</strong>, <strong>cordless phones</strong>, <strong>fluorescent lights</strong>, and neighboring networks on the same channel.<sup class="cite"><a href="#src-search">[2]</a></sup> The clue is a pattern: drops every day at lunch near the break room.</p>
+  <ul>
+    <li><strong>Measure</strong> it: a Wi-Fi analyzer shows signal and noise. A low <strong>signal-to-noise ratio (SNR)</strong> means a lot of interference.</li>
+    <li><strong>Fix</strong>: move away from (or move) the source, change channels, or use the 5 or 6 GHz band, which microwaves and most cordless phones don't use (lesson <a href="0006-wifi-bands-channels.html">0006</a>).</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Latency = how late. Jitter = how uneven.</strong> Calls break up = jitter, loss or congestion: test wired, then QoS. <strong>Where</strong> is the delay? <code>tracert</code>/<code>pathping</code>. <strong>Flapping</strong> = cable, port, adapter, in that order. <strong>Interference</strong> = microwaves, cordless phones, lights; low SNR; change channel or band.</p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>On a Windows PC, measure your own latency and jitter:</p>
+<pre><code>ping -n 20 1.1.1.1
+pathping 1.1.1.1</code></pre>
+  <p class="sidenote">In the ping results, look at how much <code>time=</code> moves around: that spread is your jitter. <code>pathping</code> takes a few minutes, then shows each hop with its delay and lost packets. Try both on Wi-Fi and then on a cable (or next to the access point vs. far away) and compare.</p>
+  <details class="recall">
+    <summary>Before checking: twenty pings all come back between 18 and 22 ms. Is this connection likely to cause choppy calls? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Probably not.</strong> The latency is low and the jitter is tiny (about 4 ms of spread), and nothing was lost. If calls still break up, look at the call app's own stats, the other person's connection, or a problem that comes and goes (run it again when it's busy).</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">Users say Teams calls sound robotic every afternoon, but web pages load fine. Ping times to the internet jump between 20 and 180 ms during those hours. What's the problem?</p>
+    <ul class="choices">
+      <li><button class="choice">Expired licenses on the user accounts</button></li>
+      <li><button class="choice">An exhausted pool of DHCP addresses</button></li>
+      <li><button class="choice" data-correct>High jitter from a congested network</button></li>
+      <li><button class="choice">A wrong DNS server on clients</button></li>
+    </ul>
+    <div class="explain" hidden>Ping times that swing widely are <strong>jitter</strong>, and it shows up when the network is busy: <strong>congestion</strong>. Web pages hide it because TCP waits; live voice can't. Fix the congestion (move big transfers, add bandwidth) or set up <strong>QoS</strong> so voice goes first.<sup class="cite"><a href="#src-search">[2]</a></sup> DHCP and DNS problems stop connections; they don't make calls choppy.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A desktop drops off the network every few minutes. The switch log shows its port going link down, link up, again and again. What do you try first?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Swap in a known-good patch cable</button></li>
+      <li><button class="choice">Reinstall the operating system right away</button></li>
+      <li><button class="choice">Turn on QoS for the voice traffic</button></li>
+      <li><button class="choice">Change the Wi-Fi channel and band</button></li>
+    </ul>
+    <div class="explain" hidden>That's <strong>port flapping</strong>, and it's almost always physical. Start with the cheapest swap: the patch cable. Still flapping? Try another switch port, then the network adapter or the cable run.<sup class="cite"><a href="#src-search">[2]</a></sup> This is a wired link, so Wi-Fi changes don't apply.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Laptops near the break room lose Wi-Fi around lunchtime every day. They're on 2.4 GHz and the signal is strong. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A damaged patch cable at the desk</button></li>
+      <li><button class="choice" data-correct>Interference from a running microwave oven</button></li>
+      <li><button class="choice">The DHCP lease time set too short</button></li>
+      <li><button class="choice">Too many browser tabs left open</button></li>
+    </ul>
+    <div class="explain" hidden>A pattern tied to a place and a time is the clue. Microwave ovens leak noise into the <strong>2.4 GHz</strong> band. The signal is strong, but the noise is too, so the <strong>SNR</strong> is low. Move those laptops to 5 or 6 GHz, or change channels.<sup class="cite"><a href="#src-search">[2]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's calls lag badly. <code>pathping</code> shows delay is low at the first hop but jumps sharply several hops out. What does that tell you?</p>
+    <ul class="choices">
+      <li><button class="choice">The laptop's wireless adapter is failing</button></li>
+      <li><button class="choice">The patch cable at the desk is bad</button></li>
+      <li><button class="choice">The user's password needs to be reset</button></li>
+      <li><button class="choice" data-correct>The delay is beyond the local network</button></li>
+    </ul>
+    <div class="explain" hidden>Checking the response time at <strong>each hop</strong> shows <em>where</em> the latency starts. The first hop (your own network) is fast, so the local Wi-Fi, cable and adapter are fine. The jump is further out: the internet provider or beyond.<sup class="cite"><a href="#src-search">[2]</a></sup></div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A phone's battery is bulging and the screen is lifting off the frame. What do you do, and what must you not do? <span class="hint">(<a href="0086-mobile-battery-charging-heat-liquid.html">lesson 0086</a>, 3 days ago)</span></summary>
+    <p><strong>Stop using it, power it off and get the battery replaced.</strong> Don't charge it, press on it or puncture it: a swollen lithium-ion battery can catch fire.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A server's RAID 5 array reports "degraded" after one drive failed. Is the data gone, and what do you do? <span class="hint">(<a href="0082-corruption-slow-drives-raid.html">lesson 0082</a>, 7 days ago)</span></summary>
+    <p><strong>No, it still works</strong>, but with no protection left: one more failure loses the array. Check the backup, replace the failed drive soon, and let the array rebuild.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Before you change any BIOS/UEFI settings on a PC, what should you do first, and why? <span class="hint">(<a href="0059-bios-settings.html">lesson 0059</a>, 30 days ago)</span></summary>
+    <p><strong>Record what's there now</strong> (photos or notes of the current settings). If a change stops the PC from booting, you can put things back exactly as they were.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-networks-220-1201/">Troubleshooting Networks (220-1201, 5.5)</a>: lack of connectivity, intermittent wireless connections, high jitter, poor VoIP quality, port flapping, high latency and more. Free. With yesterday's lesson, this finishes the video: watch it all the way through now.</p>
+    <p id="src-search">[2] Study summaries of Messer's 220-1201 5.5 video and general networking references (via search): jitter as variation in packet arrival time; QoS and congestion; per-hop response times for latency; port flapping fixes (patch cable, switch interface, hardware); predictable interference sources and SNR.</p>
+    <p id="src-ms-teams">[3] Microsoft Support, <a href="https://support.microsoft.com/office/7bb1747c-d91a-4fbb-84f6-ad3f48e73511">Monitor call and meeting quality in Microsoft Teams</a>: call health shows round-trip time, jitter and packet loss, with typical values under 200 ms, under 30 ms and under 2%.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0089, why does a file download cope with jitter but a phone call can't?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0088-no-connection-limited-wifi-drops-slow.html">← No connection, limited connection, Wi-Fi drops and slow speeds</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>

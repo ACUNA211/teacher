@@ -1,7 +1,7 @@
 /* Hub data. The teacher updates this file after every lesson; index.html renders it.
    Keep it free of personal data: the site is public. */
 window.HUB = {
-  updated: "2026-12-22",
+  updated: "2026-12-23",
   tracks: [
     {
       id: "it", name: "IT and certs", folder: "it", cls: "track-it", status: "active",
@@ -465,6 +465,11 @@ window.HUB = {
       track: "it", num: "0088", date: "2026-12-22", covers: 0,
       title: "No connection, limited connection, Wi-Fi drops and slow speeds",
       path: "it/lessons/0088-no-connection-limited-wifi-drops-slow.html"
+    },
+    {
+      track: "it", num: "0089", date: "2026-12-23", covers: 1,
+      title: "Jitter, latency, choppy calls, port flapping and interference",
+      path: "it/lessons/0089-jitter-latency-voip-port-flapping-interference.html"
     },
     {
       track: "app", num: "0001", date: "2026-09-28", covers: 0,

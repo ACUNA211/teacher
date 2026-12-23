@@ -328,6 +328,10 @@
       <tr><td>Intermittent wireless</td><td>Weak signal (distance, walls), interference, busy channel, old driver, adapter power saving</td><td>Move closer as a test; relocate or add an access point; change channel or band; update driver</td></tr>
       <tr><td>Slow speeds (wireless)</td><td>Distance, older Wi-Fi standard, crowded channel</td><td>Compare with wired; improve coverage; newer standard</td></tr>
       <tr><td>Slow speeds (wired)</td><td>Network overloaded; link negotiated at 100 Mbps (damaged cable, gigabit needs all 4 pairs)</td><td>Check <code>LinkSpeed</code>; known-good cable; everyone slow = the uplink or internet</td></tr>
+      <tr><td>High latency</td><td>Congestion, Wi-Fi, provider path; some latency is normal</td><td>Find the hop where delay jumps: <code>tracert</code>, <code>pathping</code></td></tr>
+      <tr><td>High jitter / poor VoIP or video calls</td><td>Delay varies: congestion, no or wrong QoS, Wi-Fi, old router/switch</td><td>Test wired; move big transfers; add bandwidth; QoS for voice. Teams typical: RTT &lt; 200 ms, jitter &lt; 30 ms, loss &lt; 2%</td></tr>
+      <tr><td>Port flapping</td><td>Link up/down repeatedly: patch cable, switch port, NIC, cable run</td><td>Known-good cable → other switch port → adapter / jack</td></tr>
+      <tr><td>External interference</td><td>Microwaves, cordless phones, fluorescent lights, neighbor networks; low SNR</td><td>Wi-Fi analyzer; move the source; change channel; 5/6 GHz</td></tr>
     </tbody>
   </table>
   </div>
@@ -341,6 +345,7 @@
       <tr><td><code>Test-NetConnection host -Port 443</code></td><td>PowerShell: does a TCP connection to that port open? Read <code>TcpTestSucceeded</code></td></tr>
       <tr><td><code>Get-NetTCPConnection -State Established</code></td><td>PowerShell: list open TCP connections with local and remote ports</td></tr>
       <tr><td><code>ping -n 4 1.1.1.1</code></td><td>Round-trip latency (<code>time=</code>); compare wired, Wi-Fi and hotspot</td></tr>
+      <tr><td><code>pathping host</code></td><td>Delay and packet loss at every hop (takes a few minutes)</td></tr>
       <tr><td><code>Get-NetAdapter</code></td><td>PowerShell: list network adapters (Ethernet, Wi-Fi, Bluetooth PAN) with status and link speed; add <code>| Format-Table Name, MacAddress, LinkSpeed</code> to see each NIC's MAC</td></tr>
       <tr><td><code>net use</code></td><td>List mapped drives (SMB connections)</td></tr>
       <tr><td><code>nbtstat -n</code></td><td>Show this PC's NetBIOS names (listed = NetBIOS over TCP/IP enabled)</td></tr>
