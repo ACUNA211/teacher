@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines, Specks, Echoes, Fading, Smears and Garbled Print</title>
+<meta name="description" content="IT lesson 0090: A+ objective 5.6, troubleshooting printers (part 1). Reading a bad page: lines down the page, speckling, double or echo images, faded print, toner not fusing, garbled print, and repeating marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0090 · A+ Core 1, objective 5.6</p>
+  <h1>Lines, specks, echoes, fading, smears and garbled print</h1>
+  <p class="lede">About 10 minutes. The first half of <strong>Troubleshooting Printers</strong>, the last troubleshooting video in Core 1.<sup class="cite"><a href="#src-messer">[1]</a></sup> Today is the <em>bad page</em>: the printer prints, but what comes out is wrong. The win: one test that splits "printer problem" from "PC problem", and a table that turns what the page looks like into what to replace.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"The printer is printing garbage" can mean a worn part inside the printer or a bad driver on one laptop. Those need very different fixes, and often different people. Splitting them in one step saves a trip to the printer, or a pointless driver reinstall.</p>
+  </div>
+
+  <h2>1. First split: printer or PC?</h2>
+  <p>Print a test page <strong>from the printer itself</strong> (its control panel or a button combination prints a configuration or self-test page). That page never touches the PC or the driver.</p>
+  <ul>
+    <li><strong>Printer's own page is bad too</strong> → the problem is inside the printer: toner, drum, rollers, fuser, ink.</li>
+    <li><strong>Printer's own page is fine</strong>, but prints from the PC are wrong → the PC side: the <strong>driver</strong>, the application, or the connection.<sup class="cite"><a href="#src-search">[2]</a></sup></li>
+  </ul>
+
+  <h2>2. Read the page</h2>
+  <p>Lesson <a href="0069-laser-imaging-process.html">0069</a> matched bad pages to imaging steps. Here are the symptoms objective 5.6 names, with the fix to try:<sup class="cite"><a href="#src-search">[2]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>What the page shows</th><th>Usual cause</th><th>Try</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Lines down the page</strong> (laser)</td><td>Scratched or dirty drum, or dirt on a part in the paper path</td><td>New toner cartridge (the drum is often inside it); clean per the manual</td></tr>
+      <tr><td><strong>Lines or streaks, a missing color</strong> (inkjet)</td><td>Clogged print-head nozzles</td><td>Nozzle check, then head cleaning (lesson <a href="0073-inkjet-printer-maintenance.html">0073</a>)</td></tr>
+      <tr><td><strong>Speckling</strong> (dots or specks)</td><td>Loose toner inside the printer, or a worn drum. White specks can also mean damp or wrong paper</td><td>Clean with a toner vacuum, new cartridge, dry paper of the right type</td></tr>
+      <tr><td><strong>Double / echo image</strong></td><td>The drum wasn't fully cleaned: a faint "shadow" from its last turn</td><td>New toner cartridge (drum and cleaning blade)</td></tr>
+      <tr><td><strong>Faded print</strong></td><td>Low toner or ink, or a toner-save / low-density setting</td><td>Check supplies and settings first, then replace the cartridge</td></tr>
+      <tr><td><strong>Toner not fusing</strong> (smears, rubs off)</td><td>Fuser failing or not hot enough</td><td>Replace the fuser (maintenance kit, lesson <a href="0070-laser-printer-maintenance.html">0070</a>). It's hot: let it cool</td></tr>
+      <tr><td><strong>Garbled print</strong> (random symbols, junk pages)</td><td>Wrong or corrupted driver, or the wrong printer model chosen on the PC</td><td>Reinstall the correct driver for that model</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Notice how many fixes say "new toner cartridge": on most laser printers the drum and cleaning blade live inside it, so a new cartridge replaces several suspects at once.</p>
+
+  <h2>3. Repeating marks: measure them</h2>
+  <p>A mark that repeats at the <strong>same spacing</strong> down the page comes from a round part: each time that roller or drum turns once, it prints the same flaw. Measure the distance between two marks with a ruler and look it up in the maker's table for that model. HP, for example, publishes a defect-spacing chart per printer that maps each distance to the drum, a charging roller, the transfer roller or the fuser.<sup class="cite"><a href="#src-hp">[3]</a></sup> The numbers differ between models, so always use the table for <em>that</em> printer.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Printer's own test page first</strong>: bad = inside the printer, fine = driver or PC. <strong>Lines/specks/echoes</strong> = drum (new cartridge); inkjet lines = clogged nozzles. <strong>Faded</strong> = toner or a setting. <strong>Smears</strong> = fuser. <strong>Garbled</strong> = driver. <strong>Repeats</strong> = measure, match the roller.</p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>On a Windows PC with a printer, print the <em>PC-side</em> test page: <strong>Settings → Bluetooth &amp; devices → Printers &amp; scanners</strong>, pick the printer, then <strong>Print test page</strong>. The page lists the driver name and version it used. Then look in the printer's own menu for a configuration or self-test page and print that too. You now have both halves of the split.</p>
+  <details class="recall">
+    <summary>Before checking: the printer's own configuration page looks perfect, but the Windows test page from one laptop comes out as random symbols. Where's the problem? <span class="hint">(then click to check)</span></summary>
+    <p><strong>On that laptop</strong>: the printer can print correctly, so the hardware is fine. Check that the right driver for this printer model is installed, reinstall it, and check the connection. Don't order printer parts.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">Every page from a laser printer has the same small dark mark, repeating at an even spacing down the page. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A corrupted print driver on the PC</button></li>
+      <li><button class="choice" data-correct>A damaged roller or drum surface</button></li>
+      <li><button class="choice">A worn pickup roller in the tray</button></li>
+      <li><button class="choice">Low toner in the toner cartridge</button></li>
+    </ul>
+    <div class="explain" hidden>An even repeat comes from something <strong>round</strong> that prints the same flaw on every turn: the drum or a roller. Measure the spacing and match it to the maker's table for that model.<sup class="cite"><a href="#src-hp">[3]</a></sup> A driver problem gives garbled pages, low toner gives fading, and a pickup roller causes feeding problems, not marks.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laser printer's pages look sharp, but the toner smudges onto your fingers when you rub the page. What's failing?</p>
+    <ul class="choices">
+      <li><button class="choice">The toner cartridge is empty</button></li>
+      <li><button class="choice">The print driver is wrong</button></li>
+      <li><button class="choice">The pickup rollers are worn</button></li>
+      <li><button class="choice" data-correct>The fuser isn't melting toner</button></li>
+    </ul>
+    <div class="explain" hidden>The image formed correctly, so every step up to transferring worked. Toner that <strong>doesn't fuse</strong> to the paper points to the <strong>fuser</strong>, which melts it in with heat and pressure. Replace it (often part of the maintenance kit), after letting it cool.<sup class="cite"><a href="#src-search">[2]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">One user's printouts come out as pages of random symbols. Other users print fine to the same printer. What do you do first?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Reinstall the correct driver on that PC</button></li>
+      <li><button class="choice">Replace the fuser assembly in the printer</button></li>
+      <li><button class="choice">Vacuum loose toner from inside the printer</button></li>
+      <li><button class="choice">Order a new maintenance kit for it</button></li>
+    </ul>
+    <div class="explain" hidden>Other users print fine, so the printer hardware works: the problem is on <strong>that PC</strong>. <strong>Garbled print</strong> usually means a wrong or corrupted driver, or the wrong printer model chosen. Reinstall the correct driver.<sup class="cite"><a href="#src-search">[2]</a></sup></div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Photos from an inkjet printer have thin white lines running through them, and the blue looks weak. What do you try first?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the fuser and transfer roller</button></li>
+      <li><button class="choice">Reinstall the printer driver from scratch</button></li>
+      <li><button class="choice" data-correct>Run a nozzle check, then cleaning</button></li>
+      <li><button class="choice">Swap the USB cable for another</button></li>
+    </ul>
+    <div class="explain" hidden>Lines and a weak color on an <strong>inkjet</strong> point to <strong>clogged nozzles</strong>. A nozzle check shows which color is missing lines; then run the head cleaning (lesson <a href="0073-inkjet-printer-maintenance.html">0073</a>). Inkjets have no fuser, and a driver or cable doesn't remove one color.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>Twenty pings to the internet come back at 20, 95, 30, 140 ms and so on. What's that called, and what does it do to a Teams call? <span class="hint">(<a href="0089-jitter-latency-voip-port-flapping-interference.html">lesson 0089</a>, yesterday)</span></summary>
+    <p><strong>High jitter</strong>: the delay varies a lot from packet to packet. Calls break up, sound robotic, or people talk over each other, even though web pages may feel fine. Look for congestion, test wired, and consider QoS.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A warehouse must print delivery forms with three carbonless copies in one pass. Which printer type fits, and why? <span class="hint">(<a href="0076-impact-printers.html">lesson 0076</a>, 14 days ago)</span></summary>
+    <p><strong>An impact (dot-matrix) printer.</strong> Its pins physically strike a ribbon and the page, so the pressure carries through to the copies underneath. Laser, inkjet and thermal printers can't print multipart forms.</p>
+  </details>
+
+  <details class="recall">
+    <summary>One laptop needs to protect its own disk-encryption keys; a group of web servers needs central, large-scale key management. Which is the TPM, which the HSM? <span class="hint">(<a href="0060-hsm-and-tpm.html">lesson 0060</a>, 30 days ago)</span></summary>
+    <p><strong>TPM</strong> for the laptop: a chip on its motherboard that secures that one system. <strong>HSM</strong> for the servers: dedicated cryptographic hardware that manages keys centrally for many systems and can offload encryption work.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-printers-220-1201/">Troubleshooting Printers (220-1201, 5.6)</a>: printers mix software, networks and a fairly complex mechanical device. Free. Watch it now for today's print-quality symptoms; tomorrow's lesson covers paper feeding, jams, the print queue and the rest of the video.</p>
+    <p id="src-search">[2] Study summaries of objective 5.6 and Messer's printer-troubleshooting videos (via search): lines down the page (drum or clogged inkjet heads), speckling (loose toner, worn drum, damp or wrong paper), double/echo images (drum not cleaned, shadow from the previous rotation), faded print (low toner, density setting), toner not fusing (fuser), garbled print (wrong driver or printer model).</p>
+    <p id="src-hp">[3] HP Support, <a href="https://www.hp.com/cpso-support-new/pq/M551/defectspacing.html">Lines or spots repeating at various intervals</a> (one LaserJet model's chart): measure between the nearest two repeating defects and match the distance to the part. Each model has its own chart.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0090, why does a new toner cartridge fix so many different print-quality problems?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0089-jitter-latency-voip-port-flapping-interference.html">← Jitter, latency, choppy calls, port flapping and interference</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
