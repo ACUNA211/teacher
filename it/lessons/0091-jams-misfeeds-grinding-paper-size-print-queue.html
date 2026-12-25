@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jams, Misfeeds, Grinding, Wrong Paper Size and a Stuck Print Queue</title>
+<meta name="description" content="IT lesson 0091: A+ objective 5.6, troubleshooting printers (part 2). The paper path: paper jams, paper not feeding, multipage misfeeds, grinding noise, incorrect paper size, and multiple prints pending in a stuck print queue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0091 · A+ Core 1, objective 5.6</p>
+  <h1>Jams, misfeeds, grinding, wrong paper size and a stuck print queue</h1>
+  <p class="lede">About 10 minutes. The second half of <strong>Troubleshooting Printers</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Yesterday the page came out wrong. Today the page doesn't come out at all: the paper won't move, or the job never reaches the printer. The win: you'll clear a stuck Windows print queue, the fix you'll use most often at a help desk.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"I hit Print five times and nothing happened" is one of the most common tickets. Usually one bad job is stuck at the front of the queue and everything else waits behind it. Clearing it takes two minutes once you know where the queue lives.</p>
+  </div>
+
+  <h2>1. The paper path</h2>
+  <p>Paper is picked up by a <strong>pickup roller</strong>, a <strong>separation pad</strong> holds back the sheet underneath, and rollers carry it through the printer (lesson <a href="0069-laser-imaging-process.html">0069</a>). Most paper problems are the paper itself, a worn rubber part, or something in the way.<sup class="cite"><a href="#src-feed">[3]</a></sup></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Symptom</th><th>Usual cause</th><th>Try</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Paper jam</strong></td><td>Wrong, damp or curled paper; a scrap or object in the path; worn rollers</td><td>Power off, pull the sheet out the way it travels, and look for <strong>torn scraps</strong> left behind: they cause the next jam.<sup class="cite"><a href="#src-search">[2]</a></sup> Laser: the fuser area is hot</td></tr>
+      <tr><td><strong>Paper not feeding</strong></td><td>Worn or dirty pickup roller; wrong tray chosen; paper guides too loose or tight</td><td>Reload and set the guides, clean the pickup roller (or replace it, often in the maintenance kit, lesson <a href="0070-laser-printer-maintenance.html">0070</a>)<sup class="cite"><a href="#src-feed">[3]</a></sup></td></tr>
+      <tr><td><strong>Multipage misfeed</strong> (several sheets at once)</td><td>Sheets stuck together by humidity; overfilled tray; worn separation pad</td><td><strong>Fan the stack</strong>, fill below the line, replace a shiny, worn separation pad<sup class="cite"><a href="#src-feed">[3]</a></sup></td></tr>
+      <tr><td><strong>Grinding noise</strong></td><td>A jam or object in the path; inkjet: a stalled carriage or loose cartridge; worn gears</td><td>Stop printing, look for paper or objects, reseat cartridges. Gears grinding with a clear path = repair<sup class="cite"><a href="#src-search">[2]</a></sup></td></tr>
+      <tr><td><strong>Incorrect paper size</strong> ("paper mismatch")</td><td>The job asks for one size (say A4) but the tray holds another (Letter), or the tray's size setting is wrong</td><td>Pick the right size and tray in the print dialog, and make the printer's tray setting match the paper in it<sup class="cite"><a href="#src-search">[2]</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Orientation (portrait vs. landscape) lives in the same print dialog as paper size: when a page prints sideways or cut off, check both settings before blaming the printer.</p>
+
+  <h2>2. Multiple prints pending: the stuck queue</h2>
+  <p>Windows doesn't send a job straight to the printer. The <strong>Print Spooler</strong> service saves it to disk and feeds it out in order. If the first job hangs, every job behind it waits: the user sees <em>multiple prints pending</em> and nothing printing.<sup class="cite"><a href="#src-ms">[4]</a></sup></p>
+  <ol>
+    <li><strong>Cancel first.</strong> Settings → Bluetooth &amp; devices → Printers &amp; scanners → the printer → <strong>Open print queue</strong>, and cancel the stuck job (or all of them).<sup class="cite"><a href="#src-ms">[4]</a></sup></li>
+    <li><strong>Still stuck? Clear the spool folder.</strong> As admin: stop the Print Spooler service, delete the files in <code>C:\Windows\System32\spool\PRINTERS</code> (the waiting jobs, <code>.SPL</code> and <code>.SHD</code> files), then start the service again.<sup class="cite"><a href="#src-ms">[4]</a></sup></li>
+    <li><strong>Then restart the printer</strong>, in case the bad job reached it too.</li>
+  </ol>
+  <p class="sidenote">Stop the service <em>before</em> deleting: while it's running it holds the files open. On a shared printer the queue may live on a print server, so clear it there, not on the PC.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Jam</strong> = clear it and find the scraps. <strong>Won't feed</strong> = pickup roller or tray. <strong>Several sheets</strong> = fan the paper, separation pad. <strong>Grinding</strong> = something's in the way. <strong>Paper size</strong> = job and tray must agree. <strong>Jobs pending</strong> = cancel, then stop spooler → empty <code>spool\PRINTERS</code> → start spooler.</p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>On a Windows PC, open PowerShell <strong>as administrator</strong> and look at the spooler and the queue (these lines only read, they change nothing):</p>
+<pre><code>Get-Service Spooler
+Get-Printer | ForEach-Object { Get-PrintJob -PrinterName $_.Name }
+Get-ChildItem C:\Windows\System32\spool\PRINTERS</code></pre>
+  <p class="sidenote">The first line should say <code>Running</code>. The second lists any jobs waiting on each printer; the third shows their files on disk (usually empty). When you need the real fix, <code>Stop-Service Spooler</code>, delete those files, and <code>Start-Service Spooler</code> do the three steps above. Learning to do it here first means you won't hunt for it on a busy day.</p>
+  <details class="recall">
+    <summary>Before checking: you delete the files in <code>spool\PRINTERS</code> but get "file in use". What did you skip? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Stopping the Print Spooler service first.</strong> The spooler holds the job files open while it runs. Stop it, delete the files, then start it again.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">In a humid storeroom, a laser printer keeps pulling two or three sheets at a time. What do you try first?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall the driver on the PC</button></li>
+      <li><button class="choice">Replace the fuser in the printer</button></li>
+      <li><button class="choice" data-correct>Fan the paper, then reload it</button></li>
+      <li><button class="choice">Clear the queue on the PC</button></li>
+    </ul>
+    <div class="explain" hidden>Several sheets at once is a <strong>multipage misfeed</strong>. Humid paper sticks together, so fan the stack to separate the sheets and don't overfill the tray. If it continues, the separation pad is likely worn.<sup class="cite"><a href="#src-feed">[3]</a></sup> A driver, the queue or the fuser don't decide how many sheets get picked up.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user sent six jobs to a printer; none have printed, and the queue shows the first one stuck. Cancelling doesn't remove it. Next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the pickup roller in the printer</button></li>
+      <li><button class="choice" data-correct>Stop the spooler, clear its folder, restart</button></li>
+      <li><button class="choice">Change the paper size in the tray</button></li>
+      <li><button class="choice">Replace the toner cartridge in the printer</button></li>
+    </ul>
+    <div class="explain" hidden>One stuck job blocks every job behind it. When cancelling fails, stop the <strong>Print Spooler</strong> service, delete the files in <code>C:\Windows\System32\spool\PRINTERS</code>, and start the service again.<sup class="cite"><a href="#src-ms">[4]</a></sup> Nothing reached the printer, so its parts aren't the problem.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After you clear a paper jam, the printer jams again on the very next page, at the same spot. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A corrupted job in the print queue</button></li>
+      <li><button class="choice">An empty toner cartridge in the printer</button></li>
+      <li><button class="choice">A wrong driver installed on the PC</button></li>
+      <li><button class="choice" data-correct>A torn scrap left in the path</button></li>
+    </ul>
+    <div class="explain" hidden>A jam that comes back at the <strong>same spot</strong> right away usually means a piece of the first sheet is still inside. Open every access door and look for scraps along the path, without damaging the parts.<sup class="cite"><a href="#src-search">[2]</a></sup> Software and toner don't stop paper from moving.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A report prints fine from one office, but at another the printer stops with "paper mismatch". The tray there holds Letter paper. What's wrong?</p>
+    <ul class="choices">
+      <li><button class="choice">The fuser is too cold to print</button></li>
+      <li><button class="choice">The separation pad is worn too thin</button></li>
+      <li><button class="choice" data-correct>The job asks for another paper size</button></li>
+      <li><button class="choice">The Print Spooler service has stopped running</button></li>
+    </ul>
+    <div class="explain" hidden>The printer is waiting because the job wants a size (A4, for example) that isn't in the tray. Choose the right size and tray in the print dialog, and make sure the tray's setting matches the paper actually in it.<sup class="cite"><a href="#src-search">[2]</a></sup> A stopped spooler would never get the job to the printer at all.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A wired desktop downloads far slower than its neighbors, and its adapter shows 100 Mbps on a gigabit switch. Most likely cause, and the fix? <span class="hint">(<a href="0088-no-connection-limited-wifi-drops-slow.html">lesson 0088</a>, 3 days ago)</span></summary>
+    <p><strong>A damaged cable.</strong> Gigabit needs all four wire pairs; with a bad pair the link falls back to 100 Mbps. Swap in a known-good cable and check <code>Get-NetAdapter</code>'s LinkSpeed again.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A dot-matrix printer's forms show a thin missing line through every character, but the page isn't faint overall. Ribbon or print head, and what do you do before touching it? <span class="hint">(<a href="0077-impact-printer-maintenance.html">lesson 0077</a>, 14 days ago)</span></summary>
+    <p><strong>The print head</strong>: a missing line through every character means a worn or damaged pin. An evenly faint page would be the ribbon. Power off and <strong>let the head cool</strong> first: it gets very hot.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Task Manager shows 8 cores and 16 logical processors, and a virtual machine refuses to start. What do the numbers mean, and what do you check for the VM? <span class="hint">(<a href="0061-cpu-features.html">lesson 0061</a>, 30 days ago)</span></summary>
+    <p>Logical = cores × 2, so <strong>multithreading</strong> (hyper-threading) is on. For the VM, check that <strong>hardware virtualization (VT-x / AMD-V)</strong> is enabled in the firmware.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-printers-220-1201/">Troubleshooting Printers (220-1201, 5.6)</a>: printers mix software, networks and a fairly complex mechanical device. Free. Watch the whole video now: with yesterday's lesson you've covered all of it, and this is the last troubleshooting video in Core 1.</p>
+    <p id="src-search">[2] Study summaries of objective 5.6 (via search): paper jams (remove from the feed path, check for scraps), grinding noise (jam or obstruction, stalled inkjet carriage, loose cartridge, worn gears), incorrect paper size (choose the right tray in the driver, match the user's settings to the trays), multiple prints pending (clear the queue, restart the printer). HP support lists "paper mismatch" as a control-panel error.</p>
+    <p id="src-feed">[3] Epson and HP (Samsung) support pages on paper-feeding problems (via search): several sheets feeding at once because humid paper sticks together (fan the stack), overfilled trays, worn or glazed separation pads, dirty or worn pickup rollers.</p>
+    <p id="src-ms">[4] Microsoft Support, <a href="https://support.microsoft.com/en-us/windows/fix-print-job-stuck-in-queue-errors-in-windows-9ee21bad-4488-45b5-b497-2d8299bd74aa">Fix print job stuck in queue errors in Windows</a>: cancel jobs from the print queue first; if that fails, stop Print Spooler in Services, delete the files in <code>C:\Windows\System32\spool\PRINTERS</code>, and start the service again.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0091, why does Windows keep print jobs in a spool folder instead of sending them straight to the printer?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0090-lines-specks-echoes-fading-smears-garbled.html">← Lines, specks, echoes, fading, smears and garbled print</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>

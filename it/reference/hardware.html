@@ -714,10 +714,16 @@
       <tr><td>Toner not fusing</td><td>Fuser failing</td><td>Let cool, replace fuser (maintenance kit)</td></tr>
       <tr><td>Garbled print</td><td>Wrong or corrupted driver, wrong model chosen</td><td>Reinstall the correct driver</td></tr>
       <tr><td>Mark repeating at even spacing</td><td>A roller or the drum (one flaw per turn)</td><td>Measure spacing, match the maker's chart for that model</td></tr>
+      <tr><td>Paper jam</td><td>Wrong, damp or curled paper; object or scrap in path; worn rollers</td><td>Power off, pull along the path, remove all scraps (fuser is hot)</td></tr>
+      <tr><td>Paper not feeding</td><td>Worn or dirty pickup roller, wrong tray, guides set wrong</td><td>Reload, set guides, clean or replace pickup roller</td></tr>
+      <tr><td>Multipage misfeed</td><td>Humid paper sticking, overfilled tray, worn separation pad</td><td>Fan the stack, fill below the line, replace the pad</td></tr>
+      <tr><td>Grinding noise</td><td>Jam or object; inkjet stalled carriage or loose cartridge; worn gears</td><td>Stop, clear the path, reseat cartridges; gears = repair</td></tr>
+      <tr><td>Incorrect paper size ("paper mismatch")</td><td>Job's size ≠ tray's paper or tray setting</td><td>Pick size and tray in the print dialog; match the tray setting</td></tr>
+      <tr><td>Multiple prints pending</td><td>One stuck job blocks the Print Spooler queue</td><td>Cancel in the queue; else stop spooler, empty <code>C:\Windows\System32\spool\PRINTERS</code>, start spooler</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="sidenote">Lesson 0090.</p>
+  <p class="sidenote">Lessons 0090 and 0091.</p>
 
 
   <h2>Commands (Windows)</h2>
@@ -727,6 +733,7 @@
       <tr><td><code>Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 5 Name, @{n='MB';e={[int]($_.WorkingSet64/1MB)}}</code> · <code>resmon</code></td><td>PowerShell: the five apps using the most memory. <code>resmon</code> opens Resource Monitor (CPU, Memory, Disk, Network per process); Ctrl+Shift+Esc opens Task Manager</td></tr>
       <tr><td><code>Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 5 | Format-List TimeCreated, ProviderName, Message</code> · <code>perfmon /rel</code></td><td>PowerShell: recent blue screens ("rebooted from a bugcheck") with stop code and dump path. Reliability Monitor shows crashes on a timeline next to updates and installs</td></tr>
       <tr><td><code>Get-Printer | Format-Table Name, DriverName, PortName, Shared</code> · <code>Get-PrinterDriver | Format-Table Name, PrinterEnvironment</code></td><td>PowerShell: each printer's driver and port (USB001 = USB, IP address = TCP/IP network port, WSD-… = found on the network) and whether it's shared; driver environment Windows x64 on 64-bit Windows</td></tr>
+      <tr><td><code>Get-Service Spooler</code> · <code>Get-Printer | ForEach-Object { Get-PrintJob -PrinterName $_.Name }</code> · <code>Stop-Service Spooler</code> / <code>Start-Service Spooler</code></td><td>PowerShell: is the Print Spooler running, which jobs are waiting on each printer; stop and start it (admin) around emptying <code>spool\PRINTERS</code></td></tr>
       <tr><td><code>Get-Printer | ForEach-Object { Get-PrintConfiguration -PrinterName $_.Name } | Format-Table PrinterName, DuplexingMode, PaperSize, Color</code></td><td>PowerShell: each printer's default duplex (OneSided / TwoSidedLongEdge / TwoSidedShortEdge), paper size and color. <code>Set-PrintConfiguration</code> changes them (admin)</td></tr>
       <tr><td><code>Get-PnpDevice -PresentOnly -Class Display, Net, Media | Format-Table Class, Status, FriendlyName</code></td><td>PowerShell: graphics, network and audio devices; Status should be OK (Error/Unknown = driver problem). <code>pnputil /enum-devices /class Display</code> or <code>devmgmt.msc</code> show the same</td></tr>
       <tr><td><code>Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate</code> · <code>Confirm-SecureBootUEFI</code> (admin)</td><td>PowerShell: firmware maker, version and date; Secure Boot True/False (error on legacy BIOS). <code>msinfo32</code> shows BIOS Version/Date, BIOS Mode (UEFI/Legacy) and Secure Boot State</td></tr>
