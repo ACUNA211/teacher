@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly quiz: Dec 20 – Dec 25</title>
+<meta name="description" content="IT lesson 0092: Saturday in-depth quiz on week thirteen (troubleshooting mobile devices, networks and printers, objectives 5.4–5.6) mixed with VLANs, laptop batteries, accessories, virtualization, cloud models and cabling from eight to eleven weeks ago, plus an A+ Core 1 pace check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/network-settings.html">Cheat sheet</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0092 · Saturday quiz · A+ Core 1, objectives 5.4–5.6, with 1.x, 2.x, 3.x and 4.x review</p>
+  <h1>Weekly quiz: Dec 20 – Dec 25</h1>
+  <p class="lede">About 20 minutes. Fifteen questions: nine on this week, the last three troubleshooting videos of Core 1 (phone batteries and screens, network connections and call quality, bad pages and stuck printers), and six pulled back from eight to eleven weeks ago (VLANs, laptop batteries, Bluetooth headsets, virtual switches, cloud models and cable jackets). They're shuffled, and several pair a new symptom with an old topic on purpose: on the exam, a troubleshooting question can lean on any domain.</p>
+
+  <div class="callout">
+    <span class="label">How to take it</span>
+    <p>No scrolling back to the lessons until you've answered. A wrong answer followed by the explanation sticks better than a right answer you looked up. Each explanation links to the lesson that taught it, so you know exactly what to reread.</p>
+  </div>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <section class="quiz">
+    <p class="q">A user says they clicked Print five times and nothing came out. The queue shows the first job stuck on <strong>Error – Printing</strong> with four more waiting behind it. You click Cancel on the stuck job, but it won't disappear. What's your next step?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall the printer driver from scratch</button></li>
+      <li><button class="choice" data-correct>Stop the spooler, empty PRINTERS folder</button></li>
+      <li><button class="choice">Replace the printer's pickup roller now</button></li>
+      <li><button class="choice">Run ipconfig /renew on the PC</button></li>
+    </ul>
+    <div class="explain" hidden>Windows doesn't send jobs straight to the printer: the <strong>Print Spooler</strong> service saves each one to disk and feeds them out in order, so one hung job blocks everything behind it. When Cancel won't clear it: as admin, <strong>stop the Print Spooler</strong>, delete the files in <code>C:\Windows\System32\spool\PRINTERS</code>, then <strong>start it again</strong> (stop first, or the files are "in use"). The printer and its connection aren't implicated yet, so a driver reinstall, a roller or an IP renewal is premature. See <a href="0091-jams-misfeeds-grinding-paper-size-print-queue.html">lesson 0091</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An office puts its new desk phones on their own <strong>voice VLAN</strong>. PCs on the staff VLAN work normally, but every phone shows an address starting with <strong>169.254</strong> and no gateway. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>No DHCP scope for that VLAN</button></li>
+      <li><button class="choice">The VPN tunnel is set split</button></li>
+      <li><button class="choice">The phones need a plenum cable</button></li>
+      <li><button class="choice">The trunk lacks a VPN concentrator</button></li>
+    </ul>
+    <div class="explain" hidden>169.254.x.x is <strong>APIPA</strong>: the device asked DHCP and nobody answered (<a href="0088-no-connection-limited-wifi-drops-slow.html">lesson 0088</a>). Each VLAN is its <strong>own broadcast domain and its own subnet</strong>, so it needs its own DHCP scope (or a relay that forwards its requests to the DHCP server). The staff VLAN has one; the new voice VLAN doesn't yet. VPNs join distant networks and have nothing to do with this, and plenum rating is about fire safety, not addressing. See <a href="0016-vlans-vpns.html">lesson 0016</a>, 76 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's laptop <strong>rocks on the desk</strong> and the trackpad has lifted at one edge. A replacement arrives Friday, and they ask whether they can keep working on it plugged in until then. What do you tell them?</p>
+    <ul class="choices">
+      <li><button class="choice">Keep it plugged in until Friday</button></li>
+      <li><button class="choice">Press the trackpad back down gently</button></li>
+      <li><button class="choice" data-correct>Stop using and charging it now</button></li>
+      <li><button class="choice">Run a battery report to confirm</button></li>
+    </ul>
+    <div class="explain" hidden>A case that rocks and a trackpad pushed up from below are the physical signs of a <strong>swollen lithium-ion battery</strong>. That's a safety problem, not a capacity problem: stop using it, <strong>stop charging it</strong>, power it off, and never press it flat or puncture it. A battery report measures capacity and can't make a swollen cell safe. Get them a loaner, and check their sign-in method if the laptop was it. See <a href="0086-mobile-battery-charging-heat-liquid.html">lesson 0086</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">Two remote workers send you ping results to the same server. <strong>Worker A</strong>: 180, 182, 179, 181 ms. <strong>Worker B</strong>: 15, 90, 22, 140 ms. No packets were lost. Who is more likely to have choppy, robotic-sounding calls, and why?</p>
+    <ul class="choices">
+      <li><button class="choice">A, because its latency is higher</button></li>
+      <li><button class="choice">A, because its jitter is higher</button></li>
+      <li><button class="choice">B, because its latency is lower</button></li>
+      <li><button class="choice" data-correct>B, because its jitter is higher</button></li>
+    </ul>
+    <div class="explain" hidden><strong>Latency</strong> is how late packets arrive; <strong>jitter</strong> is how much that delay varies. A is slow but steady (about 3 ms of spread, under the roughly 200 ms round trip that Teams treats as typical). B swings by over 100 ms between packets, and a live call can't wait for late audio, so you hear gaps and robotic voices. Next step for B: test on a wired connection, then look for congestion or missing QoS. See <a href="0089-jitter-latency-voip-port-flapping-interference.html">lesson 0089</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user says their three-year-old laptop "dies in an hour." The battery report shows <strong>Design capacity 60,000 mWh</strong> and <strong>Full charge capacity 24,000 mWh</strong>. What's the fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Turn down the screen brightness further</button></li>
+      <li><button class="choice" data-correct>Replace the battery; it is worn</button></li>
+      <li><button class="choice">Close the apps that drain power</button></li>
+      <li><button class="choice">Recalibrate with a full deep discharge</button></li>
+    </ul>
+    <div class="explain" hidden>Full charge ÷ design = 24,000 ÷ 60,000 = <strong>40%</strong>. The battery holds less than half what it did new, and no setting brings that back: replace it. Compare the phone in <a href="0086-mobile-battery-charging-heat-liquid.html">lesson 0086</a> at 96% health, where you'd look for app drain first. The report decides which case you're in. See <a href="0023-laptop-batteries-keyboards-ssd.html">lesson 0023</a>, 69 days ago (<code>powercfg /batteryreport</code>).</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">The whole office loses internet at once. On one PC, ipconfig shows a normal address and gateway. <code>ping</code> to the default gateway replies, but <code>ping 1.1.1.1</code> and a second public IP both time out. Where is the fault?</p>
+    <ul class="choices">
+      <li><button class="choice">Each PC's DNS server setting</button></li>
+      <li><button class="choice">DHCP has no addresses left</button></li>
+      <li><button class="choice" data-correct>The router or internet connection</button></li>
+      <li><button class="choice">Every patch cable is damaged</button></li>
+    </ul>
+    <div class="explain" hidden>Climb the ladder: <strong>link</strong> (fine), <strong>address</strong> (normal, not 169.254, so DHCP is fine), <strong>gateway</strong> (replies, so the local network is fine), <strong>outside by IP</strong> fails. That points past the gateway: the router or the internet connection. DNS only matters once IPs work and names don't, and "everyone at once" rules out a single device or cable. Two public IPs failing, not one, rules out a host that simply blocks ping. See <a href="0088-no-connection-limited-wifi-drops-slow.html">lesson 0088</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">In a test lab, a tech runs a small web server inside a Hyper-V VM connected to the <strong>Default Switch</strong>. The VM browses the internet fine, but other PCs on the LAN <strong>can't connect to it</strong>. Which change lets them reach it as an ordinary device on the network?</p>
+    <ul class="choices">
+      <li><button class="choice">Move it to a Private switch</button></li>
+      <li><button class="choice">Move it to an Internal switch</button></li>
+      <li><button class="choice">Turn on VT-x in UEFI firmware</button></li>
+      <li><button class="choice" data-correct>Move it to an External switch</button></li>
+    </ul>
+    <div class="explain" hidden>The Default Switch is <strong>NAT</strong>: the VM goes out using the host's address, and others can't start a connection to it. An <strong>External</strong> switch is <strong>bridged</strong>: the VM gets its own MAC and its own IP from the LAN's DHCP server, like any other device. Private (VMs only) and Internal (VMs plus host) are even more closed. VT-x is clearly already on, since the VM runs. On a work laptop, don't create switches without asking: an external switch takes over the physical adapter. See <a href="0031-virtualization-services.html">lesson 0031</a>, 61 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A Windows touchscreen laptop has never been dropped. The picture is perfect, but every tap lands about <strong>a centimeter to the left</strong> of the finger, everywhere on the screen. What do you try first?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Calibrate it in Tablet PC Settings</button></li>
+      <li><button class="choice">Replace the whole screen assembly now</button></li>
+      <li><button class="choice">Update the display adapter driver first</button></li>
+      <li><button class="choice">Set the Recommended screen resolution again</button></li>
+    </ul>
+    <div class="explain" hidden>Picture fine, touch wrong = the <strong>digitizer</strong> side, not the display, so the display driver and resolution don't matter. Touches that land consistently in the <strong>wrong spot</strong> are a calibration problem: search Calibrate → <em>Calibrate the screen for pen or touch input</em> → Calibrate (Reset clears a bad one). Ignored taps or a dead zone after a drop would point at replacing the assembly. See <a href="0087-broken-screens-digitizer-cursor-drift.html">lesson 0087</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laser printer's pages show a <strong>faint copy of the top of the page</strong> repeated further down the same sheet. The printer's <strong>own configuration page</strong> shows it too. What's the most likely fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall the driver on the PC</button></li>
+      <li><button class="choice">Replace the fuser through maintenance kit</button></li>
+      <li><button class="choice" data-correct>Replace the toner cartridge (drum inside)</button></li>
+      <li><button class="choice">Turn off the toner save setting</button></li>
+    </ul>
+    <div class="explain" hidden>The printer's own page is bad, so the fault is <strong>inside the printer</strong>, not the driver. A faint shadow of earlier content is a <strong>double / echo image</strong>: the drum wasn't fully cleaned after its last turn. On most laser printers the drum and cleaning blade live in the toner cartridge, so a new cartridge is the fix. A failing fuser causes <strong>smears</strong> that rub off; toner save causes <strong>fading</strong>. See <a href="0090-lines-specks-echoes-fading-smears-garbled.html">lesson 0090</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user's Bluetooth headset sounds great for music. On Teams calls, everyone else sounds <strong>muffled and tinny</strong>. You test the same call on a wired connection: ping is steady at 20 ms with no loss, and it still sounds bad. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">High jitter on the wireless network</button></li>
+      <li><button class="choice" data-correct>The headset switched to Hands-Free Profile</button></li>
+      <li><button class="choice">Packet loss at the internet provider</button></li>
+      <li><button class="choice">QoS rules missing for voice traffic</button></li>
+    </ul>
+    <div class="explain" hidden>The wired test with steady, low pings rules out the network causes from <a href="0089-jitter-latency-voip-port-flapping-interference.html">lesson 0089</a>. What's left is the headset: when its <strong>microphone</strong> turns on, Bluetooth switches to the <strong>Hands-Free Profile</strong>, which carries only low-quality mono audio both ways. Fine for music, poor in meetings. Workaround: keep the headset as the speaker and pick the laptop's mic (or a USB headset) as the microphone. See <a href="0026-mobile-device-accessories.html">lesson 0026</a>, 66 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A wired user's connection drops every few minutes. The switch log shows their port going <strong>link down, link up</strong> over and over. Nothing else on that switch is affected. What do you do first?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Swap in a known-good patch cable</button></li>
+      <li><button class="choice">Turn on QoS for voice traffic</button></li>
+      <li><button class="choice">Change the access point's Wi-Fi channel</button></li>
+      <li><button class="choice">Replace the user's network adapter first</button></li>
+    </ul>
+    <div class="explain" hidden>A port that keeps going up and down is <strong>port flapping</strong>, and it's almost always physical. Work cheapest first: a known-good <strong>patch cable</strong>, then a different switch port, then the device's network adapter or the wall jack and cable run. Replace whatever the problem follows. QoS fixes congestion, not a link that keeps dropping, and the user is wired, so Wi-Fi channels don't apply. See <a href="0089-jitter-latency-voip-port-flapping-interference.html">lesson 0089</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A company moved an old line-of-business app onto a <strong>cloud virtual machine</strong> that it built and signs in to itself. An audit finds the VM has missed months of Windows updates. Whose job were the updates?</p>
+    <ul class="choices">
+      <li><button class="choice">The provider's, since it's PaaS</button></li>
+      <li><button class="choice">The provider's, since it's SaaS</button></li>
+      <li><button class="choice">The customer's, since it's SaaS</button></li>
+      <li><button class="choice" data-correct>The customer's, since it's IaaS</button></li>
+    </ul>
+    <div class="explain" hidden>A cloud VM is <strong>IaaS</strong>: the provider runs the hardware, storage, network and hypervisor; the customer runs <strong>the OS, its patches</strong>, the apps and the data. With PaaS the provider would patch the OS; with SaaS (like Microsoft 365) the provider runs everything up to the app. In every model, data, accounts and access stay with the customer. See <a href="0032-cloud-models.html">lesson 0032</a>, 60 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laser printer in a humid storeroom keeps pulling <strong>several sheets at once</strong>, and the tray is filled to the very top. What do you try first?</p>
+    <ul class="choices">
+      <li><button class="choice">Replace the pickup roller right away</button></li>
+      <li><button class="choice" data-correct>Fan the stack; fill below line</button></li>
+      <li><button class="choice">Reinstall the printer driver on PC</button></li>
+      <li><button class="choice">Change the paper size in dialog</button></li>
+    </ul>
+    <div class="explain" hidden>Several sheets at once is a <strong>multipage misfeed</strong>. Humidity sticks sheets together and an overfilled tray presses them into the rollers, so fan the paper and fill below the limit line. If it continues, the <strong>separation pad</strong> (shiny and worn) is the part to replace. A worn <strong>pickup roller</strong> causes the opposite, paper <em>not</em> feeding. Driver and paper-size settings don't move paper. See <a href="0091-jams-misfeeds-grinding-paper-size-print-queue.html">lesson 0091</a>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A new 10GBASE-T link between two wiring closets runs <strong>80 meters</strong> through the space above a drop ceiling that the building uses for <strong>return air</strong>. Which text must the cable jacket show?</p>
+    <ul class="choices">
+      <li><button class="choice">CAT6 CMR</button></li>
+      <li><button class="choice">CAT6A CMR</button></li>
+      <li><button class="choice" data-correct>CAT6A CMP</button></li>
+      <li><button class="choice">CAT5E CMP</button></li>
+    </ul>
+    <div class="explain" hidden>Two separate requirements. Speed and distance: Cat 6 carries 10 Gbps only up to <strong>55 m</strong>; <strong>Cat 6A</strong> does it the full 100 m, and Cat 5e tops out at 1 Gbps. Fire rating: a ceiling used for air handling is a <strong>plenum</strong>, so the jacket needs <strong>CMP</strong>. CMR (riser) is for vertical runs between floors and can't replace CMP. Local fire code has the final say. See <a href="0037-network-cables-twisted-pair.html">lesson 0037</a>, 55 days ago.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A phone only charges when the cable is <strong>held at an angle</strong>. You try two known-good cables and a known-good adapter: same thing. The connector doesn't feel loose. What's the most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">A worn battery that needs replacing</button></li>
+      <li><button class="choice">A low-power charging adapter being used</button></li>
+      <li><button class="choice">The phone overheating and pausing charge</button></li>
+      <li><button class="choice" data-correct>Lint packed inside the charging port</button></li>
+    </ul>
+    <div class="explain" hidden>Work along the power path: you've already swapped the charger and cables, so the <strong>port</strong> is next. Pocket lint packs into charging ports so the plug never seats fully, which is exactly "only charges at an angle." Look with a flashlight and clean gently with something non-metal. If it stays intermittent with a clean port, it's a damaged port (a repair). A worn battery still charges, just holds less, and overheating pauses charging whatever the cable angle. See <a href="0086-mobile-battery-charging-heat-liquid.html">lesson 0086</a>.</div>
+  </section>
+
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Explain it in your own words</h2>
+  <p>Say or write the answer before you open each one. If you can explain it to a coworker, you know it.</p>
+
+  <details class="recall">
+    <summary>Recite the five rungs of the connectivity ladder, the command for each, and what it means when that rung is the first to fail. Then say where "No internet" with a 169.254 address sits on it. <span class="hint">(<a href="0088-no-connection-limited-wifi-drops-slow.html">lesson 0088</a>, with <a href="0001-four-ip-settings.html">lesson 0001</a>)</span></summary>
+    <p><strong>Link</strong> (port light, Wi-Fi joined): fails = cable, port, switch, Wi-Fi not joined, adapter disabled. <strong>Address</strong> (<code>ipconfig</code>): 169.254 with no gateway = APIPA, DHCP never answered; one device: release/renew, cable, rejoin; many devices: the DHCP server or a full scope. <strong>Gateway</strong> (<code>ping</code> the gateway): fails = the local network. <strong>Outside by IP</strong> (<code>ping</code> a public IP, try two): fails = router or internet connection. <strong>Outside by name</strong>: IP works, name fails = DNS. "No internet" with 169.254 is limited connectivity, stuck at the address rung.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Explain latency and jitter to a user whose calls keep breaking up, and why their downloads feel fine. Then list, in order, what you'd check. <span class="hint">(<a href="0089-jitter-latency-voip-port-flapping-interference.html">lesson 0089</a>, with <a href="0026-mobile-device-accessories.html">lesson 0026</a>)</span></summary>
+    <p>Latency is how long each packet takes; jitter is how much that time jumps around. A download uses TCP, which waits and reassembles, so it doesn't care. A call can't wait: late audio is useless, so you hear gaps and robot voices. Checks: ping a few times and look at the spread; test wired vs. Wi-Fi; <code>tracert</code> or <code>pathping</code> to see where the delay starts (first hop = local, further out = provider); look for congestion (backups, big uploads) and QoS; if the network is clean, look at the headset (Hands-Free Profile) and the other person's connection.</p>
+  </details>
+
+  <details class="recall">
+    <summary>"The printer is printing garbage." Explain the one test that splits printer problems from PC problems, and what you'd do on each side. <span class="hint">(lessons <a href="0090-lines-specks-echoes-fading-smears-garbled.html">0090</a>, <a href="0091-jams-misfeeds-grinding-paper-size-print-queue.html">0091</a>)</span></summary>
+    <p>Print the printer's <strong>own</strong> test or configuration page; it never touches the PC or the driver. If it's bad too, the problem is inside the printer: read the page (lines, specks, echoes = drum, so a new toner cartridge; smears = fuser; faded = toner or a setting; repeating marks = measure the spacing and match the roller). If it's fine but PC prints are wrong, it's the PC side: garbled symbols = wrong or corrupt driver, so reinstall the right one for the model; nothing printing at all = check the queue and the spooler.</p>
+  </details>
+
+  <details class="recall">
+    <summary>VLAN and VPN sound alike. Explain what each does, using "divide" and "connect," and give one office example of each. <span class="hint">(<a href="0016-vlans-vpns.html">lesson 0016</a>, 76 days ago)</span></summary>
+    <p>A <strong>VLAN divides</strong>: one physical switch split into several separate networks, each its own broadcast domain and subnet (with its own DHCP scope), talking to each other only through a router. Example: staff, guest Wi-Fi, phones and cameras each on their own VLAN. A <strong>VPN connects</strong>: an encrypted tunnel across the internet that makes a distant device or office act as if it were on the local network. Example: a laptop at home reaching the office file share (client-to-site), or a branch office always linked to headquarters (site-to-site).</p>
+  </details>
+
+  <h2>Pace check</h2>
+  <div class="callout">
+    <span class="label">A+ Core 1: 62 of 63 videos covered (about 98%)</span>
+    <div class="meter"><span style="width:98%"></span></div>
+    <p>Fully covered so far: the 12 networking videos (objectives 2.1–2.8), the 5 mobile device videos (1.1–1.3), the 4 virtualization and cloud videos (4.1–4.2), 35 hardware videos (3.1–3.8), and all 6 troubleshooting videos (5.1–5.6). This week added the last three: Troubleshooting Mobile Devices (5.4), Troubleshooting Networks (5.5) and Troubleshooting Printers (5.6), two lessons each.</p>
+    <p><strong>What the calendar needs:</strong> the syllabus puts all new material in weeks 1–17 (Sep 27 – Jan 23), about <strong>3.7 videos a week</strong>. Today ends week 13, so you'd expect about 48. You're at 62: <strong>ahead, by about fourteen videos</strong>, close to four weeks of buffer.</p>
+    <p><strong>The one missing video:</strong> every Core 1 objective has now been taught, yet the count says 62 of 63. Either one video in the course index hasn't been matched to a lesson, or the goal total is off by one. That needs a check against Professor Messer's course index (the site was unreachable from the cloud runs this week). Nothing was changed here; it's worth settling in a session with your teacher.</p>
+    <p><strong>What's next:</strong> the syllabus planned troubleshooting for Dec 27 – Jan 23, and you've already finished it. Those four weeks are now free. Options: (1) follow the syllabus literally, with daily lessons that interleave troubleshooting scenarios across all five domains (troubleshooting is the biggest domain, 28%); (2) start practice exams early, which also means settling the open gap in <code>RESOURCES.md</code>: picking a trusted practice-exam source; (3) take a lighter holiday week and keep the buffer. Any of these keeps the late-February target comfortable. Nothing in <code>MISSION.md</code> or <code>SYLLABUS.md</code> was changed.</p>
+  </div>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/">Free CompTIA A+ 220-1201 course</a>. Rewatch the video behind whichever question you missed: Troubleshooting Mobile Devices, Troubleshooting Networks and Troubleshooting Printers cover this week; Network Configuration (VLANs and VPNs), Laptop Hardware, Mobile Device Accessories, Virtualization, Cloud Models and Network Cables cover the review questions. Free.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Missed one and the explanation didn't settle it? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In IT lesson 0092, question 2, how does a DHCP relay let one server hand out addresses on several VLANs?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0091-jams-misfeeds-grinding-paper-size-print-queue.html">← Jams, misfeeds, grinding and a stuck print queue</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
