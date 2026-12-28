@@ -1,7 +1,7 @@
 /* Hub data. The teacher updates this file after every lesson; index.html renders it.
    Keep it free of personal data: the site is public. */
 window.HUB = {
-  updated: "2026-12-27",
+  updated: "2026-12-28",
   tracks: [
     {
       id: "it", name: "IT and certs", folder: "it", cls: "track-it", status: "active",
@@ -490,6 +490,11 @@ window.HUB = {
       track: "it", num: "0093", date: "2026-12-27", covers: 1,
       title: "The exam itself: questions, timing, scoring and a plan",
       path: "it/lessons/0093-how-to-pass-core-1.html"
+    },
+    {
+      track: "it", num: "0094", date: "2026-12-28", covers: 0,
+      title: "Random shutdowns, a burning smell and swollen capacitors",
+      path: "it/lessons/0094-random-shutdowns-burning-smell-swollen-capacitors.html"
     },
     {
       track: "app", num: "0001", date: "2026-09-28", covers: 0,

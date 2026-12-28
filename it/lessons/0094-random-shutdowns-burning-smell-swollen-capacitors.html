@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Shutdowns, a Burning Smell and Swollen Capacitors</title>
+<meta name="description" content="IT lesson 0094: the last Troubleshooting Hardware (220-1201, 5.1) symptoms, interleaved with power supplies and cooling: intermittent shutdowns and their three suspects (heat, power, crash), a burning smell, swollen capacitors, and reading Kernel-Power event 41 in Windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0094 · A+ Core 1, objective 5.1 + 3.x review</p>
+  <h1>Random shutdowns, a burning smell and swollen capacitors</h1>
+  <p class="lede">About 10 minutes. New material is done; from here, each daily lesson takes one troubleshooting scenario and rebuilds the earlier knowledge it leans on. Today: the 5.1 symptoms lessons <a href="0079-beeps-blue-screens-black-screens.html">0079</a> and <a href="0080-no-power-sluggish-overheating.html">0080</a> only touched, which pull in the power supply (<a href="0065-computer-power-supplies.html">0065</a>) and cooling (<a href="0063-cooling.html">0063</a>).<sup class="cite"><a href="#src-messer">[1]</a></sup> The win: a PC that "just turns off" stops being a mystery, because you can narrow it to one of three suspects and read the evidence Windows leaves behind.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>"My laptop keeps shutting off, and then I have to sign in again and set up MFA again" arrives as an access ticket. The account is fine; the machine isn't. One look at the event log tells you whether to keep working on sign-in or swap the hardware, and saves the user a week of re-authenticating.</p>
+  </div>
+
+  <h2>1. Intermittent shutdowns: three suspects</h2>
+  <p>A PC that turns off on its own, with no warning and no clean shutdown, usually comes down to one of three things: <strong>heat</strong>, <strong>power</strong>, or a <strong>crash</strong> that restarts too fast to see.<sup class="cite"><a href="#src-utp">[2]</a></sup> Your first question is <em>when</em> it happens: the pattern points at the suspect.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Pattern</th><th>Suspect</th><th>Rebuild from</th></tr></thead>
+    <tbody>
+      <tr><td>Fine when cold; shuts off after a while under load; fans loud</td><td><strong>Heat</strong>: the CPU or GPU protects itself (dust, failed fan, blocked vents, old paste)</td><td><a href="0063-cooling.html">0063</a>, <a href="0080-no-power-sluggish-overheating.html">0080</a></td></tr>
+      <tr><td>Off the moment a heavy job starts (a game, a render), even when cool</td><td><strong>Power</strong>: the PSU can't deliver the watts the load demands (undersized or aging)</td><td><a href="0065-computer-power-supplies.html">0065</a></td></tr>
+      <tr><td>At any time, even idle; sometimes with odd freezes</td><td><strong>Power</strong> again (failing PSU, loose power connector, bad outlet), or failing board capacitors (section 3)</td><td><a href="0054-motherboard-power-headers-tpm.html">0054</a></td></tr>
+      <tr><td>A flash of blue, then it restarts</td><td><strong>Crash</strong>: a stop error with automatic restart on</td><td><a href="0079-beeps-blue-screens-black-screens.html">0079</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sidenote">Why "power" covers so much: the PSU turns AC into the steady DC the board needs (lesson 0065). If its output sags under load, the board can't keep running and simply stops, with no time to log a crash.</p>
+
+  <h2>2. Burning smell or smoke: stop first</h2>
+  <p>A burning smell means a component is overheating or has failed, most often the <strong>power supply</strong>.<sup class="cite"><a href="#src-utp">[2]</a></sup> The order matters:</p>
+  <ol>
+    <li><strong>Power it off and unplug it.</strong> Don't turn it back on "to see if it does it again".</li>
+    <li><strong>Find the source</strong> with the case open and the cord out: PSU, a board component, or something outside the PC such as a power strip or adapter.</li>
+    <li><strong>Replace the part.</strong> A PSU is replaced as a whole unit, never opened: its capacitors can hold a dangerous charge after it's unplugged (lesson 0065).</li>
+  </ol>
+
+  <h2>3. Swollen capacitors: look at the tops</h2>
+  <p>The small cylinders on a motherboard (and inside a PSU) are <strong>capacitors</strong>: they smooth the DC power. A failing electrolytic capacitor <strong>bulges</strong> at its vented top, sometimes with brown crusty electrolyte leaked around it.<sup class="cite"><a href="#src-ifixit">[3]</a></sup> It can no longer smooth the power, so the system becomes unstable: random reboots and shutdowns, freezes, memory errors, then eventual board failure.<sup class="cite"><a href="#src-ifixit">[3]</a></sup></p>
+  <p>At A+ level the fix is to <strong>replace the motherboard</strong> (re-soldering capacitors is a repair-shop job). Check the PSU too: a supply delivering poor power can be what wore the board's capacitors out.<sup class="cite"><a href="#src-ifixit">[3]</a></sup> Modern boards mostly use solid capacitors, which rarely swell, so a clean-looking board doesn't clear the PSU or RAM.</p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Shuts off? Heat, power or crash: ask when.</strong> Hot and later = cooling. Load and instant = PSU watts. Blue flash = stop code. <strong>Smell? Unplug first</strong>, then find it; never open a PSU. <strong>Bulging tops? Replace the board</strong>, and check the PSU.</p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>Windows records every unclean shutdown. In PowerShell (no admin needed), list the last few:<sup class="cite"><a href="#src-ms41">[4]</a></sup></p>
+  <pre><code>Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,6008} -MaxEvents 5 |
+  Format-List TimeCreated, Id, Message</code></pre>
+  <ul>
+    <li><strong>Event 41</strong> (Kernel-Power): "The system has rebooted without cleanly shutting down first." It records <em>that</em> power was lost, not <em>why</em>.<sup class="cite"><a href="#src-ms41">[4]</a></sup></li>
+    <li><strong>Event 6008</strong>: "The previous system shutdown … was unexpected," with the time it went down.</li>
+    <li>In Event Viewer, open an event 41 and look at <strong>BugcheckCode</strong> in the Details tab. Non-zero: Windows crashed with a stop error (look the code up, as in lesson 0079). Zero: power was simply cut or the PC froze, which points to heat, PSU or a held power button.<sup class="cite"><a href="#src-ms41">[4]</a></sup></li>
+  </ul>
+  <p>No results? Good: this PC has had no unclean shutdowns in its log.</p>
+  <details class="recall">
+    <summary>Before checking: three event 41s this week, all with BugcheckCode 0, all within an hour of a big video export. First thing you look at? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Heat or power, not a driver.</strong> Code 0 means no stop error, and "under heavy load" fits both. Check temperatures and fans in the firmware's hardware monitor (if it got hot first: cooling). If it's cool when it dies, compare the PSU's watts to the system's needs.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A desktop runs all morning, but every afternoon after an hour of heavy spreadsheets it turns off. Its fans are loud and the vents are grey with dust. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">An undersized power supply unit</button></li>
+      <li><button class="choice">A corrupted Windows user profile</button></li>
+      <li><button class="choice" data-correct>Overheating from clogged cooling paths</button></li>
+      <li><button class="choice">Swollen capacitors on the board</button></li>
+    </ul>
+    <div class="explain" hidden>Fine when cold, off after time under load, loud fans, visible dust: that's the <strong>heat</strong> pattern. The CPU protects itself by shutting down. Clean the fans, fins and vents with compressed air and check temperatures.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user says their PC smelled like burning plastic, then went dark. They want you to turn it back on to check. Your first step?</p>
+    <ul class="choices">
+      <li><button class="choice">Power on and watch closely</button></li>
+      <li><button class="choice" data-correct>Keep it off and unplugged</button></li>
+      <li><button class="choice">Open the power supply case</button></li>
+      <li><button class="choice">Reinstall the display adapter driver</button></li>
+    </ul>
+    <div class="explain" hidden>A burning smell means a failed or overheating part, often the PSU.<sup class="cite"><a href="#src-utp">[2]</a></sup> Leave it <strong>unplugged</strong>, then find the source. Never open the PSU itself: replace it whole, because its capacitors can hold a charge.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An old office PC reboots at random, even when idle and cool. With the case open, several capacitors near the CPU have domed tops with brown crust. The fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Reapply thermal paste and reseat</button></li>
+      <li><button class="choice">Update the firmware and drivers</button></li>
+      <li><button class="choice">Add more memory to it</button></li>
+      <li><button class="choice" data-correct>Replace the motherboard, check PSU</button></li>
+    </ul>
+    <div class="explain" hidden>Bulging, leaking capacitors can't smooth the power, which causes random reboots and instability.<sup class="cite"><a href="#src-ifixit">[3]</a></sup> Replace the <strong>motherboard</strong>, and test the power supply, since poor power can be what wore them out.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A laptop keeps restarting. The System log shows several Kernel-Power event 41 entries, each with a non-zero BugcheckCode. Where do you look next?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>The stop code, recent drivers</button></li>
+      <li><button class="choice">The charger and power outlet</button></li>
+      <li><button class="choice">The fans and cooling vents</button></li>
+      <li><button class="choice">The board's capacitor tops instead</button></li>
+    </ul>
+    <div class="explain" hidden>A non-zero BugcheckCode means Windows <strong>crashed</strong> with a stop error, then restarted.<sup class="cite"><a href="#src-ms41">[4]</a></sup> Look up that code and roll back recent drivers or updates (lesson 0079). A zero code would point you at power or heat.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>Core 1: how many questions at most, how many minutes, and what score passes? And what does Core 2 need? <span class="hint">(<a href="0093-how-to-pass-core-1.html">lesson 0093</a>, yesterday)</span></summary>
+    <p><strong>90 / 90 / 675.</strong> Up to 90 questions in 90 minutes, 675 on a 100–900 scale. Core 2 needs <strong>700</strong>, and both exams must come from the same series (220-1201 with 220-1202).</p>
+  </details>
+
+  <details class="recall">
+    <summary>Everyone's print jobs sit in the queue and won't cancel. Give the three steps that clear a stuck Windows spooler. <span class="hint">(<a href="0091-jams-misfeeds-grinding-paper-size-print-queue.html">lesson 0091</a>, 3 days ago)</span></summary>
+    <p><strong>Stop</strong> the Print Spooler service, <strong>delete</strong> the files in <code>C:\Windows\System32\spool\PRINTERS</code>, then <strong>start</strong> the spooler again. Stopping first is what lets the files delete.</p>
+  </details>
+
+  <details class="recall">
+    <summary>A Windows tablet's picture is perfect, but touches always land a little to the left of your finger. Display or digitizer, and what's the first fix? <span class="hint">(<a href="0087-broken-screens-digitizer-cursor-drift.html">lesson 0087</a>, 7 days ago)</span></summary>
+    <p><strong>The digitizer side, and calibrate first.</strong> Picture fine, touch wrong = the touch layer, not the display. Taps in the wrong spot are a calibration job: <em>Calibrate the screen for pen or touch input</em> → Calibrate (Reset clears a bad one). Replace the digitizer only if that fails.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-hardware-220-1201/">Troubleshooting Hardware (220-1201, 5.1)</a>. Free. Rewatch it now as review: you've had every symptom in it, and today's three fill the gaps. (The page wasn't reachable from the cloud run; facts here were checked via search summaries and the sources below.)</p>
+    <p id="src-utp">[2] Union Test Prep, <a href="https://uniontestprep.com/comptia-a-core-series-exam/study-guide/220-1201-hardware-and-network-troubleshooting/pages/2">220-1201 Hardware and Network Troubleshooting study guide</a>: intermittent shutdowns from overheating, unstable power or loose connections; burning smell from a failed PSU or component.</p>
+    <p id="src-ifixit">[3] iFixit, <a href="https://www.ifixit.com/Wiki/Motherboard_Has_a_Faulty_Capacitor">Motherboard Has a Faulty Capacitor</a>: bulging or cracked vents and leaked electrolyte; instability, random shutdowns and reboots.</p>
+    <p id="src-ms41">[4] Microsoft, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart">Advanced troubleshooting for Event ID 41</a>: "The system has rebooted without cleanly shutting down first"; causes include a power interruption or a stop error, whose data (BugcheckCode) is included in the event.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Seen a PC at work that shuts off at random? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"Event 41 with BugcheckCode 0 keeps showing up on a laptop that never feels hot. What would you test next?"</em> (Keep device and company names out of it.) Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0093-how-to-pass-core-1.html">← The exam itself: questions, timing, scoring and a plan</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>
