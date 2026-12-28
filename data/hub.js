@@ -560,6 +560,11 @@ window.HUB = {
       track: "app", num: "0013", date: "2026-12-21", covers: 0,
       title: "Build review: unique and sorted (flatMap, Set and sort in the dropdowns)",
       path: "app-building/lessons/0013-build-review-2026-12-21.html"
+    },
+    {
+      track: "app", num: "0014", date: "2026-12-28", covers: 0,
+      title: "Build review: functions that make functions (fixed(3)(…), closures and onClick)",
+      path: "app-building/lessons/0014-build-review-2026-12-28.html"
     }
   ]
 };

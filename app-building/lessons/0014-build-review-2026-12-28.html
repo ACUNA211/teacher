@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions That Make Functions</title>
+<meta name="description" content="App building lesson 0014, build review for 2026-12-28: how two-player-bg-finder formats ratings with fixed(3)(value), a function that returns a function. Arrow functions, closures, and why onClick needs () => …, compared to C# Func and lambdas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-app">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>App building</span>
+  <a href="../reference/glossary.html">Glossary</a>
+</nav>
+<main>
+  <p class="kicker">App building · Lesson 0014 · Build review, week of 2026-12-21</p>
+  <h1>Functions that make functions: <code>fixed(3)(…)</code> and <code>onClick={() =&gt; …}</code></h1>
+  <p class="lede">About 10 minutes. By the end you can read a line with two arrows, say why <code>fixed(3)(x)</code> has two pairs of brackets, and spot the one-character bug that makes a React button freeze the whole page.</p>
+
+  <div class="callout">
+    <span class="label">Other repos</span>
+    <p>This week's automated run couldn't check your other GitHub repos for new activity (GitHub's repo list was blocked from the session). Last week's lesson flagged <strong>Deal-Finder</strong> and <strong>MobileBaseBall</strong>, and they still aren't in <code>REPOS.md</code>. Want them registered for Monday reviews? Tell your teacher.</p>
+  </div>
+
+  <div class="callout">
+    <span class="label">What got built this week</span>
+    <p>Nothing new in <a href="https://github.com/ACUNA211/two-player-bg-finder">two-player-bg-finder</a>. The last commit is still <a href="https://github.com/ACUNA211/two-player-bg-finder/commit/3a77ac7">3a77ac7</a> (2026-09-26), so we read existing code again. Today: the small formatting helpers at the top of the table file. Lesson 0004 showed <code>fixed(1)(g.score)</code> without explaining the double brackets. Today we explain them.</p>
+  </div>
+
+  <h2>1. The code</h2>
+  <p>From <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/GamesTable.tsx#L27-L29"><code>web/src/GamesTable.tsx</code> lines 27–29</a>:</p>
+<pre><code>// Nulls become undefined so they sort last in either direction.
+const num = (v: number | null) =&gt; v ?? undefined;
+<span class="hl">const fixed = (digits: number) =&gt; (v: number | undefined) =&gt; (v === undefined ? "–" : v.toFixed(digits));</span></code></pre>
+  <p>And where <code>fixed</code> is used, <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/GamesTable.tsx#L103">line 103</a> (the BGG rating column) and line 108 (the Two-player score):</p>
+<pre><code>col.accessor("bgg_rating", { header: "BGG rating", ...numeric, cell: (c) =&gt; <span class="hl">fixed(3)(c.getValue())</span> }),
+…
+&lt;Info label={<span class="hl">fixed(1)(g.score)</span>} …&gt;</code></pre>
+  <p>Syntax you already have: <code>const name = (x: T) =&gt; expr</code> is an <em>arrow function</em>, C#'s lambda <code>x =&gt; expr</code> stored in a variable. <code>cond ? a : b</code> is the same ternary as C#. <code>v.toFixed(3)</code> formats a number with 3 decimals, like C#'s <code>v.ToString("F3")</code>. The new part is the <strong>second arrow</strong>.</p>
+
+  <h2>2. Two arrows, two calls</h2>
+  <p>An arrow's body can be any expression, including <em>another arrow function</em>. Add brackets to see the shape:</p>
+<pre><code>const fixed = (digits: number) =&gt; <span class="hl">( (v: number | undefined) =&gt; … )</span>;
+//            ^ takes digits       ^ …and returns this function</code></pre>
+  <p>So <code>fixed</code> doesn't format anything. It takes a number of digits and <strong>gives you back a formatter</strong>. That's why using it needs two pairs of brackets: <code>fixed(3)</code> makes the formatter, then <code>(c.getValue())</code> calls it. I ran it in Node:</p>
+<pre><code>const three = fixed(3);
+typeof three          // 'function'   nothing formatted yet
+three(7.12345)        // '7.123'
+fixed(1)(99.94)       // '99.9'       make it and call it in one go
+fixed(1)(undefined)   // '–'          the "no value" dash</code></pre>
+  <p>MDN has a name for this pattern: <code>makeAdder</code> in its closures guide "is a function factory. It creates functions that can add a specific value to their argument."<sup class="cite"><a href="#src-cl">[1]</a></sup> <code>fixed</code> is a function factory for number formatters.</p>
+  <p><strong>C#:</strong> the type of <code>fixed</code> is <code>Func&lt;int, Func&lt;double?, string&gt;&gt;</code>. You could write it nearly word for word:</p>
+<pre><code>Func&lt;int, Func&lt;double?, string&gt;&gt; Fixed =
+    digits =&gt; v =&gt; v is null ? "–" : v.Value.ToString($"F{digits}");
+Fixed(3)(7.12345);   // "7.123"</code></pre>
+  <p>TypeScript reads the type the same way: hover over <code>fixed</code> in VS Code and you'll see <code>(digits: number) =&gt; (v: number | undefined) =&gt; string</code>, "a function returning a function returning a string".</p>
+
+  <h2>3. How does the formatter still know <code>digits</code>?</h2>
+  <p>By the time you call <code>three(7.12345)</code>, the call <code>fixed(3)</code> has already finished. Yet the inner function still uses <code>digits</code>. MDN: "A <strong>closure</strong> is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)… In JavaScript, closures are created every time a function is created, at function creation time."<sup class="cite"><a href="#src-cl">[1]</a></sup> The inner arrow keeps a reference to the <code>digits</code> it was born next to. <code>fixed(1)</code> and <code>fixed(3)</code> are two separate functions, each remembering its own <code>digits</code>.</p>
+  <p><strong>C#:</strong> you already use this. A C# lambda that reads a local variable "captures" it, and the compiler quietly builds a hidden class to hold it. JavaScript does the same without the hidden class. No new idea, just less ceremony.</p>
+  <p><strong>Why build it this way?</strong> The table needs a <code>cell</code> function per column, and two columns want different decimals (3 for BGG rating, 1 for the score). One factory gives both, and the "missing value shows a dash" rule lives in exactly one place. (The <code>num</code> helper on line 28 is the other half: it turns <code>null</code> into <code>undefined</code>, because the table's <code>sortUndefined: "last"</code> setting (line 30) is about <code>undefined</code> values; the comment on line 27 says it's so they "sort last in either direction". That's why <code>fixed</code> checks <code>v === undefined</code> and not <code>null</code>.)</p>
+
+  <h2>4. The same idea in every button: pass, don't call</h2>
+  <p>Look at the popover button in <code>Info</code>, <a href="https://github.com/ACUNA211/two-player-bg-finder/blob/3a77ac7/web/src/GamesTable.tsx#L37">line 37</a>:</p>
+<pre><code>&lt;button … onClick={<span class="hl">() =&gt; setOpen(!open)</span>} onBlur={<span class="hl">() =&gt; setOpen(false)</span>}&gt;</code></pre>
+  <p><code>onClick</code> wants a <strong>function</strong> that React will call later, when someone clicks. <code>() =&gt; setOpen(!open)</code> is a tiny function with no parameters (a closure over <code>open</code>, section 3). react.dev states the rule: "Functions passed to event handlers must be passed, not called." With <code>onClick={handleClick()}</code>, "the <code>()</code> at the end… fires the function <em>immediately</em> during rendering, without any clicks."<sup class="cite"><a href="#src-ev">[2]</a></sup></p>
+  <p>I tried exactly that mistake, <code>onClick={setOpen(!open)}</code>. TypeScript caught it:</p>
+<pre><code>error TS2322: Type 'void' is not assignable to type 'MouseEventHandler&lt;HTMLButtonElement&gt; | undefined'.</code></pre>
+  <p>Read it: <code>setOpen(!open)</code> was <em>called</em>, returned nothing (<code>void</code>), and nothing isn't a click handler. If you ignore the error and run the tests anyway (Vitest skips type checking), 13 of 23 fail with <em>"Too many re-renders. React limits the number of renders to prevent an infinite loop."</em> Every render calls <code>setOpen</code>, which asks for another render, forever.</p>
+
+  <div class="callout">
+    <span class="label">The big idea</span>
+    <p>In JavaScript, functions are values: you can return one (<code>fixed(3)</code> gives a formatter) or hand one over (<code>onClick={() =&gt; …}</code>). The inner function remembers the variables around it: that's a closure, the same thing as a C# lambda capturing a local. And <code>f</code> is the function itself, while <code>f()</code> is its result. In React, a missing <code>() =&gt;</code> turns "on click" into "on every render".</p>
+  </div>
+
+  <h2>Practice</h2>
+  <section class="quiz">
+    <p class="q">What is <code>fixed(2)</code>, on its own with no second call?</p>
+    <ul class="choices">
+      <li><button class="choice">A string: the number 2, formatted</button></li>
+      <li><button class="choice" data-correct>A function waiting for one number</button></li>
+      <li><button class="choice">An error: it needs two arguments</button></li>
+      <li><button class="choice">Undefined, because no value was given</button></li>
+    </ul>
+    <div class="explain" hidden><code>fixed</code> takes <code>digits</code> and <em>returns</em> the inner arrow function. Nothing is formatted until you call that function: <code>fixed(2)(3.14159)</code> gives <code>"3.14"</code>. In Node, <code>typeof fixed(2)</code> prints <code>'function'</code>.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A game has no BGG rating, so the cell gets <code>undefined</code>. What does <code>fixed(3)(undefined)</code> show?</p>
+    <ul class="choices">
+      <li><button class="choice"><code>"0.000"</code>, zero with three decimals</button></li>
+      <li><button class="choice">A TypeError from calling toFixed</button></li>
+      <li><button class="choice"><code>undefined</code>, passed straight back through</button></li>
+      <li><button class="choice" data-correct><code>"–"</code>, the placeholder dash string</button></li>
+    </ul>
+    <div class="explain" hidden>The inner function checks <code>v === undefined</code> first and returns the dash, so it never calls <code>toFixed</code> on a missing value (which <em>would</em> throw a TypeError). Missing ratings reach <code>fixed</code> as <code>undefined</code>, not <code>null</code>, because of the <code>num</code> helper on line 28.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An AI "simplifies" line 37 to <code>onClick={setOpen(!open)}</code>, dropping the <code>() =&gt;</code>. What happens?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>A type error, then endless re-renders</button></li>
+      <li><button class="choice">Works the same, just shorter code</button></li>
+      <li><button class="choice">Popover opens once, then never closes</button></li>
+      <li><button class="choice">Clicks are ignored, but nothing crashes</button></li>
+    </ul>
+    <div class="explain" hidden>Without the arrow, <code>setOpen(!open)</code> runs <em>during render</em>, not on click. <code>tsc</code> reports TS2322 (<code>void</code> is not a click handler). If you run it anyway, each render sets state, which triggers another render: React stops with "Too many re-renders" and 13 of 23 tests fail.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">You port <code>fixed</code> to C#. Which delegate type matches it?</p>
+    <ul class="choices">
+      <li><button class="choice"><code>Func&lt;int, double?, string&gt;</code></button></li>
+      <li><button class="choice"><code>Func&lt;Func&lt;int, double?&gt;, string&gt;</code></button></li>
+      <li><button class="choice" data-correct><code>Func&lt;int, Func&lt;double?, string&gt;&gt;</code></button></li>
+      <li><button class="choice"><code>Func&lt;double?, Func&lt;int, string&gt;&gt;</code></button></li>
+    </ul>
+    <div class="explain" hidden>Read the TypeScript left to right: takes an <code>int</code> (digits), returns a function that takes a <code>double?</code> (the value) and returns a <code>string</code>. The first choice is a single function taking <em>both</em> at once, which you'd call as <code>Fixed(3, x)</code>, not <code>Fixed(3)(x)</code>.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Try it in your copy (5 minutes)</h2>
+  <ol>
+    <li>In your local <code>two-player-bg-finder</code>, <code>cd web</code> and <code>git pull</code>. Open <code>src/GamesTable.tsx</code> and read lines 27–29. Hover over <code>fixed</code> to see its type.</li>
+    <li><strong>Predict</strong>, then run: <code>node -e 'const fixed = (d) =&gt; (v) =&gt; (v === undefined ? "–" : v.toFixed(d)); const two = fixed(2); console.log(typeof two, two(3.14159), fixed(0)(2.4))'</code></li>
+    <li>On line 103, change <code>fixed(3)(c.getValue())</code> to <code>fixed(3, c.getValue())</code> (one call, two arguments). Predict what <code>npx tsc --noEmit</code> says, then run it.</li>
+    <li>Undo with <code>git checkout src</code> and run <code>npm test</code> to confirm all 23 still pass.</li>
+  </ol>
+  <details class="recall">
+    <summary>What should you see? <span class="hint">(after trying it)</span></summary>
+    <p>Step 2: <code>function 3.14 2</code>. <code>two</code> is a function; called, it gives <code>"3.14"</code>; <code>fixed(0)</code> rounds to no decimals. Step 3: <em>error TS2554: Expected 1 arguments, but got 2.</em> (plus a TS6133 "'c' is declared but its value is never read", because the extra argument was swallowed). Plain JavaScript would just ignore the extra argument and hand back a function, so the cell would be wrong with no warning: TypeScript is what catches it. I ran steps 2–4 in this week's automated session; tell your teacher if you see something different.</p>
+  </details>
+
+  <details class="recall">
+    <summary>Spaced review from lesson 0012: line 28 says <code>v ?? undefined</code>. What does it give for <code>null</code>, and for <code>0</code>? <span class="hint">(answer, then click)</span></summary>
+    <p><code>??</code> uses the right side only when the left is <code>null</code> or <code>undefined</code>. So <code>null ?? undefined</code> is <code>undefined</code> (that's the whole point of <code>num</code>), and <code>0 ?? undefined</code> stays <code>0</code>. A game with year 0 would keep its 0. With <code>||</code> instead, the 0 would turn into <code>undefined</code> too, because <code>||</code> treats 0 as false: the same family of bug as lesson 0005's zero trap.</p>
+  </details>
+
+  <div class="callout source" id="src-cl">
+    <span class="label">Primary source: read next</span>
+    <p>[1] MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures">Closures</a>. Read up to and including "Practical closures"; the <code>makeAdder</code> example is <code>fixed</code> in miniature. About 10 minutes.</p>
+    <p id="src-ev">[2] react.dev, <a href="https://react.dev/learn/responding-to-events">Responding to Events</a>, the "Pitfall" box on passing vs calling handlers. Quotes checked against the source of MDN (the mdn/content repo) and react.dev (the reactjs/react.dev repo). Compiler and test messages are from running <code>tsc</code>, <code>vitest</code> and Node on the repo at <code>3a77ac7</code>, where the code is quoted from.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Anything unclear? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"In app lesson 0014, how would I write a <code>pct</code> helper like <code>fixed</code> that takes the decimals first?"</em> Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0013-build-review-2026-12-21.html">← 0013 Unique and sorted</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next build review: next Monday →</span>
+</nav>
+</body>
+</html>
