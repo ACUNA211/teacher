@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clock Is Wrong: CMOS Battery, Time Sync and Failed Sign-ins</title>
+<meta name="description" content="IT lesson 0095: the Troubleshooting Hardware (220-1201, 5.1) symptom of an inaccurate system date and time, interleaved with the BIOS/UEFI lesson: the board's real-time clock and CMOS battery, Windows time sync (NTP), and why a wrong clock breaks HTTPS, Kerberos sign-in and authenticator codes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/hardware.html">Hardware cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0095 · A+ Core 1, objective 5.1 + 3.x review</p>
+  <h1>The clock is wrong: CMOS battery, time sync and failed sign-ins</h1>
+  <p class="lede">About 10 minutes. Another interleaved troubleshooting scenario: the 5.1 symptom <strong>inaccurate system date/time</strong>,<sup class="cite"><a href="#src-messer">[1]</a></sup> which pulls back the firmware and its coin-cell battery from <a href="0058-the-bios-uefi.html">lesson 0058</a>. The win: you can tell a dying battery from a sync problem in one question, and you'll know why a clock a few minutes off can stop someone signing in.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>A wrong clock rarely arrives as "my clock is wrong". It arrives as "every website says my connection isn't private", "the domain won't take my password" or "my authenticator code never works". Checking the time takes ten seconds and can close an access ticket that looks like an account problem.</p>
+  </div>
+
+  <h2>1. Two clocks, one battery</h2>
+  <p>A PC keeps time in two places:</p>
+  <ul>
+    <li><strong>The real-time clock (RTC)</strong> on the motherboard. It keeps counting while the PC is off or unplugged, powered by the small <strong>CMOS battery</strong>, usually a CR2032 coin cell (lesson 0058).<sup class="cite"><a href="#src-dell">[2]</a></sup> At startup, the firmware and then Windows read the time from it.</li>
+    <li><strong>Windows time sync.</strong> Once running, Windows corrects its clock against a time server using <strong>NTP</strong> (Network Time Protocol, UDP port 123). A home or stand-alone PC uses <code>time.windows.com</code> by default; a domain-joined PC takes its time from the domain.<sup class="cite"><a href="#src-w32tm">[3]</a></sup></li>
+  </ul>
+  <p>So the question that splits the problem is: <strong>is the time wrong right after power was removed, or wrong while it's running?</strong></p>
+
+  <h2>2. Read the pattern</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Pattern</th><th>Suspect</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Wrong after being unplugged; resets to a default date years ago; boot order and other firmware settings reset too</td><td><strong>Dead CMOS battery</strong>: nothing keeps the RTC and settings alive without wall power<sup class="cite"><a href="#src-utp">[4]</a></sup></td><td>Replace the coin cell, then set the date, time and settings in firmware setup<sup class="cite"><a href="#src-dell">[2]</a></sup></td></tr>
+      <tr><td>Still resets after a new battery</td><td>The <strong>motherboard</strong> (the RTC circuit itself)</td><td>Inspect the board; replace it</td></tr>
+      <tr><td>Off by exactly one or more whole hours, minutes correct</td><td><strong>Time zone</strong> or daylight-saving setting, not hardware</td><td>Settings → Time &amp; language: set the zone, or turn on "Set time zone automatically"</td></tr>
+      <tr><td>Drifts slowly while running; other PCs are right</td><td><strong>Time sync</strong> not working (service stopped, time server unreachable, UDP 123 blocked)</td><td>"Sync now"; check the time source (try-it below)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sidenote">A virtual machine gets its time from its host. A VM with the wrong time: check the hypervisor host's clock first.</p>
+
+  <h2>3. What a wrong clock breaks</h2>
+  <p>Security depends on time, so a wrong clock looks like a security failure:</p>
+  <ul>
+    <li><strong>HTTPS certificates.</strong> The browser checks each certificate's valid-from and valid-to dates against <em>your</em> clock. Clock wrong = certificates look expired or not yet valid, on <strong>many unrelated sites at once</strong> (Chrome may say "Your clock is ahead" or "behind").<sup class="cite"><a href="#src-cert">[5]</a></sup> Fix the clock; never click through the warning.</li>
+    <li><strong>Domain sign-in (Kerberos).</strong> Kerberos stamps its tickets with the time to stop replay attacks. By default the domain tolerates at most <strong>5 minutes</strong> of difference between the PC and the domain controller; beyond that, sign-in fails even with the right password.<sup class="cite"><a href="#src-krb">[6]</a></sup></li>
+    <li><strong>Authenticator codes (TOTP).</strong> A 6-digit code is calculated from the current time in 30-second steps.<sup class="cite"><a href="#src-totp">[7]</a></sup> If the <em>phone's</em> clock is set by hand and has drifted, every code is "wrong". Fix: set the phone to automatic date and time.</li>
+  </ul>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>Wrong after unplugging = battery</strong> (still wrong with a new one = board). <strong>Whole hours off = time zone.</strong> <strong>Drifting while on = sync.</strong> Many sites "not private", password refused on the domain, codes never work: <strong>check the clock first.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>On Windows, open a terminal. See where this PC gets its time and how far off it is:<sup class="cite"><a href="#src-w32tm">[3]</a></sup></p>
+  <pre><code>Get-Date
+w32tm /query /status
+w32tm /stripchart /computer:time.windows.com /samples:3 /dataonly</code></pre>
+  <ul>
+    <li><code>/query /status</code> shows the <strong>Source</strong> (the time server or the domain) and the <strong>Last Successful Sync Time</strong>. If it says "Access is denied", run the terminal as administrator.</li>
+    <li><code>/stripchart</code> prints the <strong>offset</strong> between this PC and the time server, a few seconds apart. A few milliseconds is healthy; minutes is a problem.</li>
+    <li>The graphical version: Settings → Time &amp; language → Date &amp; time → <strong>Sync now</strong>.</li>
+  </ul>
+  <details class="recall">
+    <summary>Before checking: on a domain-joined PC, <code>/stripchart</code> shows an offset of about 420 seconds every sample. Healthy? What might the user notice? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Not healthy: 420 seconds is 7 minutes</strong>, past the 5-minute Kerberos tolerance, so domain sign-ins and access to file shares can fail. Check the <strong>Source</strong> in <code>/query /status</code> (is it syncing with the domain at all?), then Sync now.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A desktop was unplugged over a long holiday. It now boots showing a date years in the past, and its boot order is back to the default. Most likely cause?</p>
+    <ul class="choices">
+      <li><button class="choice">The time zone setting changed</button></li>
+      <li><button class="choice" data-correct>A dead CMOS coin-cell battery</button></li>
+      <li><button class="choice">A failing power supply unit</button></li>
+      <li><button class="choice">The NTP server went offline</button></li>
+    </ul>
+    <div class="explain" hidden>Time <em>and</em> firmware settings lost after power was removed: nothing kept the RTC alive, so it's the <strong>CMOS battery</strong>.<sup class="cite"><a href="#src-utp">[4]</a></sup> Replace the coin cell, then set the date, time and boot order again in firmware setup.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">A user says every website, even big well-known ones, shows "Your connection is not private". The taskbar clock shows a date next year. First step?</p>
+    <ul class="choices">
+      <li><button class="choice">Click through the certificate warning</button></li>
+      <li><button class="choice">Reinstall the web browser completely</button></li>
+      <li><button class="choice">Reset the user's account password</button></li>
+      <li><button class="choice" data-correct>Correct the clock, then reload</button></li>
+    </ul>
+    <div class="explain" hidden>Certificate errors on <strong>many unrelated sites at once</strong> point at the PC, not the sites.<sup class="cite"><a href="#src-cert">[5]</a></sup> The browser checks certificate dates against the local clock, so a clock a year ahead makes every certificate look expired. Fix the time (Sync now), then reload. Never click through.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">On a domain-joined PC, a user's password is refused with a time-related error. The same password works on another PC. This PC's clock is 12 minutes behind. Why?</p>
+    <ul class="choices">
+      <li><button class="choice">Account locked after failed attempts</button></li>
+      <li><button class="choice">Password expired since last week</button></li>
+      <li><button class="choice" data-correct>Clock outside Kerberos five-minute tolerance</button></li>
+      <li><button class="choice">DNS points at public resolver</button></li>
+    </ul>
+    <div class="explain" hidden>Kerberos rejects tickets when the PC and the domain controller differ by more than the tolerance, <strong>5 minutes</strong> by default.<sup class="cite"><a href="#src-krb">[6]</a></sup> The password works elsewhere, so the account is fine. Resync the clock with the domain and sign in again.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">You fitted a new CMOS battery and set the time in firmware setup, but the clock still resets every time the PC is unplugged. Next step?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>Examine the motherboard for faults</button></li>
+      <li><button class="choice">Change the Windows time zone</button></li>
+      <li><button class="choice">Turn off internet time sync</button></li>
+      <li><button class="choice">Replace the power supply unit</button></li>
+    </ul>
+    <div class="explain" hidden>A good battery that still can't hold the time points at what it powers: the RTC circuit on the <strong>motherboard</strong>. Time zone and sync settings don't explain a reset after unplugging, and the PSU isn't powering anything then.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A PC shuts off now and then. System log event 41 shows BugcheckCode 0. What does the 0 tell you, and where do you look? <span class="hint">(<a href="0094-random-shutdowns-burning-smell-swollen-capacitors.html">lesson 0094</a>, yesterday)</span></summary>
+    <p><strong>No stop error: power was cut or the PC froze.</strong> Look at heat (fans, dust, temperatures) and power (PSU watts, connectors, outlet). A non-zero code would mean a crash: look up the code and recent drivers.</p>
+  </details>
+
+  <details class="recall">
+    <summary><code>ipconfig</code> shows 169.254.x.x and a blank default gateway. What happened, and what do you try for one PC vs. many? <span class="hint">(<a href="0088-no-connection-limited-wifi-drops-slow.html">lesson 0088</a>, 7 days ago)</span></summary>
+    <p><strong>APIPA: DHCP never answered.</strong> One PC: <code>ipconfig /release</code> then <code>/renew</code>, check the cable or rejoin the Wi-Fi. Many PCs: look at the DHCP server or a full scope (lesson 0014).</p>
+  </details>
+
+  <details class="recall">
+    <summary>An office PC's hard drive has started clicking. What's the very first thing you do? <span class="hint">(<a href="0081-clicks-grinds-missing-drives.html">lesson 0081</a>, 14 days ago)</span></summary>
+    <p><strong>Copy the data off now.</strong> Clicking means the HDD's moving parts are failing, and the data is worth more than the drive. Then replace the drive.</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-hardware-220-1201/">Troubleshooting Hardware (220-1201, 5.1)</a>. Free. Rewatch the date-and-time part as review. (The page wasn't reachable from the cloud run; facts here were checked via search summaries and the sources below.)</p>
+    <p id="src-dell">[2] Dell, <a href="https://www.dell.com/support/kbdoc/en-us/000135183/">How to Replace or Change a CMOS Battery on Your Dell Desktop</a>: CR2032 coin cell; set date, time and BIOS settings after replacing.</p>
+    <p id="src-w32tm">[3] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings">Windows Time service tools and settings</a>: <code>w32tm</code> is the tool for configuring, monitoring and troubleshooting Windows Time.</p>
+    <p id="src-utp">[4] Union Test Prep, <a href="https://uniontestprep.com/comptia-a-core-series-exam/flashcards/220-1201-hardware-and-network-troubleshooting/pages/15/back">220-1201 troubleshooting flashcard 15</a>: a faulty CMOS battery may result in inaccurate system date and time.</p>
+    <p id="src-cert">[5] Kinsta, <a href="https://kinsta.com/blog/net-err_cert_date_invalid/">NET::ERR_CERT_DATE_INVALID</a>: the browser compares certificate dates to the device clock; a wrong clock triggers the error on many sites.</p>
+    <p id="src-krb">[6] Microsoft Learn, <a href="https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/maximum-tolerance-for-computer-clock-synchronization">Maximum tolerance for computer clock synchronization</a>: Kerberos clock tolerance, 5 minutes by default, to prevent replay attacks.</p>
+    <p id="src-totp">[7] IETF, <a href="https://www.rfc-editor.org/rfc/rfc6238">RFC 6238: TOTP</a>: one-time passwords computed from the current time in time steps, 30 seconds by default.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Seen a "wrong time" ticket that looked like something else? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"Why would a PC's clock be right in Windows but wrong in the firmware setup screen?"</em> (Keep device and company names out of it.) Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0094-random-shutdowns-burning-smell-swollen-capacitors.html">← Random shutdowns, a burning smell and swollen capacitors</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>

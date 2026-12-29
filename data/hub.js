@@ -1,7 +1,7 @@
 /* Hub data. The teacher updates this file after every lesson; index.html renders it.
    Keep it free of personal data: the site is public. */
 window.HUB = {
-  updated: "2026-12-28",
+  updated: "2026-12-29",
   tracks: [
     {
       id: "it", name: "IT and certs", folder: "it", cls: "track-it", status: "active",
@@ -495,6 +495,11 @@ window.HUB = {
       track: "it", num: "0094", date: "2026-12-28", covers: 0,
       title: "Random shutdowns, a burning smell and swollen capacitors",
       path: "it/lessons/0094-random-shutdowns-burning-smell-swollen-capacitors.html"
+    },
+    {
+      track: "it", num: "0095", date: "2026-12-29", covers: 0,
+      title: "The clock is wrong: CMOS battery, time sync and failed sign-ins",
+      path: "it/lessons/0095-wrong-date-time-cmos-battery.html"
     },
     {
       track: "app", num: "0001", date: "2026-09-28", covers: 0,
