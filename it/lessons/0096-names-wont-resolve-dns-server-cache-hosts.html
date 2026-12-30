@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Name Won't Resolve: Wrong DNS Server, Stale Cache and the Hosts File</title>
+<meta name="description" content="IT lesson 0096: an interleaved troubleshooting scenario for limited connectivity (220-1201, 5.5) that rebuilds DNS (2.x): the IP works but the name fails. Wrong DNS server, public resolvers on domain PCs, a stale resolver cache, and the hosts file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<script src="../../assets/quiz.js" defer></script>
+</head>
+<body class="track-it">
+<nav class="page-header">
+  <a class="home" href="../../index.html">Teacher hub</a>
+  <span>IT and certs</span>
+  <a href="../reference/glossary.html">Glossary</a>
+  <a href="../reference/network-settings.html">Network cheat sheet</a>
+</nav>
+<main>
+  <p class="kicker">IT and certs · Lesson 0096 · A+ Core 1, objective 5.5 + 2.x review</p>
+  <h1>The name won't resolve: wrong DNS server, stale cache and the hosts file</h1>
+  <p class="lede">About 10 minutes. Another interleaved troubleshooting scenario. <a href="0088-no-connection-limited-wifi-drops-slow.html">Lesson 0088</a> ended its connectivity ladder at rung 5: <strong>the IP works but the name fails = DNS</strong>.<sup class="cite"><a href="#src-messer">[1]</a></sup> Today goes one step further and pulls back DNS from lessons <a href="0001-four-ip-settings.html">0001</a> and <a href="0012-dns-records.html">0012</a>. The win: you can tell which of four DNS faults you have, with two commands.</p>
+
+  <div class="callout">
+    <span class="label">Why this matters at work</span>
+    <p>DNS faults often show up as access tickets: "the intranet site won't load", "my mapped drive is gone", "the domain won't let me sign in". On a domain-joined PC, the PC finds its domain controllers <em>through DNS</em>. Point it at the wrong DNS server and sign-in and file shares can break while public websites still work fine.<sup class="cite"><a href="#src-srv">[2]</a></sup></p>
+  </div>
+
+  <h2>1. How a Windows PC looks up a name</h2>
+  <p>When an app asks for a name, the Windows DNS client tries these in order:<sup class="cite"><a href="#src-query">[3]</a></sup></p>
+  <ol>
+    <li><strong>Its local cache.</strong> Recent answers, kept until their TTL runs out. Entries from the <strong>hosts file</strong> (<code>C:\Windows\System32\drivers\etc\hosts</code>) are loaded into this cache too.<sup class="cite"><a href="#src-hosts">[4]</a></sup></li>
+    <li><strong>The DNS server</strong> in the adapter's settings (from DHCP, or typed in by hand). That's the fourth setting from lesson 0001.</li>
+  </ol>
+  <p>So a name can go wrong in three places: the <strong>server</strong> the PC asks, the <strong>cache</strong>, or the <strong>hosts file</strong>.</p>
+
+  <h2>2. Read the pattern</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Pattern</th><th>Suspect</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Ping by IP works; <strong>every</strong> name fails</td><td>DNS server unreachable, or the wrong address typed in by hand</td><td><code>ipconfig /all</code>: check <strong>DNS Servers</strong>. Set it back to automatic (DHCP), or fix the server</td></tr>
+      <tr><td>Public websites work; <strong>internal</strong> names, the file share and domain sign-in fail</td><td>The PC points at a <strong>public resolver</strong> (for example <code>8.8.8.8</code>). It has never heard of the internal domain or its domain-controller (SRV) records<sup class="cite"><a href="#src-srv">[2]</a></sup></td><td>Point the PC at the internal DNS server only. Public resolvers belong on the internal server as <strong>forwarders</strong>, not on the PC</td></tr>
+      <tr><td>One site moved to a new address; this PC still goes to the old one, others are fine</td><td>A <strong>stale cache</strong> entry (old answer, TTL not yet run out)</td><td><code>ipconfig /flushdns</code>, then try again<sup class="cite"><a href="#src-flush">[5]</a></sup></td></tr>
+      <tr><td>One name always goes to the wrong place, even after a flush, and only on this PC</td><td>A <strong>hosts file</strong> entry overriding DNS (left over from testing, or added by malware)</td><td>Open the hosts file as administrator; remove the line. An entry you can't explain is a <strong>security red flag</strong>: scan the PC</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sidenote"><code>nslookup</code> sends its question straight to a DNS server, so it skips the cache and the hosts file. <code>ping</code> and the browser go through the Windows DNS client. If <code>nslookup</code> gives the right address but <code>ping</code> goes elsewhere, look at the cache and the hosts file.<sup class="cite"><a href="#src-digicert">[6]</a></sup></p>
+
+  <div class="callout win">
+    <span class="label">Memory hook</span>
+    <p><strong>All names fail = the server.</strong> <strong>Only internal names fail = a public resolver on a domain PC.</strong> <strong>Old address = the cache: flush it.</strong> <strong>Wrong on one PC even after a flush = the hosts file.</strong></p>
+  </div>
+
+  <h2>Try it (3 minutes)</h2>
+  <p>On Windows, open a terminal (read-only, safe to run):</p>
+  <pre><code>ipconfig /all | findstr /i "DNS"
+Resolve-DnsName example.com
+nslookup example.com 1.1.1.1
+Get-Content C:\Windows\System32\drivers\etc\hosts
+ipconfig /displaydns | more</code></pre>
+  <ul>
+    <li>The first line shows <strong>which DNS servers</strong> this PC asks. At work they should be the internal servers, not a public resolver.</li>
+    <li><code>Resolve-DnsName</code> asks the normal way (cache, hosts file, then the server). The <code>nslookup</code> line asks a named public server directly. Same answer = the PC's DNS path is fine for this name.</li>
+    <li>A default hosts file holds only comment lines starting with <code>#</code>. Any line without <code>#</code> is an override.</li>
+    <li><code>/displaydns</code> lists what's in the cache. If you ever need it, <code>ipconfig /flushdns</code> empties it (harmless; the PC simply asks again).</li>
+  </ul>
+  <details class="recall">
+    <summary>Before checking: on a domain-joined laptop, <code>ipconfig /all</code> shows DNS Servers <code>8.8.8.8</code>. Websites load. What else will the user notice? <span class="hint">(then click to check)</span></summary>
+    <p><strong>Internal things break</strong>: intranet names don't resolve, mapped drives fail, and the PC can't find a domain controller, so domain sign-in, Group Policy and password changes can fail. A public resolver doesn't hold the internal domain's records.<sup class="cite"><a href="#src-srv">[2]</a></sup> Set DNS back to automatic so DHCP hands out the internal server.</p>
+  </details>
+
+  <h2>Practice</h2>
+  <p>Answer from memory before scrolling back up.</p>
+
+  <section class="quiz">
+    <p class="q">A user can ping <code>1.1.1.1</code> successfully, but no website loads by name. Other PCs on the same network are fine. First thing to check?</p>
+    <ul class="choices">
+      <li><button class="choice">The web browser's saved passwords</button></li>
+      <li><button class="choice">The switch port's link speed</button></li>
+      <li><button class="choice" data-correct>This PC's configured DNS servers</button></li>
+      <li><button class="choice">The PC's default gateway address</button></li>
+    </ul>
+    <div class="explain" hidden>Pinging a public IP proves the link, address and gateway all work (rungs 1–4). Only names fail, and only on this PC: check the <strong>DNS Servers</strong> line in <code>ipconfig /all</code>. A hand-typed wrong address is a common cause.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">After a user "fixed slow internet" by setting a public DNS server, websites work but their mapped drive and domain sign-in fail. Best fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Flush the DNS resolver cache</button></li>
+      <li><button class="choice" data-correct>Point DNS at internal servers</button></li>
+      <li><button class="choice">Reset the user's domain password</button></li>
+      <li><button class="choice">Add the share to hosts</button></li>
+    </ul>
+    <div class="explain" hidden>A public resolver can answer for public websites but knows nothing about the internal domain, including the records the PC uses to find a domain controller.<sup class="cite"><a href="#src-srv">[2]</a></sup> Put DNS back to automatic (DHCP) so the PC asks the internal servers. Hosts-file entries would be a fragile workaround, and the password is fine.</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">An internal web app moved to a new server this morning. Most users reach it, but one PC still lands on the old, dead address. Quickest fix?</p>
+    <ul class="choices">
+      <li><button class="choice">Reinstall the network adapter driver</button></li>
+      <li><button class="choice">Renew the PC's DHCP lease</button></li>
+      <li><button class="choice">Change the DNS record's type</button></li>
+      <li><button class="choice" data-correct>Flush the local DNS cache</button></li>
+    </ul>
+    <div class="explain" hidden>Other PCs get the new answer, so the DNS record is right. This PC is using an old answer still in its <strong>cache</strong>. <code>ipconfig /flushdns</code> empties the cache so the PC asks again.<sup class="cite"><a href="#src-flush">[5]</a></sup> (Renewing a lease changes the IP settings, not cached names.)</div>
+  </section>
+
+  <section class="quiz">
+    <p class="q">One PC always opens a strange page for a well-known site, even after a flush. <code>nslookup</code> for that name returns the correct address. Where do you look?</p>
+    <ul class="choices">
+      <li><button class="choice" data-correct>The PC's local hosts file</button></li>
+      <li><button class="choice">The DNS server's forwarder settings</button></li>
+      <li><button class="choice">The site's own TLS certificate</button></li>
+      <li><button class="choice">The router's DHCP scope options</button></li>
+    </ul>
+    <div class="explain" hidden><code>nslookup</code> asks the DNS server directly and gets the right answer, so the server is fine. The browser goes through the Windows DNS client, which reads the <strong>hosts file</strong> first.<sup class="cite"><a href="#src-hosts">[4]</a></sup> An entry you didn't put there is a sign of malware: remove it and scan.</div>
+  </section>
+  <p class="quiz-score" data-quiz-score></p>
+
+  <h2>Review: earlier lessons</h2>
+  <p>Spaced retrieval: pull these from memory first, then check.</p>
+
+  <details class="recall">
+    <summary>A domain PC's clock is 12 minutes behind and the user's password is refused, though it works elsewhere. Why, and what's the default limit? <span class="hint">(<a href="0095-wrong-date-time-cmos-battery.html">lesson 0095</a>, yesterday)</span></summary>
+    <p><strong>Kerberos rejects tickets when the clocks differ too much: 5 minutes by default.</strong> Resync the clock with the domain, then sign in again. (Note how today's lesson is another "looks like an account problem, isn't" case.)</p>
+  </details>
+
+  <details class="recall">
+    <summary>Calls on the office Wi-Fi keep breaking up, but a speed test looks fine. What's the likely cause, and what two things do you try? <span class="hint">(<a href="0089-jitter-latency-voip-port-flapping-interference.html">lesson 0089</a>, 7 days ago)</span></summary>
+    <p><strong>Jitter (uneven delay), loss or congestion</strong>, not raw speed. Test on a <strong>wired</strong> connection, then use <strong>QoS</strong> to put voice traffic first (and move big transfers off the busy times).</p>
+  </details>
+
+  <details class="recall">
+    <summary>A network printer's address changed from 192.0.2.50 to 192.0.2.77 after a power cut. What do users see, and what prevents it next time? <span class="hint">(<a href="0066-multifunction-devices-setup.html">lesson 0066</a>, 30 days ago)</span></summary>
+    <p>Jobs <strong>sit in the queue or error out</strong>, because the PCs still send to .50. Prevent it with a <strong>DHCP reservation</strong> for the printer's MAC address (or a static IP outside the scope).</p>
+  </details>
+
+  <div class="callout source" id="src-messer">
+    <span class="label">Primary source: watch next</span>
+    <p>[1] Professor Messer, <a href="https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-networks-220-1201/">Troubleshooting Networks (220-1201, 5.5)</a>. Free. Rewatch the limited-connectivity part as review. (The page wasn't reachable from the cloud run; facts here were checked via search summaries and the sources below.)</p>
+    <p id="src-srv">[2] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/error-code-0x0000232a">Error code 0x0000232A when joining a domain</a>: a client finds a domain controller through SRV records in DNS; verify the client points to the correct DNS server.</p>
+    <p id="src-query">[3] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/queries-lookups">DNS queries and lookups</a>: the DNS client checks its cache first, then queries a DNS server.</p>
+    <p id="src-hosts">[4] Microsoft Support, <a href="https://support.microsoft.com/en-us/help/972034">How to reset the Hosts file back to the default</a>: the hosts file lives in <code>%windir%\system32\drivers\etc</code>; its entries are loaded into the DNS client cache (per [3]).</p>
+    <p id="src-flush">[5] Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client">Troubleshoot DNS clients</a>: clear the cache with <code>ipconfig /flushdns</code>.</p>
+    <p id="src-digicert">[6] DigiCert, <a href="https://www.digicert.com/blog/dns-commands-for-windows-troubleshooting">DNS commands for Windows troubleshooting</a>: <code>nslookup</code>, <code>ipconfig /displaydns</code> and <code>/flushdns</code> in practice.</p>
+  </div>
+
+  <div class="callout ask">
+    <span class="label">Questions?</span>
+    <p>Seen a "can't reach the share" ticket that turned out to be DNS? Ask your teacher. Open Claude in the Teacher repo and ask, for example: <em>"Why does a VPN sometimes change which DNS server my laptop uses?"</em> (Keep device and company names out of it.) Follow-up questions are part of the course.</p>
+  </div>
+</main>
+<nav class="page-footer">
+  <a href="0095-wrong-date-time-cmos-battery.html">← The clock is wrong: CMOS battery, time sync and failed sign-ins</a>
+  <a href="../../index.html">Hub</a>
+  <span class="disabled">Next lesson: tomorrow →</span>
+</nav>
+</body>
+</html>

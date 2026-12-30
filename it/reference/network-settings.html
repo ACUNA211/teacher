@@ -331,6 +331,10 @@
       <tr><td>High latency</td><td>Congestion, Wi-Fi, provider path; some latency is normal</td><td>Find the hop where delay jumps: <code>tracert</code>, <code>pathping</code></td></tr>
       <tr><td>High jitter / poor VoIP or video calls</td><td>Delay varies: congestion, no or wrong QoS, Wi-Fi, old router/switch</td><td>Test wired; move big transfers; add bandwidth; QoS for voice. Teams typical: RTT &lt; 200 ms, jitter &lt; 30 ms, loss &lt; 2%</td></tr>
       <tr><td>Port flapping</td><td>Link up/down repeatedly: patch cable, switch port, NIC, cable run</td><td>Known-good cable → other switch port → adapter / jack</td></tr>
+      <tr><td>IP works, every name fails</td><td>DNS server unreachable or typed in wrong</td><td><code>ipconfig /all</code> → DNS Servers; set back to automatic</td></tr>
+      <tr><td>Public sites work, internal names / share / domain sign-in fail</td><td>Domain PC points at a public resolver (no internal records, no DC SRV records)</td><td>Internal DNS servers only on the PC; public resolvers as forwarders on the server</td></tr>
+      <tr><td>One PC goes to a site's old address</td><td>Stale DNS cache entry</td><td><code>ipconfig /flushdns</code></td></tr>
+      <tr><td>One name wrong on one PC even after a flush; <code>nslookup</code> is right</td><td>Hosts file override (testing leftover or malware)</td><td>Remove the line (admin); unexplained entry = scan the PC</td></tr>
       <tr><td>External interference</td><td>Microwaves, cordless phones, fluorescent lights, neighbor networks; low SNR</td><td>Wi-Fi analyzer; move the source; change channel; 5/6 GHz</td></tr>
     </tbody>
   </table>
@@ -354,6 +358,9 @@
       <tr><td><code>Get-PnpDevice -Class Bluetooth</code></td><td>PowerShell: the Bluetooth radio and paired devices, with status (OK, Error, Unknown)</td></tr>
       <tr><td><code>Get-Printer | Select-Object Name, Type, ComputerName</code></td><td>PowerShell: printers; <code>Connection</code> = shared from the print server named in <code>ComputerName</code></td></tr>
       <tr><td><code>netsh winhttp show proxy</code></td><td>System (WinHTTP) proxy; "Direct access" = no proxy. Browsers: Settings → Network &amp; internet → Proxy</td></tr>
+      <tr><td><code>ipconfig /displaydns</code>, <code>ipconfig /flushdns</code></td><td>Show / empty the DNS client cache (hosts-file entries are loaded into it)</td></tr>
+      <tr><td><code>nslookup name 1.1.1.1</code></td><td>Ask one named DNS server directly (skips the cache and hosts file)</td></tr>
+      <tr><td><code>Get-Content C:\Windows\System32\drivers\etc\hosts</code></td><td>Read the hosts file; lines without <code>#</code> override DNS</td></tr>
       <tr><td><code>Resolve-DnsName name -Type A|AAAA|CNAME|MX|TXT</code></td><td>PowerShell: ask DNS for one record type (<code>nslookup -type=mx name</code> also works)</td></tr>
       <tr><td><code>Get-VpnConnection</code></td><td>PowerShell: built-in VPN profiles with <code>TunnelType</code>, <code>SplitTunneling</code>, <code>ConnectionStatus</code>; add <code>-AllUserConnection</code> for device-wide ones</td></tr>
       <tr><td><code>netsh wlan show networks mode=bssid</code></td><td>Built-in Wi-Fi analyzer: every visible access point radio (BSSID) with signal %, radio type, band and channel</td></tr>
